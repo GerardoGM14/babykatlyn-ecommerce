@@ -1,0 +1,99 @@
+name: baby-katlyn
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-katlyn}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-katlyn}
+      POSTGRES_DB: ${POSTGRES_DB:-babykatlyn}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      target: dev
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-katlyn}:${POSTGRES_PASSWORD:-katlyn}@db:5432/${POSTGRES_DB:-babykatlyn}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      MAINTENANCE_MODE: ${MAINTENANCE_MODE:-false}
+      CORS_ORIGINS: '["http://localhost:5173","http://localhost:8080"]'
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/alembic:/app/alembic
+      - ./backend/tests:/app/tests
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Tienda pública (Astro SSR) — http://localhost:4321
+  tienda:
+    build:
+      context: ./frontend
+      target: tienda-dev
+    environment:
+      API_URL: http://backend:8000/api/v1
+      API_PROXY_TARGET: http://backend:8000
+      WATCH_POLLING: "true"
+      PUBLIC_WHATSAPP_NUMBER: ${WHATSAPP_NUMBER:-51000000000}
+      PUBLIC_SITE_URL: http://localhost:4321
+    ports:
+      - "4321:4321"
+    volumes:
+      - ./frontend/tienda/src:/app/tienda/src
+      - ./frontend/tienda/public:/app/tienda/public
+      - ./frontend/packages/ui/src:/app/packages/ui/src
+      - ./frontend/packages/seed/src:/app/packages/seed/src
+
+  # Panel de administración (React + Vite) — http://localhost:5174/admin/
+  admin:
+    build:
+      context: ./frontend
+      target: admin-dev
+    environment:
+      VITE_PROXY_TARGET: http://backend:8000
+      VITE_TIENDA_TARGET: http://tienda:4321
+      VITE_STORE_URL: http://localhost:4321
+      WATCH_POLLING: "true"
+    ports:
+      - "5174:5174"
+    volumes:
+      - ./frontend/admin/src:/app/admin/src
+      - ./frontend/admin/public:/app/admin/public
+      - ./frontend/packages/ui/src:/app/packages/ui/src
+      - ./frontend/packages/seed/src:/app/packages/seed/src
+
+  # ---- Producción local: docker compose --profile prod up --build → http://localhost:8080 ----
+  tienda-prod:
+    profiles: ["prod"]
+    build:
+      context: ./frontend
+      target: tienda-prod
+    environment:
+      API_URL: http://backend:8000/api/v1
+      PUBLIC_SITE_URL: http://localhost:8080
+
+  web:
+    profiles: ["prod"]
+    build:
+      context: ./frontend
+      target: web
+    ports:
+      - "8080:80"
+    depends_on:
+      - tienda-prod
+
+volumes:
+  pgdata:
