@@ -1,0 +1,17 @@
+{
+  "name": "baby-katlyn-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "packages/*",
+    "tienda",
+    "admin"
+  ],
+  "scripts": {
+    "dev:tienda": "npm run dev -w tienda",
+    "dev:admin": "npm run dev -w admin",
+    "build": "npm run build -w tienda && npm run build -w admin",
+    "typecheck": "npm run typecheck -w @bk/ui && npm run typecheck -w @bk/seed && npm run typecheck -w admin && npm run typecheck -w tienda"
+  }
+}
