@@ -1,0 +1,17 @@
+{
+  "name": "@bk/seed",
+  "private": true,
+  "version": "0.1.0",
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Catálogo inicial de Baby Katlyn importado de los catálogos de Canva. Lo usan tienda y admin mientras no hay backend; luego sirve para la carga inicial de la base de datos.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  }
+}

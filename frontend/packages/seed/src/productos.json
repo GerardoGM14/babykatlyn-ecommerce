@@ -1,0 +1,6791 @@
+[
+ {
+  "slug": "10-pares-medias-animadas",
+  "code": null,
+  "name": "10 pares medias animadas",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 28.0,
+  "sizes": [
+   "3 - 8 años"
+  ],
+  "material": null,
+  "image": "/catalogo/10-pares-medias-animadas.webp",
+  "exclusive": false,
+  "source": "canva1 p3"
+ },
+ {
+  "slug": "10-pares-medias-puntitos",
+  "code": null,
+  "name": "10 pares medias puntitos",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 28.0,
+  "sizes": [
+   "3 - 8 años"
+  ],
+  "material": null,
+  "image": "/catalogo/10-pares-medias-puntitos.webp",
+  "exclusive": false,
+  "source": "canva1 p4"
+ },
+ {
+  "slug": "4-pares-de-medias-largas",
+  "code": null,
+  "name": "4 pares de medias largas",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 15.0,
+  "sizes": [
+   "1 - 2 años"
+  ],
+  "material": null,
+  "image": "/catalogo/4-pares-de-medias-largas.webp",
+  "exclusive": false,
+  "source": "canva1 p5"
+ },
+ {
+  "slug": "8-pares-de-medias-blonda",
+  "code": null,
+  "name": "8 pares de medias blonda",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 25.0,
+  "sizes": [
+   "6 - 12 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/8-pares-de-medias-blonda.webp",
+  "exclusive": false,
+  "source": "canva1 p6"
+ },
+ {
+  "slug": "10-pares-medias-con-diseno",
+  "code": null,
+  "name": "10 pares medias con diseño",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 28.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/10-pares-medias-con-diseno.webp",
+  "exclusive": false,
+  "source": "canva1 p7"
+ },
+ {
+  "slug": "10-pares-medias-antideslizantes",
+  "code": null,
+  "name": "10 pares medias antideslizantes",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 28.0,
+  "sizes": [
+   "6 - 12 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/10-pares-medias-antideslizantes.webp",
+  "exclusive": false,
+  "source": "canva1 p8"
+ },
+ {
+  "slug": "8-pares-de-medias-blondas",
+  "code": null,
+  "name": "8 pares de medias blondas",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 25.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/8-pares-de-medias-blondas.webp",
+  "exclusive": false,
+  "source": "canva1 p9"
+ },
+ {
+  "slug": "12-pares-medias-de-lazo",
+  "code": null,
+  "name": "12 pares medias de lazo",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 30.0,
+  "sizes": [
+   "1 - 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/12-pares-medias-de-lazo.webp",
+  "exclusive": false,
+  "source": "canva1 p10"
+ },
+ {
+  "slug": "12-pares-medias-de-lazo-2",
+  "code": null,
+  "name": "12 pares medias de lazo",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 30.0,
+  "sizes": [
+   "6 - 12 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/12-pares-medias-de-lazo-2.webp",
+  "exclusive": false,
+  "source": "canva1 p11"
+ },
+ {
+  "slug": "10-pares-medias-de-colores",
+  "code": null,
+  "name": "10 pares medias de colores",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 28.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/10-pares-medias-de-colores.webp",
+  "exclusive": false,
+  "source": "canva1 p12"
+ },
+ {
+  "slug": "4-pares-medias-gruesas",
+  "code": null,
+  "name": "4 pares medias gruesas",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 12.0,
+  "sizes": [
+   "1 - 2 años"
+  ],
+  "material": null,
+  "image": "/catalogo/4-pares-medias-gruesas.webp",
+  "exclusive": false,
+  "source": "canva1 p13"
+ },
+ {
+  "slug": "9-pares-de-medias-antideslizante",
+  "code": null,
+  "name": "9 pares de medias antideslizante",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 28.0,
+  "sizes": [
+   "6 - 12 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/9-pares-de-medias-antideslizante.webp",
+  "exclusive": false,
+  "source": "canva1 p14"
+ },
+ {
+  "slug": "10-pares-de-medias-con-diseno",
+  "code": null,
+  "name": "10 pares de medias con diseño",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 28.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/10-pares-de-medias-con-diseno.webp",
+  "exclusive": false,
+  "source": "canva1 p15"
+ },
+ {
+  "slug": "6-pares-de-medias-gruesas",
+  "code": null,
+  "name": "6 pares de medias gruesas",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 18.0,
+  "sizes": [
+   "6 - 12 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/6-pares-de-medias-gruesas.webp",
+  "exclusive": false,
+  "source": "canva1 p16"
+ },
+ {
+  "slug": "1-media-vintage-blonda",
+  "code": null,
+  "name": "1 media vintage blonda",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 8.0,
+  "sizes": [
+   "1 - 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-vintage-blonda.webp",
+  "exclusive": false,
+  "source": "canva1 p17"
+ },
+ {
+  "slug": "1-media-lazo-largo",
+  "code": null,
+  "name": "1 media lazo largo",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 8.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-lazo-largo.webp",
+  "exclusive": false,
+  "source": "canva1 p18"
+ },
+ {
+  "slug": "1-media-flor-3d",
+  "code": null,
+  "name": "1 media flor 3d",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 6.0,
+  "sizes": [
+   "0 - 6 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-flor-3d.webp",
+  "exclusive": false,
+  "source": "canva1 p19"
+ },
+ {
+  "slug": "1-media-lazo-con-encaje",
+  "code": null,
+  "name": "1 media lazo con encaje",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 8.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-lazo-con-encaje.webp",
+  "exclusive": false,
+  "source": "canva1 p20"
+ },
+ {
+  "slug": "1-media-lazo-larga",
+  "code": null,
+  "name": "1 media lazo larga",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 8.0,
+  "sizes": [
+   "1 - 2 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-lazo-larga.webp",
+  "exclusive": false,
+  "source": "canva1 p21"
+ },
+ {
+  "slug": "1-media-pequena-de-lazo",
+  "code": null,
+  "name": "1 media pequeña de lazo",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 5.0,
+  "sizes": [
+   "0 - 6 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-pequena-de-lazo.webp",
+  "exclusive": false,
+  "source": "canva1 p22"
+ },
+ {
+  "slug": "1-media-corta-con-lazo",
+  "code": null,
+  "name": "1 media corta con lazo",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 5.0,
+  "sizes": [
+   "6 - 12 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-corta-con-lazo.webp",
+  "exclusive": false,
+  "source": "canva1 p23"
+ },
+ {
+  "slug": "1-media-flor-en-3d",
+  "code": null,
+  "name": "1 media flor en 3d",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 5.0,
+  "sizes": [
+   "0 - 6 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-flor-en-3d.webp",
+  "exclusive": false,
+  "source": "canva1 p24"
+ },
+ {
+  "slug": "1-media-con-lazo-larga",
+  "code": null,
+  "name": "1 media con lazo larga",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 8.0,
+  "sizes": [
+   "0 - 6 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-con-lazo-larga.webp",
+  "exclusive": false,
+  "source": "canva1 p25"
+ },
+ {
+  "slug": "1-media-vintage-de-algodon",
+  "code": null,
+  "name": "1 media vintage de algodón",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 8.0,
+  "sizes": [
+   "0 - 6 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-vintage-de-algodon.webp",
+  "exclusive": false,
+  "source": "canva1 p26"
+ },
+ {
+  "slug": "1-media-lazo-coquete",
+  "code": null,
+  "name": "1 media lazo coquete",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 5.0,
+  "sizes": [
+   "6 - 12 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-lazo-coquete.webp",
+  "exclusive": false,
+  "source": "canva1 p27"
+ },
+ {
+  "slug": "1-media-lazo-brillante",
+  "code": null,
+  "name": "1 media lazo brillante",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 8.0,
+  "sizes": [
+   "1 - 2 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-lazo-brillante.webp",
+  "exclusive": false,
+  "source": "canva1 p28"
+ },
+ {
+  "slug": "1-media-lazo-brilante",
+  "code": null,
+  "name": "1 media lazo brilante",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 8.0,
+  "sizes": [
+   "0 - 6 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-lazo-brilante.webp",
+  "exclusive": false,
+  "source": "canva1 p29"
+ },
+ {
+  "slug": "1-media-bucanera-con-lazo",
+  "code": null,
+  "name": "1 media bucanera con lazo",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 8.0,
+  "sizes": [
+   "1 - 2 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-bucanera-con-lazo.webp",
+  "exclusive": false,
+  "source": "canva1 p30"
+ },
+ {
+  "slug": "1-media-navidena",
+  "code": null,
+  "name": "1 media navideña",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 10.0,
+  "sizes": [
+   "6 - 12 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-navidena.webp",
+  "exclusive": false,
+  "source": "canva1 p31"
+ },
+ {
+  "slug": "1-media-navidena-2",
+  "code": null,
+  "name": "1 media navideña",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 10.0,
+  "sizes": [
+   "6 - 12 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-navidena-2.webp",
+  "exclusive": false,
+  "source": "canva1 p32"
+ },
+ {
+  "slug": "1-media-lazo-brillante-2",
+  "code": null,
+  "name": "1 media lazo brillante",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 10.0,
+  "sizes": [
+   "1 - 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-lazo-brillante-2.webp",
+  "exclusive": false,
+  "source": "canva1 p33"
+ },
+ {
+  "slug": "1-media-lazo-grande",
+  "code": null,
+  "name": "1 media lazo grande",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 10.0,
+  "sizes": [
+   "0 - 6 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-lazo-grande.webp",
+  "exclusive": false,
+  "source": "canva1 p34"
+ },
+ {
+  "slug": "1-media-largas-con-lazo",
+  "code": null,
+  "name": "1 media largas con lazo",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 10.0,
+  "sizes": [
+   "1 - 2 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-largas-con-lazo.webp",
+  "exclusive": false,
+  "source": "canva1 p35"
+ },
+ {
+  "slug": "1-media-largas-con-lazo-2",
+  "code": null,
+  "name": "1 media largas con lazo",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 6.0,
+  "sizes": [
+   "6 - 12 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-largas-con-lazo-2.webp",
+  "exclusive": false,
+  "source": "canva1 p36"
+ },
+ {
+  "slug": "1-media-largas-con-lazo-3",
+  "code": null,
+  "name": "1 media largas con lazo",
+  "category": "accesorios",
+  "subcategory": "Medias",
+  "price": 6.0,
+  "sizes": [
+   "1 - 2 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-media-largas-con-lazo-3.webp",
+  "exclusive": false,
+  "source": "canva1 p37"
+ },
+ {
+  "slug": "1-pantimedia-con-lazo",
+  "code": null,
+  "name": "1 pantimedia con lazo",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 15.0,
+  "sizes": [
+   "0 - 6 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-pantimedia-con-lazo.webp",
+  "exclusive": false,
+  "source": "canva1 p39"
+ },
+ {
+  "slug": "pack-4-pantis-conejita",
+  "code": null,
+  "name": "Pack 4 pantis conejita",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 40.0,
+  "sizes": [
+   "0 - 6 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/pack-4-pantis-conejita.webp",
+  "exclusive": false,
+  "source": "canva1 p40"
+ },
+ {
+  "slug": "pack-5-pantis-de-lazo",
+  "code": null,
+  "name": "Pack 5 pantis de lazo",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 45.0,
+  "sizes": [
+   "2 - 4 años"
+  ],
+  "material": null,
+  "image": "/catalogo/pack-5-pantis-de-lazo.webp",
+  "exclusive": false,
+  "source": "canva1 p41"
+ },
+ {
+  "slug": "pack-3-pantis-munequita",
+  "code": null,
+  "name": "Pack 3 pantis muñequita",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 32.0,
+  "sizes": [
+   "4 - 6 años"
+  ],
+  "material": null,
+  "image": "/catalogo/pack-3-pantis-munequita.webp",
+  "exclusive": false,
+  "source": "canva1 p42"
+ },
+ {
+  "slug": "pack-3-pantis-vintage",
+  "code": null,
+  "name": "Pack 3 pantis vintage",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 32.0,
+  "sizes": [
+   "2 - 4 años"
+  ],
+  "material": null,
+  "image": "/catalogo/pack-3-pantis-vintage.webp",
+  "exclusive": false,
+  "source": "canva1 p43"
+ },
+ {
+  "slug": "pack-4-pantis-corazones",
+  "code": null,
+  "name": "Pack 4 pantis corazones",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 40.0,
+  "sizes": [
+   "0 - 6 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/pack-4-pantis-corazones.webp",
+  "exclusive": false,
+  "source": "canva1 p44"
+ },
+ {
+  "slug": "pack-5-pantis-conejito",
+  "code": null,
+  "name": "Pack 5 pantis conejito",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 45.0,
+  "sizes": [
+   "0 - 6 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/pack-5-pantis-conejito.webp",
+  "exclusive": false,
+  "source": "canva1 p45"
+ },
+ {
+  "slug": "1-pantimedia-de-lazo",
+  "code": null,
+  "name": "1 pantimedia de lazo",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 15.0,
+  "sizes": [
+   "0 - 6 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-pantimedia-de-lazo.webp",
+  "exclusive": false,
+  "source": "canva1 p46"
+ },
+ {
+  "slug": "1-pantimedia-acanelado",
+  "code": null,
+  "name": "1 pantimedia acanelado",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 15.0,
+  "sizes": [
+   "2 - 4 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-pantimedia-acanelado.webp",
+  "exclusive": false,
+  "source": "canva1 p47"
+ },
+ {
+  "slug": "1-pantimedia-vintage",
+  "code": null,
+  "name": "1 pantimedia vintage",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 15.0,
+  "sizes": [
+   "1 - 2 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-pantimedia-vintage.webp",
+  "exclusive": false,
+  "source": "canva1 p48"
+ },
+ {
+  "slug": "1-pantimedia-lazo-de-tul",
+  "code": null,
+  "name": "1 pantimedia lazo de tul",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 15.0,
+  "sizes": [
+   "6 - 12 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-pantimedia-lazo-de-tul.webp",
+  "exclusive": false,
+  "source": "canva1 p49"
+ },
+ {
+  "slug": "1-pantimedia-lazo-malla",
+  "code": null,
+  "name": "1 pantimedia lazo malla",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 18.0,
+  "sizes": [
+   "2 - 4 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-pantimedia-lazo-malla.webp",
+  "exclusive": false,
+  "source": "canva1 p50"
+ },
+ {
+  "slug": "1-pantimedia-flor-3d",
+  "code": null,
+  "name": "1 pantimedia flor 3d",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 15.0,
+  "sizes": [
+   "1 - 2 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-pantimedia-flor-3d.webp",
+  "exclusive": false,
+  "source": "canva1 p51"
+ },
+ {
+  "slug": "1-pantimedia-lazo",
+  "code": null,
+  "name": "1 pantimedia lazo",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 15.0,
+  "sizes": [
+   "6 - 12 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-pantimedia-lazo.webp",
+  "exclusive": false,
+  "source": "canva1 p52"
+ },
+ {
+  "slug": "1-pantimedia-malla",
+  "code": null,
+  "name": "1 pantimedia malla",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 15.0,
+  "sizes": [
+   "6 - 12 meses"
+  ],
+  "material": null,
+  "image": "/catalogo/1-pantimedia-malla.webp",
+  "exclusive": false,
+  "source": "canva1 p53"
+ },
+ {
+  "slug": "1-pantimedia-con-lazo-malla",
+  "code": null,
+  "name": "1 pantimedia con lazo malla",
+  "category": "accesorios",
+  "subcategory": "Pantimedias",
+  "price": 12.0,
+  "sizes": [
+   "1 - 2 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-pantimedia-con-lazo-malla.webp",
+  "exclusive": false,
+  "source": "canva1 p54"
+ },
+ {
+  "slug": "juego-3pz-familiar",
+  "code": null,
+  "name": "Juego 3pz familiar",
+  "category": "accesorios",
+  "subcategory": "Sombreros y gorros",
+  "price": 32.0,
+  "sizes": [
+   "hasta 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/juego-3pz-familiar.webp",
+  "exclusive": false,
+  "source": "canva1 p56"
+ },
+ {
+  "slug": "juego-2pz-mama-bebe",
+  "code": null,
+  "name": "Juego 2pz mamá & bebe",
+  "category": "accesorios",
+  "subcategory": "Sombreros y gorros",
+  "price": 22.0,
+  "sizes": [
+   "hasta 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/juego-2pz-mama-bebe.webp",
+  "exclusive": false,
+  "source": "canva1 p57"
+ },
+ {
+  "slug": "juego-2pz-mama-bebe-2",
+  "code": null,
+  "name": "Juego 2pz mamá & bebe",
+  "category": "accesorios",
+  "subcategory": "Sombreros y gorros",
+  "price": 22.0,
+  "sizes": [
+   "hasta 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/juego-2pz-mama-bebe-2.webp",
+  "exclusive": false,
+  "source": "canva1 p58"
+ },
+ {
+  "slug": "1-pz-boina-de-conejita",
+  "code": null,
+  "name": "1 pz boina de conejita",
+  "category": "accesorios",
+  "subcategory": "Sombreros y gorros",
+  "price": 9.0,
+  "sizes": [
+   "hasta 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-pz-boina-de-conejita.webp",
+  "exclusive": false,
+  "source": "canva1 p59"
+ },
+ {
+  "slug": "1-pz-boina-de-carita",
+  "code": null,
+  "name": "1 pz boina de carita",
+  "category": "accesorios",
+  "subcategory": "Sombreros y gorros",
+  "price": 9.0,
+  "sizes": [
+   "hasta 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-pz-boina-de-carita.webp",
+  "exclusive": false,
+  "source": "canva1 p60"
+ },
+ {
+  "slug": "gorrita-tejida-conejita",
+  "code": null,
+  "name": "Gorrita tejida conejita",
+  "category": "accesorios",
+  "subcategory": "Sombreros y gorros",
+  "price": 12.0,
+  "sizes": [
+   "hasta 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/gorrita-tejida-conejita.webp",
+  "exclusive": false,
+  "source": "canva1 p61"
+ },
+ {
+  "slug": "gorrito-con-orejitas",
+  "code": null,
+  "name": "Gorrito con orejitas",
+  "category": "accesorios",
+  "subcategory": "Sombreros y gorros",
+  "price": 12.0,
+  "sizes": [
+   "hasta 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/gorrito-con-orejitas.webp",
+  "exclusive": false,
+  "source": "canva1 p62"
+ },
+ {
+  "slug": "gorrita-tejida-trenzita",
+  "code": null,
+  "name": "Gorrita tejida trenzita",
+  "category": "accesorios",
+  "subcategory": "Sombreros y gorros",
+  "price": 15.0,
+  "sizes": [
+   "hasta 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/gorrita-tejida-trenzita.webp",
+  "exclusive": false,
+  "source": "canva1 p63"
+ },
+ {
+  "slug": "1-pz-boina-de-flores",
+  "code": null,
+  "name": "1 PZ Boina de flores",
+  "category": "accesorios",
+  "subcategory": "Sombreros y gorros",
+  "price": 9.0,
+  "sizes": [
+   "hasta 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/1-pz-boina-de-flores.webp",
+  "exclusive": false,
+  "source": "canva1 p64"
+ },
+ {
+  "slug": "boina-de-conejita-1pz",
+  "code": null,
+  "name": "Boina de conejita 1PZ",
+  "category": "accesorios",
+  "subcategory": "Sombreros y gorros",
+  "price": 9.0,
+  "sizes": [
+   "hasta 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/boina-de-conejita-1pz.webp",
+  "exclusive": false,
+  "source": "canva1 p65"
+ },
+ {
+  "slug": "boina-de-flores-1pz",
+  "code": null,
+  "name": "Boina de flores 1pz",
+  "category": "accesorios",
+  "subcategory": "Sombreros y gorros",
+  "price": 9.0,
+  "sizes": [
+   "hasta 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/boina-de-flores-1pz.webp",
+  "exclusive": false,
+  "source": "canva1 p66"
+ },
+ {
+  "slug": "gorrito-con-orejitas-2",
+  "code": null,
+  "name": "Gorrito con orejitas",
+  "category": "accesorios",
+  "subcategory": "Sombreros y gorros",
+  "price": 9.0,
+  "sizes": [
+   "hasta 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/gorrito-con-orejitas-2.webp",
+  "exclusive": false,
+  "source": "canva1 p67"
+ },
+ {
+  "slug": "gorrita-con-orejitas",
+  "code": null,
+  "name": "Gorrita con orejitas",
+  "category": "accesorios",
+  "subcategory": "Sombreros y gorros",
+  "price": 9.0,
+  "sizes": [
+   "hasta 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/gorrita-con-orejitas.webp",
+  "exclusive": false,
+  "source": "canva1 p68"
+ },
+ {
+  "slug": "gorrito-tejido",
+  "code": null,
+  "name": "Gorrito tejido",
+  "category": "accesorios",
+  "subcategory": "Sombreros y gorros",
+  "price": 9.0,
+  "sizes": [
+   "hasta 3 años"
+  ],
+  "material": null,
+  "image": "/catalogo/gorrito-tejido.webp",
+  "exclusive": false,
+  "source": "canva1 p69"
+ },
+ {
+  "slug": "zapato-flor-blanco",
+  "code": null,
+  "name": "Zapato flor blanco",
+  "category": "accesorios",
+  "subcategory": "Zapatos",
+  "price": 22.0,
+  "sizes": [
+   "21 (12.3cm)"
+  ],
+  "material": null,
+  "image": "/catalogo/zapato-flor-blanco.webp",
+  "exclusive": false,
+  "source": "canva1 p71"
+ },
+ {
+  "slug": "zapato-lazo-blanco",
+  "code": null,
+  "name": "Zapato lazo blanco",
+  "category": "accesorios",
+  "subcategory": "Zapatos",
+  "price": 22.0,
+  "sizes": [
+   "21 (12.5cm)"
+  ],
+  "material": null,
+  "image": "/catalogo/zapato-lazo-blanco.webp",
+  "exclusive": false,
+  "source": "canva1 p72"
+ },
+ {
+  "slug": "zapato-lazo-blanco-2",
+  "code": null,
+  "name": "Zapato lazo blanco",
+  "category": "accesorios",
+  "subcategory": "Zapatos",
+  "price": 22.0,
+  "sizes": [
+   "11 cm",
+   "12 cm"
+  ],
+  "material": null,
+  "image": "/catalogo/zapato-lazo-blanco-2.webp",
+  "exclusive": false,
+  "source": "canva1 p73"
+ },
+ {
+  "slug": "zapato-blanco-flores",
+  "code": null,
+  "name": "Zapato blanco flores",
+  "category": "accesorios",
+  "subcategory": "Zapatos",
+  "price": 22.0,
+  "sizes": [
+   "11 cm",
+   "12 cm"
+  ],
+  "material": null,
+  "image": "/catalogo/zapato-blanco-flores.webp",
+  "exclusive": false,
+  "source": "canva1 p74"
+ },
+ {
+  "slug": "zapato-dorado-corazon",
+  "code": null,
+  "name": "Zapato dorado corazón",
+  "category": "accesorios",
+  "subcategory": "Zapatos",
+  "price": 22.0,
+  "sizes": [
+   "12 cm",
+   "13cm"
+  ],
+  "material": null,
+  "image": "/catalogo/zapato-dorado-corazon.webp",
+  "exclusive": false,
+  "source": "canva1 p75"
+ },
+ {
+  "slug": "zapato-rosa-lazo-grande",
+  "code": null,
+  "name": "Zapato rosa lazo grande",
+  "category": "accesorios",
+  "subcategory": "Zapatos",
+  "price": 22.0,
+  "sizes": [
+   "11 cm",
+   "12 cm",
+   "13cm"
+  ],
+  "material": null,
+  "image": "/catalogo/zapato-rosa-lazo-grande.webp",
+  "exclusive": false,
+  "source": "canva1 p76"
+ },
+ {
+  "slug": "zapato-negro-brillante",
+  "code": null,
+  "name": "Zapato negro brillante",
+  "category": "accesorios",
+  "subcategory": "Zapatos",
+  "price": 22.0,
+  "sizes": [
+   "12 cm",
+   "13cm"
+  ],
+  "material": null,
+  "image": "/catalogo/zapato-negro-brillante.webp",
+  "exclusive": false,
+  "source": "canva1 p77"
+ },
+ {
+  "slug": "zapatito-rojo-n-02",
+  "code": null,
+  "name": "Zapatito rojo n°02",
+  "category": "accesorios",
+  "subcategory": "Zapatos",
+  "price": 22.0,
+  "sizes": [
+   "19 (10.3 cm)"
+  ],
+  "material": null,
+  "image": "/catalogo/zapatito-rojo-n-02.webp",
+  "exclusive": false,
+  "source": "canva1 p78"
+ },
+ {
+  "slug": "zapatito-rojo-n-03",
+  "code": null,
+  "name": "Zapatito rojo n°03",
+  "category": "accesorios",
+  "subcategory": "Zapatos",
+  "price": 22.0,
+  "sizes": [
+   "19 (10.3 cm)"
+  ],
+  "material": null,
+  "image": "/catalogo/zapatito-rojo-n-03.webp",
+  "exclusive": false,
+  "source": "canva1 p79"
+ },
+ {
+  "slug": "zapatito-rojo-n-04",
+  "code": null,
+  "name": "Zapatito rojo n°04",
+  "category": "accesorios",
+  "subcategory": "Zapatos",
+  "price": 22.0,
+  "sizes": [
+   "20 (11.5 cm)"
+  ],
+  "material": null,
+  "image": "/catalogo/zapatito-rojo-n-04.webp",
+  "exclusive": false,
+  "source": "canva1 p80"
+ },
+ {
+  "slug": "zapatito-rojo-n-06",
+  "code": null,
+  "name": "Zapatito rojo n°06",
+  "category": "accesorios",
+  "subcategory": "Zapatos",
+  "price": 22.0,
+  "sizes": [
+   "11 cm",
+   "12 cm",
+   "13 cm"
+  ],
+  "material": null,
+  "image": "/catalogo/zapatito-rojo-n-06.webp",
+  "exclusive": false,
+  "source": "canva1 p81"
+ },
+ {
+  "slug": "ballerina-lazo-negro",
+  "code": null,
+  "name": "Ballerina lazo negro",
+  "category": "accesorios",
+  "subcategory": "Zapatos",
+  "price": 32.0,
+  "sizes": [
+   "23 (14 cm)"
+  ],
+  "material": null,
+  "image": "/catalogo/ballerina-lazo-negro.webp",
+  "exclusive": false,
+  "source": "canva1 p82"
+ },
+ {
+  "slug": "corona-avejita",
+  "code": null,
+  "name": "Corona avejita",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 12.0,
+  "sizes": [],
+  "material": null,
+  "image": "/catalogo/corona-avejita.webp",
+  "exclusive": false,
+  "source": "canva1 p84"
+ },
+ {
+  "slug": "corona-margarita",
+  "code": null,
+  "name": "Corona margarita",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 12.0,
+  "sizes": [],
+  "material": null,
+  "image": "/catalogo/corona-margarita.webp",
+  "exclusive": false,
+  "source": "canva1 p85"
+ },
+ {
+  "slug": "corona-lazo-rosa",
+  "code": null,
+  "name": "Corona lazo rosa",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 12.0,
+  "sizes": [],
+  "material": null,
+  "image": "/catalogo/corona-lazo-rosa.webp",
+  "exclusive": false,
+  "source": "canva1 p86"
+ },
+ {
+  "slug": "corona-margarita-blanca",
+  "code": null,
+  "name": "Corona margarita blanca",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 12.0,
+  "sizes": [],
+  "material": null,
+  "image": "/catalogo/corona-margarita-blanca.webp",
+  "exclusive": false,
+  "source": "canva1 p87"
+ },
+ {
+  "slug": "corona-margarita-blanca-y-pompones",
+  "code": null,
+  "name": "Corona margarita blanca y pompones",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 12.0,
+  "sizes": [],
+  "material": null,
+  "image": "/catalogo/corona-margarita-blanca-y-pompones.webp",
+  "exclusive": false,
+  "source": "canva1 p88"
+ },
+ {
+  "slug": "corona-rosa-margarita-blanca",
+  "code": null,
+  "name": "Corona rosa margarita blanca",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 12.0,
+  "sizes": [],
+  "material": null,
+  "image": "/catalogo/corona-rosa-margarita-blanca.webp",
+  "exclusive": false,
+  "source": "canva1 p89"
+ },
+ {
+  "slug": "pack-lentes-lazos",
+  "code": null,
+  "name": "Pack lentes + lazos",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 15.0,
+  "sizes": [],
+  "material": null,
+  "image": "/catalogo/pack-lentes-lazos.webp",
+  "exclusive": false,
+  "source": "canva1 p90"
+ },
+ {
+  "slug": "pack-lentes-lazos-2",
+  "code": null,
+  "name": "Pack lentes + lazos",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 15.0,
+  "sizes": [],
+  "material": null,
+  "image": "/catalogo/pack-lentes-lazos-2.webp",
+  "exclusive": false,
+  "source": "canva1 p91"
+ },
+ {
+  "slug": "corona-flores-blancas",
+  "code": null,
+  "name": "Corona flores blancas",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 10.0,
+  "sizes": [],
+  "material": null,
+  "image": "/catalogo/corona-flores-blancas.webp",
+  "exclusive": false,
+  "source": "canva1 p92"
+ },
+ {
+  "slug": "corona-flores-purpura",
+  "code": null,
+  "name": "Corona flores purpura",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 10.0,
+  "sizes": [],
+  "material": null,
+  "image": "/catalogo/corona-flores-purpura.webp",
+  "exclusive": false,
+  "source": "canva1 p93"
+ },
+ {
+  "slug": "corona-flores-rosa",
+  "code": null,
+  "name": "Corona flores rosa",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 10.0,
+  "sizes": [],
+  "material": null,
+  "image": "/catalogo/corona-flores-rosa.webp",
+  "exclusive": false,
+  "source": "canva1 p94"
+ },
+ {
+  "slug": "corona-perlas-azul",
+  "code": null,
+  "name": "Corona perlas azul",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 10.0,
+  "sizes": [],
+  "material": null,
+  "image": "/catalogo/corona-perlas-azul.webp",
+  "exclusive": false,
+  "source": "canva1 p95"
+ },
+ {
+  "slug": "corona-margarita-2",
+  "code": null,
+  "name": "Corona margarita",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 10.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p96"
+ },
+ {
+  "slug": "corona-de-perlas-blanca",
+  "code": null,
+  "name": "Corona de perlas blanca",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 10.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p97"
+ },
+ {
+  "slug": "vinchas-flores-3d",
+  "code": null,
+  "name": "Vinchas flores 3D",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 5.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p98"
+ },
+ {
+  "slug": "vincha-elastica-de-flores",
+  "code": null,
+  "name": "Vincha elastica de flores",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 5.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p99"
+ },
+ {
+  "slug": "vincha-flores-3d",
+  "code": null,
+  "name": "Vincha flores 3D",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 5.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p100"
+ },
+ {
+  "slug": "corona-perlas-purpura",
+  "code": null,
+  "name": "Corona perlas purpura",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 10.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p101"
+ },
+ {
+  "slug": "vincha-de-flores-3d",
+  "code": null,
+  "name": "Vincha de flores 3D",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 5.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p102"
+ },
+ {
+  "slug": "vincha-de-flores-3d-2",
+  "code": null,
+  "name": "Vincha de flores 3D",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 5.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p103"
+ },
+ {
+  "slug": "vincha-de-flores-3d-3",
+  "code": null,
+  "name": "Vincha de flores 3D",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 5.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p104"
+ },
+ {
+  "slug": "vincha-de-flores-3d-4",
+  "code": null,
+  "name": "Vincha de flores 3D",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 5.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p105"
+ },
+ {
+  "slug": "vincha-de-flores-3d-5",
+  "code": null,
+  "name": "Vincha de flores 3D",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 5.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p106"
+ },
+ {
+  "slug": "vincha-flores-dorado",
+  "code": null,
+  "name": "Vincha flores dorado",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 10.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p107"
+ },
+ {
+  "slug": "corona-flores-dorado",
+  "code": null,
+  "name": "Corona flores dorado",
+  "category": "accesorios",
+  "subcategory": "Coronas y vinchas",
+  "price": 8.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p108"
+ },
+ {
+  "slug": "banderin-mariposa-cumple",
+  "code": null,
+  "name": "Banderin mariposa cumple",
+  "category": "accesorios",
+  "subcategory": "Decoración",
+  "price": 25.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p110"
+ },
+ {
+  "slug": "banderin-arcoiris-cumple",
+  "code": null,
+  "name": "Banderin arcoiris cumple",
+  "category": "accesorios",
+  "subcategory": "Decoración",
+  "price": 25.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p111"
+ },
+ {
+  "slug": "banderin-rosado-cumple",
+  "code": null,
+  "name": "Banderin rosado cumple",
+  "category": "accesorios",
+  "subcategory": "Decoración",
+  "price": 25.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p112"
+ },
+ {
+  "slug": "banderin-margarita-cumple",
+  "code": null,
+  "name": "Banderin margarita cumple",
+  "category": "accesorios",
+  "subcategory": "Decoración",
+  "price": 25.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p113"
+ },
+ {
+  "slug": "banderin-margarita-cumple-2",
+  "code": null,
+  "name": "Banderin margarita cumple",
+  "category": "accesorios",
+  "subcategory": "Decoración",
+  "price": 25.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p114"
+ },
+ {
+  "slug": "guirnalda-cumple-ano",
+  "code": null,
+  "name": "Guirnalda cumple año",
+  "category": "accesorios",
+  "subcategory": "Decoración",
+  "price": 10.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p115"
+ },
+ {
+  "slug": "letrero-cumple-meses",
+  "code": null,
+  "name": "Letrero Cumple meses",
+  "category": "accesorios",
+  "subcategory": "Decoración",
+  "price": 20.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p116"
+ },
+ {
+  "slug": "letrero-cumple-meses-2",
+  "code": null,
+  "name": "Letrero cumple meses",
+  "category": "accesorios",
+  "subcategory": "Decoración",
+  "price": 20.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p117"
+ },
+ {
+  "slug": "ligas-en-pote-de-flor",
+  "code": null,
+  "name": "Ligas en pote de flor",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 3.5,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p119"
+ },
+ {
+  "slug": "ligas-en-pote-de-flor-2",
+  "code": null,
+  "name": "Ligas en pote de flor",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 3.5,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p120"
+ },
+ {
+  "slug": "ligas-en-pote-rosa",
+  "code": null,
+  "name": "Ligas en pote rosa",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 3.5,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p121"
+ },
+ {
+  "slug": "ligas-en-pote-rosa-2",
+  "code": null,
+  "name": "Ligas en pote rosa",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 3.5,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p122"
+ },
+ {
+  "slug": "ligas-envase-carita",
+  "code": null,
+  "name": "Ligas envase carita",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 4.5,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p123"
+ },
+ {
+  "slug": "ligas-envase-carita-2",
+  "code": null,
+  "name": "Ligas envase carita",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 4.5,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p124"
+ },
+ {
+  "slug": "ligas-envase-grande",
+  "code": null,
+  "name": "Ligas envase grande",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 6.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p125"
+ },
+ {
+  "slug": "ligas-envase-grande-2",
+  "code": null,
+  "name": "Ligas envase grande",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 6.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p126"
+ },
+ {
+  "slug": "piojitos-en-pote",
+  "code": null,
+  "name": "Piojitos en pote",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 4.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p127"
+ },
+ {
+  "slug": "piojitos-en-pote-2",
+  "code": null,
+  "name": "Piojitos en pote",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 4.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p128"
+ },
+ {
+  "slug": "piojitos-en-pote-gordito",
+  "code": null,
+  "name": "Piojitos en pote gordito",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 7.5,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p129"
+ },
+ {
+  "slug": "piojitos-en-pote-gordito-2",
+  "code": null,
+  "name": "Piojitos en pote gordito",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 7.5,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p130"
+ },
+ {
+  "slug": "ligas-en-pote-lazo",
+  "code": null,
+  "name": "Ligas en pote lazo",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 6.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p131"
+ },
+ {
+  "slug": "ligas-en-pote-lazo-2",
+  "code": null,
+  "name": "Ligas en pote lazo",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 6.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p132"
+ },
+ {
+  "slug": "ligas-en-balde-mediano",
+  "code": null,
+  "name": "Ligas en balde mediano",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 7.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p133"
+ },
+ {
+  "slug": "ligas-en-balde-mediano-2",
+  "code": null,
+  "name": "Ligas en balde mediano",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 7.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p134"
+ },
+ {
+  "slug": "ligas-en-balde-mediano-3",
+  "code": null,
+  "name": "Ligas en balde mediano",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 7.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p135"
+ },
+ {
+  "slug": "ligas-en-balde-mediano-4",
+  "code": null,
+  "name": "Ligas en balde mediano",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 7.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p136"
+ },
+ {
+  "slug": "poijito-envase-largo",
+  "code": null,
+  "name": "Poijito envase largo",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 4.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p137"
+ },
+ {
+  "slug": "ligas-envase-cuadrado",
+  "code": null,
+  "name": "Ligas Envase cuadrado",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 4.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p138"
+ },
+ {
+  "slug": "maripolazo",
+  "code": null,
+  "name": "Maripolazo",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 4.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p139"
+ },
+ {
+  "slug": "maripolazo-2",
+  "code": null,
+  "name": "Maripolazo",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 4.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p140"
+ },
+ {
+  "slug": "multiganchos",
+  "code": null,
+  "name": "Multiganchos",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 6.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p141"
+ },
+ {
+  "slug": "multiganchos-2",
+  "code": null,
+  "name": "Multiganchos",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 6.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p142"
+ },
+ {
+  "slug": "multiganchos-3",
+  "code": null,
+  "name": "Multiganchos",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 6.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p143"
+ },
+ {
+  "slug": "lazos-coquete",
+  "code": null,
+  "name": "Lazos coquete",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 5.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p144"
+ },
+ {
+  "slug": "lazos-coquete-2",
+  "code": null,
+  "name": "Lazos coquete",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 5.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p145"
+ },
+ {
+  "slug": "vincha-lazo",
+  "code": null,
+  "name": "Vincha lazo",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 3.5,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p146"
+ },
+ {
+  "slug": "lazo-capibara",
+  "code": null,
+  "name": "Lazo capibara",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 3.5,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p147"
+ },
+ {
+  "slug": "lazo-capibara-2",
+  "code": null,
+  "name": "Lazo capibara",
+  "category": "accesorios",
+  "subcategory": "Accesorios de cabello",
+  "price": 3.5,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva1 p148"
+ },
+ {
+  "slug": "rvi001",
+  "code": "RVI001",
+  "name": "Vestido “rosseta”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 49.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Algodón + Encaje",
+  "image": "/catalogo/rvi001.webp",
+  "exclusive": false,
+  "source": "canva2 p6"
+ },
+ {
+  "slug": "rvi004",
+  "code": "RVI004",
+  "name": "Vestido “encanto de flores”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 48.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Algodón + Encaje",
+  "image": "/catalogo/rvi004.webp",
+  "exclusive": false,
+  "source": "canva2 p7"
+ },
+ {
+  "slug": "rvi005",
+  "code": "RVI005",
+  "name": "Romper “bordado de amor”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 45.0,
+  "sizes": [
+   "3 - 6 meses"
+  ],
+  "material": "Algodón + Encaje",
+  "image": "/catalogo/rvi005.webp",
+  "exclusive": false,
+  "source": "canva2 p8"
+ },
+ {
+  "slug": "rvi006",
+  "code": "RVI006",
+  "name": "Vestido “sueño de encaje”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 48.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Algodón + Encaje",
+  "image": "/catalogo/rvi006.webp",
+  "exclusive": false,
+  "source": "canva2 p9"
+ },
+ {
+  "slug": "rvi007",
+  "code": "RVI007",
+  "name": "Vestido “nube de rosas”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 48.0,
+  "sizes": [
+   "9 - 12 meses",
+   "12 - 18 meses"
+  ],
+  "material": "Algodón + Encaje",
+  "image": "/catalogo/rvi007.webp",
+  "exclusive": false,
+  "source": "canva2 p10"
+ },
+ {
+  "slug": "rvi008",
+  "code": "RVI008",
+  "name": "Romper “encaje perfecto”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 45.0,
+  "sizes": [
+   "3 - 6 meses"
+  ],
+  "material": "Algodón + Encaje",
+  "image": "/catalogo/rvi008.webp",
+  "exclusive": false,
+  "source": "canva2 p11"
+ },
+ {
+  "slug": "rvi009",
+  "code": "RVI009",
+  "name": "Romper “cisne blanco”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 45.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Algodón + Encaje",
+  "image": "/catalogo/rvi009.webp",
+  "exclusive": false,
+  "source": "canva2 p12"
+ },
+ {
+  "slug": "rvi010",
+  "code": "RVI010",
+  "name": "Vestido “jardín celeste”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 48.0,
+  "sizes": [
+   "9 - 12 meses",
+   "1 - 2 años"
+  ],
+  "material": "Algodón + Encaje",
+  "image": "/catalogo/rvi010.webp",
+  "exclusive": false,
+  "source": "canva2 p13"
+ },
+ {
+  "slug": "rvi011",
+  "code": "RVI011",
+  "name": "Vestido “dulce princesa”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 45.0,
+  "sizes": [
+   "1 - 3 meses"
+  ],
+  "material": "Encaje + Tul",
+  "image": "/catalogo/rvi011.webp",
+  "exclusive": false,
+  "source": "canva2 p14"
+ },
+ {
+  "slug": "rvi012",
+  "code": "RVI012",
+  "name": "Vestido “elegancia eterna”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 45.0,
+  "sizes": [
+   "6 - 9 meses",
+   "9 - 12 meses"
+  ],
+  "material": "Algodón + Tul",
+  "image": "/catalogo/rvi012.webp",
+  "exclusive": false,
+  "source": "canva2 p15"
+ },
+ {
+  "slug": "rvi013",
+  "code": "RVI013",
+  "name": "Vestido “primavera rosa”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 45.0,
+  "sizes": [
+   "0 - 3 meses"
+  ],
+  "material": "Algodón + Tul",
+  "image": "/catalogo/rvi013.webp",
+  "exclusive": false,
+  "source": "canva2 p16"
+ },
+ {
+  "slug": "rvi014",
+  "code": "RVI014",
+  "name": "Vestido “hechizo de tul”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 45.0,
+  "sizes": [
+   "0 - 3 meses",
+   "3 - 6 meses"
+  ],
+  "material": "Algodón + Tul",
+  "image": "/catalogo/rvi014.webp",
+  "exclusive": false,
+  "source": "canva2 p17"
+ },
+ {
+  "slug": "rvi015",
+  "code": "RVI015",
+  "name": "Vestido “cuento de hadas”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 45.0,
+  "sizes": [
+   "3 - 6 meses"
+  ],
+  "material": "Algodón + Tul",
+  "image": "/catalogo/rvi015.webp",
+  "exclusive": false,
+  "source": "canva2 p18"
+ },
+ {
+  "slug": "rvi016",
+  "code": "RVI016",
+  "name": "Romper “baby pink”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 45.0,
+  "sizes": [
+   "6 - 12 meses"
+  ],
+  "material": "Encaje + Algodón",
+  "image": "/catalogo/rvi016.webp",
+  "exclusive": false,
+  "source": "canva2 p19"
+ },
+ {
+  "slug": "rvi017",
+  "code": "RVI017",
+  "name": "Romper “dulce aleteo”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 45.0,
+  "sizes": [
+   "3 - 6 meses"
+  ],
+  "material": "Encaje + Algodón",
+  "image": "/catalogo/rvi017.webp",
+  "exclusive": false,
+  "source": "canva2 p20"
+ },
+ {
+  "slug": "rvi018",
+  "code": "RVI018",
+  "name": "Romper “mi primer sueño”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 45.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Algodón",
+  "image": "/catalogo/rvi018.webp",
+  "exclusive": false,
+  "source": "canva2 p21"
+ },
+ {
+  "slug": "rvi019",
+  "code": "RVI019",
+  "name": "Romper “Jardín de hadas”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 38.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Tul + Dacrón",
+  "image": "/catalogo/rvi019.webp",
+  "exclusive": false,
+  "source": "canva2 p22"
+ },
+ {
+  "slug": "rvi020",
+  "code": "RVI020",
+  "name": "Romper “eterno otoño”",
+  "category": "bebe-1-3",
+  "subcategory": "Vintage",
+  "price": 38.0,
+  "sizes": [
+   "3 - 6 meses",
+   "6 - 9 meses"
+  ],
+  "material": "Algodón",
+  "image": "/catalogo/rvi020.webp",
+  "exclusive": false,
+  "source": "canva2 p23"
+ },
+ {
+  "slug": "cje004",
+  "code": "CJE004",
+  "name": "Conjunto “disney”",
+  "category": "bebe-1-3",
+  "subcategory": "Conjuntos jeans",
+  "price": 40.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Mezclilla + Elastano",
+  "image": "/catalogo/cje004.webp",
+  "exclusive": false,
+  "source": "canva2 p25"
+ },
+ {
+  "slug": "cje032",
+  "code": "CJE032",
+  "name": "Conjunto primavera",
+  "category": "bebe-1-3",
+  "subcategory": "Conjuntos jeans",
+  "price": 40.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Mezclilla + Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p26"
+ },
+ {
+  "slug": "cje034",
+  "code": "CJE034",
+  "name": "Set rosa de lazos",
+  "category": "bebe-1-3",
+  "subcategory": "Conjuntos jeans",
+  "price": 40.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p27"
+ },
+ {
+  "slug": "cje036",
+  "code": "CJE036",
+  "name": "Conjunto ANTONELLA",
+  "category": "bebe-1-3",
+  "subcategory": "Conjuntos jeans",
+  "price": 40.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p28"
+ },
+ {
+  "slug": "cje037",
+  "code": "CJE037",
+  "name": "Conjunto rayas rosas",
+  "category": "bebe-1-3",
+  "subcategory": "Conjuntos jeans",
+  "price": 40.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p29"
+ },
+ {
+  "slug": "cje043",
+  "code": "CJE043",
+  "name": "Conjunto amor",
+  "category": "bebe-1-3",
+  "subcategory": "Conjuntos jeans",
+  "price": 35.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p30"
+ },
+ {
+  "slug": "cje046",
+  "code": "CJE046",
+  "name": "Conjunto mini cherry",
+  "category": "bebe-1-3",
+  "subcategory": "Conjuntos jeans",
+  "price": 45.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p31"
+ },
+ {
+  "slug": "cje047",
+  "code": "CJE047",
+  "name": "Conjunto polar de flores",
+  "category": "bebe-1-3",
+  "subcategory": "Conjuntos jeans",
+  "price": 45.0,
+  "sizes": [
+   "18 - 24 meses",
+   "2 - 3 años"
+  ],
+  "material": "Mezclilla + Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p32"
+ },
+ {
+  "slug": "cje048",
+  "code": "CJE048",
+  "name": "Conjunto beisbol",
+  "category": "bebe-1-3",
+  "subcategory": "Conjuntos jeans",
+  "price": 45.0,
+  "sizes": [
+   "12 - 18 meses",
+   "2 - 3 años"
+  ],
+  "material": "Mezclilla + Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p33"
+ },
+ {
+  "slug": "cje049",
+  "code": "CJE049",
+  "name": "Conjunto bonita",
+  "category": "bebe-1-3",
+  "subcategory": "Conjuntos jeans",
+  "price": 45.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Mezclilla + Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p34"
+ },
+ {
+  "slug": "cje050",
+  "code": "CJE050",
+  "name": "Conjunto abejita",
+  "category": "bebe-1-3",
+  "subcategory": "Conjuntos jeans",
+  "price": 45.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Mezclilla + Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p35"
+ },
+ {
+  "slug": "cje051",
+  "code": "CJE051",
+  "name": "Conjunto abigail",
+  "category": "bebe-1-3",
+  "subcategory": "Conjuntos jeans",
+  "price": 45.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p36"
+ },
+ {
+  "slug": "cje052",
+  "code": "CJE052",
+  "name": "Conjunto fresita",
+  "category": "bebe-1-3",
+  "subcategory": "Conjuntos jeans",
+  "price": 40.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p37"
+ },
+ {
+  "slug": "rta001",
+  "code": "RTA001",
+  "name": "Romper “Abejita”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 40.0,
+  "sizes": [
+   "6 - 9 meses",
+   "12 - 18 meses"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p39"
+ },
+ {
+  "slug": "rta003",
+  "code": "RTA003",
+  "name": "Romper “abejita”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 40.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Elastano + Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p40"
+ },
+ {
+  "slug": "rta005",
+  "code": "RTA005",
+  "name": "Romper “abejita”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 30.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p41"
+ },
+ {
+  "slug": "rta007",
+  "code": "RTA007",
+  "name": "Romper de abeja",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 32.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Baby Corduroy",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p42"
+ },
+ {
+  "slug": "rta008",
+  "code": "RTA008",
+  "name": "Romper de abeja",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 32.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Rib + Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p43"
+ },
+ {
+  "slug": "rta009",
+  "code": "RTA009",
+  "name": "Vestido de abejita",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 30.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p44"
+ },
+ {
+  "slug": "rta010",
+  "code": "RTA010",
+  "name": "Romper “vaquita bebé”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 40.0,
+  "sizes": [
+   "6 - 12 meses"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p45"
+ },
+ {
+  "slug": "rta011",
+  "code": "RTA011",
+  "name": "Romper “vaquita”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 40.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p46"
+ },
+ {
+  "slug": "rta012",
+  "code": "RTA012",
+  "name": "Romper “vaquita 2D”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 40.0,
+  "sizes": [
+   "1 - 3 meses"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p47"
+ },
+ {
+  "slug": "rta013",
+  "code": "RTA013",
+  "name": "Romper de moana",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 32.0,
+  "sizes": [
+   "1 - 2 años"
+  ],
+  "material": "Algodón + Encaje",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p48"
+ },
+ {
+  "slug": "rta014",
+  "code": "RTA014",
+  "name": "Romper “AURORA”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 40.0,
+  "sizes": [
+   "3 - 6 meses"
+  ],
+  "material": "Algodón + Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p49"
+ },
+ {
+  "slug": "rta015",
+  "code": "RTA015",
+  "name": "Romper “Alicia”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 38.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Algodón + Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p50"
+ },
+ {
+  "slug": "rta016",
+  "code": "RTA016",
+  "name": "Romper “BELLA”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 35.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Algodón + Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p51"
+ },
+ {
+  "slug": "rta017",
+  "code": "RTA017",
+  "name": "Romper “jazmín”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 38.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Satín + Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p52"
+ },
+ {
+  "slug": "rta018",
+  "code": "RTA018",
+  "name": "Romper “sinerita”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 35.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Algodón + Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p53"
+ },
+ {
+  "slug": "rta019",
+  "code": "RTA019",
+  "name": "Romper “sirenita”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 35.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Elastano + Dacrón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p54"
+ },
+ {
+  "slug": "rta020",
+  "code": "RTA020",
+  "name": "Romper “rapunzel”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 38.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Algodón + Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p55"
+ },
+ {
+  "slug": "rta021",
+  "code": "RTA021",
+  "name": "Romper “tinkerbell”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 35.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Dacrón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p56"
+ },
+ {
+  "slug": "rta023",
+  "code": "RTA023",
+  "name": "Romper “blanca nieves”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 35.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Oxford + Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p57"
+ },
+ {
+  "slug": "rta025",
+  "code": "RTA025",
+  "name": "Romper “blanca nieves”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 35.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p58"
+ },
+ {
+  "slug": "rta026",
+  "code": "RTA026",
+  "name": "Romper “blanca nieves”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 35.0,
+  "sizes": [
+   "0 - 3 meses"
+  ],
+  "material": "Oxford + Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p59"
+ },
+ {
+  "slug": "rta027",
+  "code": "RTA027",
+  "name": "Romper cenicienta",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 35.0,
+  "sizes": [
+   "3 - 6 meses"
+  ],
+  "material": "Oxford + Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p60"
+ },
+ {
+  "slug": "rvi022",
+  "code": "RVI022",
+  "name": "Romper “ABEJITA”",
+  "category": "bebe-1-3",
+  "subcategory": "Temáticas cumplemes",
+  "price": 40.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Tul + Dacrón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p61"
+ },
+ {
+  "slug": "rve003",
+  "code": "RVE003",
+  "name": "Romper “osita”",
+  "category": "bebe-1-3",
+  "subcategory": "Rompers de verano",
+  "price": 40.0,
+  "sizes": [
+   "1 - 3 meses"
+  ],
+  "material": "Algodón + Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p63"
+ },
+ {
+  "slug": "rve004",
+  "code": "RVE004",
+  "name": "Romper “FLORES 2D”",
+  "category": "bebe-1-3",
+  "subcategory": "Rompers de verano",
+  "price": 35.0,
+  "sizes": [
+   "1 - 3 meses"
+  ],
+  "material": "Oxford + Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p64"
+ },
+ {
+  "slug": "rve005",
+  "code": "RVE005",
+  "name": "Romper “BEIGE”",
+  "category": "bebe-1-3",
+  "subcategory": "Rompers de verano",
+  "price": 35.0,
+  "sizes": [
+   "1 - 3 meses"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p65"
+ },
+ {
+  "slug": "rve006",
+  "code": "RVE006",
+  "name": "Romper “donitas”",
+  "category": "bebe-1-3",
+  "subcategory": "Rompers de verano",
+  "price": 35.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p66"
+ },
+ {
+  "slug": "rve007",
+  "code": "RVE007",
+  "name": "Romper “mariposita”",
+  "category": "bebe-1-3",
+  "subcategory": "Rompers de verano",
+  "price": 40.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Baby Corduroy",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p67"
+ },
+ {
+  "slug": "rve009",
+  "code": "RVE009",
+  "name": "Romper “floral”",
+  "category": "bebe-1-3",
+  "subcategory": "Rompers de verano",
+  "price": 35.0,
+  "sizes": [
+   "3 - 6 meses"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p68"
+ },
+ {
+  "slug": "rve010",
+  "code": "RVE010",
+  "name": "Romper osita",
+  "category": "bebe-1-3",
+  "subcategory": "Rompers de verano",
+  "price": 38.0,
+  "sizes": [
+   "0 - 3 meses"
+  ],
+  "material": "Algodón+ tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p69"
+ },
+ {
+  "slug": "rve011",
+  "code": "RVE011",
+  "name": "Romper rosa con tutu",
+  "category": "bebe-1-3",
+  "subcategory": "Rompers de verano",
+  "price": 38.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Algodón+ tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p70"
+ },
+ {
+  "slug": "rve012",
+  "code": "RVE012",
+  "name": "Romper “one”",
+  "category": "bebe-1-3",
+  "subcategory": "Rompers de verano",
+  "price": 35.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Algodón+ tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p71"
+ },
+ {
+  "slug": "rve013",
+  "code": "RVE013",
+  "name": "Romper “amor”",
+  "category": "bebe-1-3",
+  "subcategory": "Rompers de verano",
+  "price": 35.0,
+  "sizes": [
+   "3 - 6 meses"
+  ],
+  "material": "Algodón+ tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p72"
+ },
+ {
+  "slug": "rve014",
+  "code": "RVE014",
+  "name": "Romper “fresita”",
+  "category": "bebe-1-3",
+  "subcategory": "Rompers de verano",
+  "price": 35.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Algodón+ tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p73"
+ },
+ {
+  "slug": "vtl001",
+  "code": "VTL001",
+  "name": "Vestido “margarita”",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos de tul",
+  "price": 45.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Dacrón+ Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p76"
+ },
+ {
+  "slug": "vtl002",
+  "code": "VTL002",
+  "name": "Vestido “hada mariposa”",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos de tul",
+  "price": 45.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Dacrón+ Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p77"
+ },
+ {
+  "slug": "vtl003",
+  "code": "VTL003",
+  "name": "Vestido “hada mariposa”",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos de tul",
+  "price": 45.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Dacrón+ Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p78"
+ },
+ {
+  "slug": "vtl006",
+  "code": "VTL006",
+  "name": "Vestido “GLAMOUR”",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos de tul",
+  "price": 45.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Dacrón+ Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p79"
+ },
+ {
+  "slug": "vtl007",
+  "code": "VTL007",
+  "name": "Vestido “margarita blanca”",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos de tul",
+  "price": 45.0,
+  "sizes": [
+   "9 - 12 meses",
+   "12 - 18 meses"
+  ],
+  "material": "Dacrón+ Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p80"
+ },
+ {
+  "slug": "vtl008",
+  "code": "VTL008",
+  "name": "Vestido “Magia violeta”",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos de tul",
+  "price": 40.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Dacrón+ Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p81"
+ },
+ {
+  "slug": "vtl009",
+  "code": "VTL009",
+  "name": "Vestido princesa “blanco”",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos de tul",
+  "price": 40.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Dacrón+ Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p82"
+ },
+ {
+  "slug": "vtl010",
+  "code": "VTL010",
+  "name": "Vestido “margarita rosa”",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos de tul",
+  "price": 45.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Dacrón+ Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p83"
+ },
+ {
+  "slug": "vtl012",
+  "code": "VTL012",
+  "name": "Vestido floricienta",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos de tul",
+  "price": 48.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p84"
+ },
+ {
+  "slug": "vtl013",
+  "code": "VTL013",
+  "name": "Vestido rosa floreado",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos de tul",
+  "price": 45.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p85"
+ },
+ {
+  "slug": "vtl014",
+  "code": "VTL014",
+  "name": "Vestido mariposas",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos de tul",
+  "price": 45.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p86"
+ },
+ {
+  "slug": "bva001",
+  "code": "BVA001",
+  "name": "Vestido “lazo blanco”",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos para bautizo",
+  "price": 60.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p88"
+ },
+ {
+  "slug": "bva002",
+  "code": "BVA002",
+  "name": "Vestido anelis",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos para bautizo",
+  "price": 40.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Dacrón+ Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p89"
+ },
+ {
+  "slug": "vba003",
+  "code": "VBA003",
+  "name": "Vestido noelia",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos para bautizo",
+  "price": 40.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p90"
+ },
+ {
+  "slug": "vtc001",
+  "code": "VTC001",
+  "name": "Vestido “flores 3d”",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos coreanos",
+  "price": 38.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Dacrón+ Chifón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p92"
+ },
+ {
+  "slug": "vtc002",
+  "code": "VTC002",
+  "name": "Vestido “nudo de amor”",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos coreanos",
+  "price": 38.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Elastano + Chifón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p93"
+ },
+ {
+  "slug": "vtc003",
+  "code": "VTC003",
+  "name": "Vestido “Dulce de leche”",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos coreanos",
+  "price": 38.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Algodón + Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p94"
+ },
+ {
+  "slug": "vtc004",
+  "code": "VTC004",
+  "name": "Vestido “arcoiris”",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos coreanos",
+  "price": 38.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Elastano + Chifón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p95"
+ },
+ {
+  "slug": "vtc009",
+  "code": "VTC009",
+  "name": "Vestido “flores”",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos coreanos",
+  "price": 38.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Oxford + Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p96"
+ },
+ {
+  "slug": "vtc011",
+  "code": "VTC011",
+  "name": "Vestido mariposa verano",
+  "category": "bebe-1-3",
+  "subcategory": "Vestidos coreanos",
+  "price": 40.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p97"
+ },
+ {
+  "slug": "cve002",
+  "code": "CVE002",
+  "name": "Conjunto verano",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas de verano",
+  "price": 40.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p99"
+ },
+ {
+  "slug": "cve005",
+  "code": "CVE005",
+  "name": "Vestido love osito",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas de verano",
+  "price": 40.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p100"
+ },
+ {
+  "slug": "cve006",
+  "code": "CVE006",
+  "name": "Conjunto HONGUITO",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p101"
+ },
+ {
+  "slug": "cve007",
+  "code": "CVE007",
+  "name": "Conjunto honey",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p102"
+ },
+ {
+  "slug": "cve008",
+  "code": "CVE008",
+  "name": "Conjunto florecitas",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p103"
+ },
+ {
+  "slug": "cjs001",
+  "code": "CJS001",
+  "name": "Casaca jeans disney",
+  "category": "bebe-1-3",
+  "subcategory": "Casacas jeans",
+  "price": 35.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p105"
+ },
+ {
+  "slug": "cjs002",
+  "code": "CJS002",
+  "name": "Casaca jeans conejito",
+  "category": "bebe-1-3",
+  "subcategory": "Casacas jeans",
+  "price": 35.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p106"
+ },
+ {
+  "slug": "ove003",
+  "code": "OVE003",
+  "name": "Overol margarita",
+  "category": "bebe-1-3",
+  "subcategory": "Overoles",
+  "price": 38.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p108"
+ },
+ {
+  "slug": "ove005",
+  "code": "OVE005",
+  "name": "Overol jeans osita",
+  "category": "bebe-1-3",
+  "subcategory": "Overoles",
+  "price": 38.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p109"
+ },
+ {
+  "slug": "ove006",
+  "code": "OVE006",
+  "name": "Overol flores",
+  "category": "bebe-1-3",
+  "subcategory": "Overoles",
+  "price": 40.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p110"
+ },
+ {
+  "slug": "ove007",
+  "code": "OVE007",
+  "name": "Overol lazos",
+  "category": "bebe-1-3",
+  "subcategory": "Overoles",
+  "price": 40.0,
+  "sizes": [
+   "9 - 12 meses",
+   "18 - 24 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p111"
+ },
+ {
+  "slug": "ove009",
+  "code": "OVE009",
+  "name": "Overol flores amarillo",
+  "category": "bebe-1-3",
+  "subcategory": "Overoles",
+  "price": 40.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p112"
+ },
+ {
+  "slug": "ove014",
+  "code": "OVE014",
+  "name": "Overol fresas",
+  "category": "bebe-1-3",
+  "subcategory": "Overoles",
+  "price": 40.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p113"
+ },
+ {
+  "slug": "ove015",
+  "code": "OVE015",
+  "name": "Overol cerezas",
+  "category": "bebe-1-3",
+  "subcategory": "Overoles",
+  "price": 40.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p114"
+ },
+ {
+  "slug": "ove017",
+  "code": "OVE017",
+  "name": "Overol cherry",
+  "category": "bebe-1-3",
+  "subcategory": "Overoles",
+  "price": 38.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p115"
+ },
+ {
+  "slug": "ove019",
+  "code": "OVE019",
+  "name": "Vestido ove variado",
+  "category": "bebe-1-3",
+  "subcategory": "Overoles",
+  "price": 32.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p116"
+ },
+ {
+  "slug": "ove021",
+  "code": "OVE021",
+  "name": "Overol cherry",
+  "category": "bebe-1-3",
+  "subcategory": "Overoles",
+  "price": 40.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p117"
+ },
+ {
+  "slug": "ropa-de-bano-sirenita",
+  "code": null,
+  "name": "Ropa de baño sirenita",
+  "category": "bebe-1-3",
+  "subcategory": "Ropa de baño",
+  "price": 38.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p119"
+ },
+ {
+  "slug": "pac001",
+  "code": "PAC001",
+  "name": "Short de verano 3pz",
+  "category": "bebe-1-3",
+  "subcategory": "Packs",
+  "price": 32.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p121"
+ },
+ {
+  "slug": "pac003",
+  "code": "PAC003",
+  "name": "Short de verano 8pz",
+  "category": "bebe-1-3",
+  "subcategory": "Packs",
+  "price": 40.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p122"
+ },
+ {
+  "slug": "pac004",
+  "code": "PAC004",
+  "name": "Pantalones 3pz",
+  "category": "bebe-1-3",
+  "subcategory": "Packs",
+  "price": 42.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p123"
+ },
+ {
+  "slug": "pac005",
+  "code": "PAC005",
+  "name": "Leggins 4pz",
+  "category": "bebe-1-3",
+  "subcategory": "Packs",
+  "price": 42.0,
+  "sizes": [
+   "1 - 3 años"
+  ],
+  "material": "Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p124"
+ },
+ {
+  "slug": "pac007",
+  "code": "PAC007",
+  "name": "Leggins 5pz",
+  "category": "bebe-1-3",
+  "subcategory": "Packs",
+  "price": 48.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p125"
+ },
+ {
+  "slug": "pys001",
+  "code": "PYS001",
+  "name": "Pantalon jeans bordado",
+  "category": "bebe-1-3",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p127"
+ },
+ {
+  "slug": "pys002",
+  "code": "PYS002",
+  "name": "Pantalon cara de conejita",
+  "category": "bebe-1-3",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "6 - 9 meses",
+   "2 - 3 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p128"
+ },
+ {
+  "slug": "pys004",
+  "code": "PYS004",
+  "name": "Pantalon flores",
+  "category": "bebe-1-3",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p129"
+ },
+ {
+  "slug": "pys005",
+  "code": "PYS005",
+  "name": "Pantalon lazos",
+  "category": "bebe-1-3",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "1 - 2 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p130"
+ },
+ {
+  "slug": "pys006",
+  "code": "PYS006",
+  "name": "Pantalon lazos blancos",
+  "category": "bebe-1-3",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p131"
+ },
+ {
+  "slug": "pys008",
+  "code": "PYS008",
+  "name": "Pantalon 3 lazos rosas",
+  "category": "bebe-1-3",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p132"
+ },
+ {
+  "slug": "pys009",
+  "code": "PYS009",
+  "name": "Pantalon flowers",
+  "category": "bebe-1-3",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p133"
+ },
+ {
+  "slug": "pij001",
+  "code": "PIJ001",
+  "name": "Pijama de algodón",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p135"
+ },
+ {
+  "slug": "pij002",
+  "code": "PIJ002",
+  "name": "Pijama lazos",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p136"
+ },
+ {
+  "slug": "pij003",
+  "code": "PIJ003",
+  "name": "Pijama rosado",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p137"
+ },
+ {
+  "slug": "pij004",
+  "code": "PIJ004",
+  "name": "Pijama love",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p138"
+ },
+ {
+  "slug": "pij005",
+  "code": "PIJ005",
+  "name": "Pijama corazones",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p139"
+ },
+ {
+  "slug": "pij007",
+  "code": "PIJ007",
+  "name": "Pijama leopardo",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p140"
+ },
+ {
+  "slug": "pij008",
+  "code": "PIJ008",
+  "name": "Pijama dulce CORAZÓN",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p141"
+ },
+ {
+  "slug": "pij009",
+  "code": "PIJ009",
+  "name": "Pijama vaquita",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p142"
+ },
+ {
+  "slug": "pij010",
+  "code": "PIJ010",
+  "name": "Pijama corazón",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p143"
+ },
+ {
+  "slug": "pij011",
+  "code": "PIJ011",
+  "name": "Pijama 3 pz",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p144"
+ },
+ {
+  "slug": "pij013",
+  "code": "PIJ013",
+  "name": "Pijama morado",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p145"
+ },
+ {
+  "slug": "pij015",
+  "code": "PIJ015",
+  "name": "Pijama prints rosa",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p146"
+ },
+ {
+  "slug": "pij016",
+  "code": "PIJ016",
+  "name": "Pijama nubecita",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p147"
+ },
+ {
+  "slug": "pij018",
+  "code": "PIJ018",
+  "name": "Pijama love",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p148"
+ },
+ {
+  "slug": "pij019",
+  "code": "PIJ019",
+  "name": "Pijama vaquita",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p149"
+ },
+ {
+  "slug": "pij020",
+  "code": "PIJ020",
+  "name": "Pijama lila",
+  "category": "bebe-1-3",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p150"
+ },
+ {
+  "slug": "inv001",
+  "code": "INV001",
+  "name": "Conjunto Minimaslista",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas invierno",
+  "price": 48.0,
+  "sizes": [
+   "3 - 6 meses"
+  ],
+  "material": "Hilo Tejido",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p152"
+ },
+ {
+  "slug": "inv002",
+  "code": "INV002",
+  "name": "Conjunto otoñal",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas invierno",
+  "price": 48.0,
+  "sizes": [
+   "3 - 6 meses"
+  ],
+  "material": "Hilo Tejido",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p153"
+ },
+ {
+  "slug": "inv006",
+  "code": "INV006",
+  "name": "Conjunto lazito vintage",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas invierno",
+  "price": 48.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Hilo Tejido",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p154"
+ },
+ {
+  "slug": "inv012",
+  "code": "INV012",
+  "name": "Conjunto corazones rosa",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas invierno",
+  "price": 38.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Terry frances",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p155"
+ },
+ {
+  "slug": "inv014",
+  "code": "INV014",
+  "name": "Conjunto ositos",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas invierno",
+  "price": 40.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Polar",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p156"
+ },
+ {
+  "slug": "inv015",
+  "code": "INV015",
+  "name": "Conjunto nubecita",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas invierno",
+  "price": 40.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Polar",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p157"
+ },
+ {
+  "slug": "inv016",
+  "code": "INV016",
+  "name": "Enterizo de flores",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas invierno",
+  "price": 38.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p158"
+ },
+ {
+  "slug": "inv017",
+  "code": "INV017",
+  "name": "Enterizo vintage",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas invierno",
+  "price": 38.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p159"
+ },
+ {
+  "slug": "inv018",
+  "code": "INV018",
+  "name": "Enterizo conejita",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas invierno",
+  "price": 38.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p160"
+ },
+ {
+  "slug": "inv019",
+  "code": "INV019",
+  "name": "Enterizo tejido corazón",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas invierno",
+  "price": 35.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p161"
+ },
+ {
+  "slug": "inv020",
+  "code": "INV020",
+  "name": "Set rosa de conejo",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas invierno",
+  "price": 45.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p162"
+ },
+ {
+  "slug": "inv021",
+  "code": "INV021",
+  "name": "Set de falda",
+  "category": "bebe-1-3",
+  "subcategory": "Prendas invierno",
+  "price": 50.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p163"
+ },
+ {
+  "slug": "inv020-2",
+  "code": "INV020",
+  "name": "Chompa SWEET LOVE",
+  "category": "bebe-1-3",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 30.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p165"
+ },
+ {
+  "slug": "cardigan-rosa",
+  "code": null,
+  "name": "Cardigán rosa",
+  "category": "bebe-1-3",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "1 - 2 años",
+   "2 - 3 años"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p166"
+ },
+ {
+  "slug": "cardigan-rombos",
+  "code": null,
+  "name": "Cardigán rombos",
+  "category": "bebe-1-3",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p167"
+ },
+ {
+  "slug": "cardigan-ositos",
+  "code": null,
+  "name": "Cardigán ositos",
+  "category": "bebe-1-3",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "1 - 2 años",
+   "2 - 3 años"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p168"
+ },
+ {
+  "slug": "cardigan-flores",
+  "code": null,
+  "name": "Cardigán flores",
+  "category": "bebe-1-3",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "1 - 2 años",
+   "2 - 3 años"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p169"
+ },
+ {
+  "slug": "cardigan-tejido-floral",
+  "code": null,
+  "name": "Cardigán tejido floral",
+  "category": "bebe-1-3",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Algodón + Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p170"
+ },
+ {
+  "slug": "cardigan-vintage",
+  "code": null,
+  "name": "Cardigán vintage",
+  "category": "bebe-1-3",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Rayón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p171"
+ },
+ {
+  "slug": "sueter-abejita",
+  "code": null,
+  "name": "SUÉTER abejita",
+  "category": "bebe-1-3",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Rayón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p172"
+ },
+ {
+  "slug": "sueter-patito-love",
+  "code": null,
+  "name": "Suéter patito love",
+  "category": "bebe-1-3",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Rayón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p173"
+ },
+ {
+  "slug": "sueter-patita",
+  "code": null,
+  "name": "Suéter patita",
+  "category": "bebe-1-3",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Rayón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p174"
+ },
+ {
+  "slug": "conjunto-renito",
+  "code": null,
+  "name": "Conjunto “renito”",
+  "category": "bebe-1-3",
+  "subcategory": "Navideños",
+  "price": 45.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Algodón + Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p176"
+ },
+ {
+  "slug": "conjunto-santa-baby",
+  "code": null,
+  "name": "Conjunto “santa baby”",
+  "category": "bebe-1-3",
+  "subcategory": "Navideños",
+  "price": 40.0,
+  "sizes": [
+   "0 - 3 meses"
+  ],
+  "material": "Elastano + Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p177"
+ },
+ {
+  "slug": "romper-floreado-de-tul",
+  "code": null,
+  "name": "Romper floreado de tul",
+  "category": "bebe-1-3",
+  "subcategory": "Liquidación",
+  "price": 25.0,
+  "sizes": [
+   "0 - 3 meses"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p179"
+ },
+ {
+  "slug": "romper-de-flor-2d",
+  "code": null,
+  "name": "RompeR DE FLOR 2D",
+  "category": "bebe-1-3",
+  "subcategory": "Liquidación",
+  "price": 25.0,
+  "sizes": [
+   "0 - 3 meses"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p180"
+ },
+ {
+  "slug": "romper-de-flores-rosa",
+  "code": null,
+  "name": "Romper de flores rosa",
+  "category": "bebe-1-3",
+  "subcategory": "Liquidación",
+  "price": 25.0,
+  "sizes": [
+   "3 - 6 meses"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p181"
+ },
+ {
+  "slug": "vestido-doncella",
+  "code": null,
+  "name": "Vestido “doncella”",
+  "category": "bebe-1-3",
+  "subcategory": "Liquidación",
+  "price": 25.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p182"
+ },
+ {
+  "slug": "vestido-multicolor",
+  "code": null,
+  "name": "Vestido “multicolor”",
+  "category": "bebe-1-3",
+  "subcategory": "Liquidación",
+  "price": 10.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p183"
+ },
+ {
+  "slug": "vestido-corazones",
+  "code": null,
+  "name": "Vestido “corazones”",
+  "category": "bebe-1-3",
+  "subcategory": "Liquidación",
+  "price": 25.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Oxford + Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p184"
+ },
+ {
+  "slug": "vestido-sirena",
+  "code": null,
+  "name": "Vestido “sirena”",
+  "category": "bebe-1-3",
+  "subcategory": "Liquidación",
+  "price": 25.0,
+  "sizes": [
+   "6 - 9 meses"
+  ],
+  "material": "Oxford + Tul",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p185"
+ },
+ {
+  "slug": "0-3-meses-3-6-meses",
+  "code": null,
+  "name": "0 - 3 meses 3 - 6 meses",
+  "category": "bebe-1-3",
+  "subcategory": "Liquidación",
+  "price": 28.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p186"
+ },
+ {
+  "slug": "romper-de-puntitos",
+  "code": null,
+  "name": "Romper de puntitos",
+  "category": "bebe-1-3",
+  "subcategory": "Liquidación",
+  "price": 28.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p187"
+ },
+ {
+  "slug": "romper-otono-vintage",
+  "code": null,
+  "name": "Romper “otoño vintage”",
+  "category": "bebe-1-3",
+  "subcategory": "Liquidación",
+  "price": 38.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Wafle",
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p188"
+ },
+ {
+  "slug": "romper-con-encaje",
+  "code": null,
+  "name": "Romper con encaje",
+  "category": "bebe-1-3",
+  "subcategory": "Liquidación",
+  "price": 40.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva2 p189"
+ },
+ {
+  "slug": "vestido-ensueno",
+  "code": null,
+  "name": "Vestido ensueño",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos para bautizo",
+  "price": 45.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Encaje + Tul",
+  "image": "/catalogo/vestido-ensueno.webp",
+  "exclusive": false,
+  "source": "canva3 p4"
+ },
+ {
+  "slug": "vel001",
+  "code": "VEL001",
+  "name": "Vestido aurora",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos elegantes",
+  "price": 65.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Encaje + Tul + Oxford",
+  "image": "/catalogo/vel001.webp",
+  "exclusive": false,
+  "source": "canva3 p6"
+ },
+ {
+  "slug": "vel002",
+  "code": "VEL002",
+  "name": "Vestido rosita",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos elegantes",
+  "price": 65.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Encaje + Tul + Oxford",
+  "image": "/catalogo/vel002.webp",
+  "exclusive": false,
+  "source": "canva3 p7"
+ },
+ {
+  "slug": "vel003",
+  "code": "VEL003",
+  "name": "Vestido ariana",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos elegantes",
+  "price": 65.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Encaje + Tul + Oxford",
+  "image": "/catalogo/vel003.webp",
+  "exclusive": false,
+  "source": "canva3 p8"
+ },
+ {
+  "slug": "vel005",
+  "code": "VEL005",
+  "name": "Vestido dorado",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos elegantes",
+  "price": 60.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Tul de encaje",
+  "image": "/catalogo/vel005.webp",
+  "exclusive": false,
+  "source": "canva3 p9"
+ },
+ {
+  "slug": "vel006",
+  "code": "VEL006",
+  "name": "Vestido de capas lila",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos elegantes",
+  "price": 65.0,
+  "sizes": [
+   "9 - 10 años"
+  ],
+  "material": "Tul",
+  "image": "/catalogo/vel006.webp",
+  "exclusive": false,
+  "source": "canva3 p10"
+ },
+ {
+  "slug": "vel007",
+  "code": "VEL007",
+  "name": "Vestido amor",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos elegantes",
+  "price": 55.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Tul",
+  "image": "/catalogo/vel007.webp",
+  "exclusive": false,
+  "source": "canva3 p11"
+ },
+ {
+  "slug": "vel008",
+  "code": "VEL008",
+  "name": "Vestido princesa dorada",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos elegantes",
+  "price": 45.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Tul",
+  "image": "/catalogo/vel008.webp",
+  "exclusive": false,
+  "source": "canva3 p12"
+ },
+ {
+  "slug": "vel009",
+  "code": "VEL009",
+  "name": "Vestido princess rosa",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos elegantes",
+  "price": 55.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Tul",
+  "image": "/catalogo/vel009.webp",
+  "exclusive": false,
+  "source": "canva3 p13"
+ },
+ {
+  "slug": "vel010",
+  "code": "VEL010",
+  "name": "Vestido princesa",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos elegantes",
+  "price": 65.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Tul",
+  "image": "/catalogo/vel010.webp",
+  "exclusive": false,
+  "source": "canva3 p14"
+ },
+ {
+  "slug": "vtl013-2",
+  "code": "VTL013",
+  "name": "Vestido margaritas rosa",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos de tul",
+  "price": 45.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Oxford + Tul",
+  "image": "/catalogo/vtl013-2.webp",
+  "exclusive": false,
+  "source": "canva3 p16"
+ },
+ {
+  "slug": "vtl014-2",
+  "code": "VTL014",
+  "name": "Vestido bordado Rosa",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos de tul",
+  "price": 45.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Oxford + Tul",
+  "image": "/catalogo/vtl014-2.webp",
+  "exclusive": false,
+  "source": "canva3 p17"
+ },
+ {
+  "slug": "vtl016",
+  "code": "VTL016",
+  "name": "Vestido florecita",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos de tul",
+  "price": 45.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Tul",
+  "image": "/catalogo/vtl016.webp",
+  "exclusive": false,
+  "source": "canva3 p18"
+ },
+ {
+  "slug": "vtl017",
+  "code": "VTL017",
+  "name": "Vestido verde de mangas globo",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos de tul",
+  "price": 48.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Tul",
+  "image": "/catalogo/vtl017.webp",
+  "exclusive": false,
+  "source": "canva3 p19"
+ },
+ {
+  "slug": "vtl018",
+  "code": "VTL018",
+  "name": "Vestido rosa de flores",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos de tul",
+  "price": 40.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Tul",
+  "image": "/catalogo/vtl018.webp",
+  "exclusive": false,
+  "source": "canva3 p20"
+ },
+ {
+  "slug": "vel019",
+  "code": "VEL019",
+  "name": "Vestido floreado rosa",
+  "category": "nina-3-10",
+  "subcategory": "Vestidos de tul",
+  "price": 40.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Tul",
+  "image": "/catalogo/vel019.webp",
+  "exclusive": false,
+  "source": "canva3 p21"
+ },
+ {
+  "slug": "casaca-perlas",
+  "code": null,
+  "name": "Casaca perlas",
+  "category": "nina-3-10",
+  "subcategory": "Casacas jeans",
+  "price": 35.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Mezclilla",
+  "image": "/catalogo/casaca-perlas.webp",
+  "exclusive": false,
+  "source": "canva3 p23"
+ },
+ {
+  "slug": "casaca-rumi",
+  "code": null,
+  "name": "Casaca rumi",
+  "category": "nina-3-10",
+  "subcategory": "Casacas jeans",
+  "price": 35.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Mezclilla",
+  "image": "/catalogo/casaca-rumi.webp",
+  "exclusive": false,
+  "source": "canva3 p24"
+ },
+ {
+  "slug": "casaca-corazon",
+  "code": null,
+  "name": "Casaca corazón",
+  "category": "nina-3-10",
+  "subcategory": "Casacas jeans",
+  "price": 35.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Mezclilla",
+  "image": "/catalogo/casaca-corazon.webp",
+  "exclusive": false,
+  "source": "canva3 p25"
+ },
+ {
+  "slug": "casaca-osita",
+  "code": null,
+  "name": "Casaca osita",
+  "category": "nina-3-10",
+  "subcategory": "Casacas jeans",
+  "price": 35.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Mezclilla",
+  "image": "/catalogo/casaca-osita.webp",
+  "exclusive": false,
+  "source": "canva3 p26"
+ },
+ {
+  "slug": "casaca-princesa",
+  "code": null,
+  "name": "Casaca princesa",
+  "category": "nina-3-10",
+  "subcategory": "Casacas jeans",
+  "price": 35.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Mezclilla",
+  "image": "/catalogo/casaca-princesa.webp",
+  "exclusive": false,
+  "source": "canva3 p27"
+ },
+ {
+  "slug": "casaca-cereza",
+  "code": null,
+  "name": "Casaca cereza",
+  "category": "nina-3-10",
+  "subcategory": "Casacas jeans",
+  "price": 40.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Mezclilla",
+  "image": "/catalogo/casaca-cereza.webp",
+  "exclusive": false,
+  "source": "canva3 p28"
+ },
+ {
+  "slug": "casaca-kpop",
+  "code": null,
+  "name": "Casaca kpop",
+  "category": "nina-3-10",
+  "subcategory": "Casacas jeans",
+  "price": 40.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Mezclilla",
+  "image": "/catalogo/casaca-kpop.webp",
+  "exclusive": false,
+  "source": "canva3 p29"
+ },
+ {
+  "slug": "casaca-ana",
+  "code": null,
+  "name": "Casaca ana",
+  "category": "nina-3-10",
+  "subcategory": "Casacas jeans",
+  "price": 40.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Mezclilla",
+  "image": "/catalogo/casaca-ana.webp",
+  "exclusive": false,
+  "source": "canva3 p30"
+ },
+ {
+  "slug": "casaca-mini",
+  "code": null,
+  "name": "Casaca mini",
+  "category": "nina-3-10",
+  "subcategory": "Casacas jeans",
+  "price": 40.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Mezclilla",
+  "image": "/catalogo/casaca-mini.webp",
+  "exclusive": false,
+  "source": "canva3 p31"
+ },
+ {
+  "slug": "casaca-jazmin",
+  "code": null,
+  "name": "Casaca jazmin",
+  "category": "nina-3-10",
+  "subcategory": "Casacas jeans",
+  "price": 40.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Mezclilla",
+  "image": "/catalogo/casaca-jazmin.webp",
+  "exclusive": false,
+  "source": "canva3 p32"
+ },
+ {
+  "slug": "casaca-elsa",
+  "code": null,
+  "name": "Casaca elsa",
+  "category": "nina-3-10",
+  "subcategory": "Casacas jeans",
+  "price": 40.0,
+  "sizes": [
+   "6 - 7 años"
+  ],
+  "material": "Mezclilla",
+  "image": "/catalogo/casaca-elsa.webp",
+  "exclusive": false,
+  "source": "canva3 p33"
+ },
+ {
+  "slug": "polivestido-estich",
+  "code": null,
+  "name": "PoliVestido “estich”",
+  "category": "nina-3-10",
+  "subcategory": "Casacas jeans",
+  "price": 40.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Mezclilla",
+  "image": "/catalogo/polivestido-estich.webp",
+  "exclusive": false,
+  "source": "canva3 p34"
+ },
+ {
+  "slug": "cje001",
+  "code": "CJE001",
+  "name": "Conjunto “cherry”",
+  "category": "nina-3-10",
+  "subcategory": "Conjuntos jeans",
+  "price": 40.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Algodón + Denin",
+  "image": "/catalogo/cje001.webp",
+  "exclusive": false,
+  "source": "canva3 p36"
+ },
+ {
+  "slug": "cje002",
+  "code": "CJE002",
+  "name": "Conjunto “love”",
+  "category": "nina-3-10",
+  "subcategory": "Conjuntos jeans",
+  "price": 38.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Algodón + Denin",
+  "image": "/catalogo/cje002.webp",
+  "exclusive": false,
+  "source": "canva3 p37"
+ },
+ {
+  "slug": "cje003",
+  "code": "CJE003",
+  "name": "Conjunto “mariposa”",
+  "category": "nina-3-10",
+  "subcategory": "Conjuntos jeans",
+  "price": 40.0,
+  "sizes": [
+   "6 - 7 años"
+  ],
+  "material": "Algodón + Denin",
+  "image": "/catalogo/cje003.webp",
+  "exclusive": false,
+  "source": "canva3 p38"
+ },
+ {
+  "slug": "cje004-2",
+  "code": "CJE004",
+  "name": "Conjunto “mariposa”",
+  "category": "nina-3-10",
+  "subcategory": "Conjuntos jeans",
+  "price": 40.0,
+  "sizes": [
+   "6 - 7 años"
+  ],
+  "material": "Algodón + Denin",
+  "image": "/catalogo/cje004-2.webp",
+  "exclusive": false,
+  "source": "canva3 p39"
+ },
+ {
+  "slug": "cje007",
+  "code": "CJE007",
+  "name": "Conjunto blanco c0n encaje",
+  "category": "nina-3-10",
+  "subcategory": "Conjuntos jeans",
+  "price": 42.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Encaje + Denin",
+  "image": "/catalogo/cje007.webp",
+  "exclusive": false,
+  "source": "canva3 p40"
+ },
+ {
+  "slug": "cje008",
+  "code": "CJE008",
+  "name": "Conjunto blanco y lazos",
+  "category": "nina-3-10",
+  "subcategory": "Conjuntos jeans",
+  "price": 40.0,
+  "sizes": [
+   "6 - 7 años"
+  ],
+  "material": "Encaje + Denin",
+  "image": "/catalogo/cje008.webp",
+  "exclusive": false,
+  "source": "canva3 p41"
+ },
+ {
+  "slug": "cje009",
+  "code": "CJE009",
+  "name": "Conjunto yellow",
+  "category": "nina-3-10",
+  "subcategory": "Conjuntos jeans",
+  "price": 40.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Encaje + Denin",
+  "image": "/catalogo/cje009.webp",
+  "exclusive": false,
+  "source": "canva3 p42"
+ },
+ {
+  "slug": "conjunto-lazo-rosa",
+  "code": null,
+  "name": "Conjunto “lazo rosa”",
+  "category": "nina-3-10",
+  "subcategory": "Prendas invierno",
+  "price": 55.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Algodón + Elastano",
+  "image": "/catalogo/conjunto-lazo-rosa.webp",
+  "exclusive": false,
+  "source": "canva3 p44"
+ },
+ {
+  "slug": "conjunto-rosa",
+  "code": null,
+  "name": "Conjunto “rosa”",
+  "category": "nina-3-10",
+  "subcategory": "Prendas invierno",
+  "price": 48.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Algodón + Elastano",
+  "image": "/catalogo/conjunto-rosa.webp",
+  "exclusive": false,
+  "source": "canva3 p45"
+ },
+ {
+  "slug": "conjunto-lazo",
+  "code": null,
+  "name": "Conjunto “lazo”",
+  "category": "nina-3-10",
+  "subcategory": "Prendas invierno",
+  "price": 48.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Algodón + Elastano",
+  "image": "/catalogo/conjunto-lazo.webp",
+  "exclusive": false,
+  "source": "canva3 p46"
+ },
+ {
+  "slug": "conjunto-amor",
+  "code": null,
+  "name": "Conjunto amor",
+  "category": "nina-3-10",
+  "subcategory": "Prendas invierno",
+  "price": 50.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Algodón",
+  "image": "/catalogo/conjunto-amor.webp",
+  "exclusive": false,
+  "source": "canva3 p47"
+ },
+ {
+  "slug": "cardigan-corazones",
+  "code": null,
+  "name": "Cardigán corazones",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Acrílico",
+  "image": "/catalogo/cardigan-corazones.webp",
+  "exclusive": false,
+  "source": "canva3 p49"
+ },
+ {
+  "slug": "cardigan-flores-2",
+  "code": null,
+  "name": "Cardigán flores",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "AGOTADO"
+  ],
+  "material": "Viscosa + Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p50"
+ },
+ {
+  "slug": "cardigan-bordado",
+  "code": null,
+  "name": "Cardigán bordado",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "AGOTADO"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p51"
+ },
+ {
+  "slug": "sueter-girasol",
+  "code": null,
+  "name": "Sueter girasol",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Acrílico",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p52"
+ },
+ {
+  "slug": "sueter-lazos",
+  "code": null,
+  "name": "Sueter lazos",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Acrílico",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p53"
+ },
+ {
+  "slug": "sueter-osita",
+  "code": null,
+  "name": "Sueter osita",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p54"
+ },
+ {
+  "slug": "sueter-vintage",
+  "code": null,
+  "name": "Sueter vintage",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p55"
+ },
+ {
+  "slug": "sueter-corazones",
+  "code": null,
+  "name": "Sueter corazones",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p56"
+ },
+ {
+  "slug": "sueter-destello",
+  "code": null,
+  "name": "Sueter destello",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Rayón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p57"
+ },
+ {
+  "slug": "cardigan-corazones-3d",
+  "code": null,
+  "name": "Cardigán corazones 3d",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Rayón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p58"
+ },
+ {
+  "slug": "cardigan-coreano",
+  "code": null,
+  "name": "Cardigán coreano",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "AGOTADO"
+  ],
+  "material": "Rayón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p59"
+ },
+ {
+  "slug": "cardigan-elegante",
+  "code": null,
+  "name": "Cardigán elegante",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Rayón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p60"
+ },
+ {
+  "slug": "cardigan-tejido-floreal",
+  "code": null,
+  "name": "Cardigán tejido floreal",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Algodón + Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p61"
+ },
+ {
+  "slug": "cardigan-corazon-rosa",
+  "code": null,
+  "name": "Cardigán corazón rosa",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "6 - 7 años"
+  ],
+  "material": "Algodón + Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p62"
+ },
+ {
+  "slug": "sueter-osito",
+  "code": null,
+  "name": "Sueter osito",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Algodón + Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p63"
+ },
+ {
+  "slug": "sueter-floral",
+  "code": null,
+  "name": "Sueter floral",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Algodón + Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p64"
+ },
+ {
+  "slug": "sueter-rombos",
+  "code": null,
+  "name": "Sueter rombos",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "3 - 4 años",
+   "4 - 5 años"
+  ],
+  "material": "Algodón + Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p65"
+ },
+ {
+  "slug": "cardigan-fresita",
+  "code": null,
+  "name": "Cardigan fresita",
+  "category": "nina-3-10",
+  "subcategory": "Cárdigan y suéteres",
+  "price": 35.0,
+  "sizes": [
+   "3 - 4 años",
+   "4 - 5 años"
+  ],
+  "material": "Algodón + Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p66"
+ },
+ {
+  "slug": "vestido-glamour",
+  "code": null,
+  "name": "Vestido glamour",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 45.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p68"
+ },
+ {
+  "slug": "vestido-floreado",
+  "code": null,
+  "name": "Vestido floreado",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p69"
+ },
+ {
+  "slug": "enterizo-floreado",
+  "code": null,
+  "name": "Enterizo floreado",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p70"
+ },
+ {
+  "slug": "vestido-multicolor-2",
+  "code": null,
+  "name": "Vestido multicolor",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 40.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p71"
+ },
+ {
+  "slug": "enterizo-lazos",
+  "code": null,
+  "name": "Enterizo lazos",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "8 - 9 años"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p72"
+ },
+ {
+  "slug": "conjunto-koreano",
+  "code": null,
+  "name": "Conjunto koreano",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 45.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p73"
+ },
+ {
+  "slug": "conjunto-koreanita",
+  "code": null,
+  "name": "Conjunto “koreanita”",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 45.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Encaje + Dacrón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p74"
+ },
+ {
+  "slug": "polivestido-de-encaje",
+  "code": null,
+  "name": "Polivestido de encaje",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p75"
+ },
+ {
+  "slug": "vestido-vintage",
+  "code": null,
+  "name": "Vestido vintage",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p76"
+ },
+ {
+  "slug": "vestido-lazos-vintage",
+  "code": null,
+  "name": "Vestido Lazos vintage",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Algodón + rayón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p77"
+ },
+ {
+  "slug": "vestido-vintage-osito",
+  "code": null,
+  "name": "Vestido vintage osito",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "9 - 10 años"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p78"
+ },
+ {
+  "slug": "vestido-vintage-blanco",
+  "code": null,
+  "name": "Vestido vintage Blanco",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p79"
+ },
+ {
+  "slug": "vestido-teddy-chic",
+  "code": null,
+  "name": "Vestido Teddy chic",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p80"
+ },
+ {
+  "slug": "conjunto-mariposa",
+  "code": null,
+  "name": "Conjunto mariposa",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Oxford + Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p81"
+ },
+ {
+  "slug": "conjunto-top-otono",
+  "code": null,
+  "name": "Conjunto top otoño",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "9 - 10 años"
+  ],
+  "material": "Oxford + Baby Rib",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p82"
+ },
+ {
+  "slug": "conjunto-ositos",
+  "code": null,
+  "name": "Conjunto ositos",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p83"
+ },
+ {
+  "slug": "cve021",
+  "code": "CVE021",
+  "name": "Conjunto lila margaritas",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p84"
+ },
+ {
+  "slug": "cve022",
+  "code": "CVE022",
+  "name": "Conjunto mini corazones",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "6 - 7 años"
+  ],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p85"
+ },
+ {
+  "slug": "cve023",
+  "code": "CVE023",
+  "name": "Conjunto margarita",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "6 - 7 años"
+  ],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p86"
+ },
+ {
+  "slug": "cve024",
+  "code": "CVE024",
+  "name": "Conjunto blue baby",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p87"
+ },
+ {
+  "slug": "cve025",
+  "code": "CVE025",
+  "name": "Conjunto coquetita",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p88"
+ },
+ {
+  "slug": "cve026",
+  "code": "CVE026",
+  "name": "Conjunto frambuesita",
+  "category": "nina-3-10",
+  "subcategory": "Prendas de verano",
+  "price": 35.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p89"
+ },
+ {
+  "slug": "ropa-de-bano-de-unicornio",
+  "code": null,
+  "name": "Ropa de baño de unicornio",
+  "category": "nina-3-10",
+  "subcategory": "Ropa de baño",
+  "price": 38.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p91"
+ },
+ {
+  "slug": "blusa-elegante-de-lazos",
+  "code": null,
+  "name": "Blusa elegante de lazos",
+  "category": "nina-3-10",
+  "subcategory": "Blusas y camisas",
+  "price": 25.0,
+  "sizes": [
+   "6 - 7 años"
+  ],
+  "material": "Oxford + Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p93"
+ },
+ {
+  "slug": "blusa-de-lazos-rosa",
+  "code": null,
+  "name": "Blusa de lazos rosa",
+  "category": "nina-3-10",
+  "subcategory": "Blusas y camisas",
+  "price": 25.0,
+  "sizes": [
+   "9 - 10 años"
+  ],
+  "material": "Oxford + Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p94"
+ },
+ {
+  "slug": "blusa-floreada",
+  "code": null,
+  "name": "Blusa floreada",
+  "category": "nina-3-10",
+  "subcategory": "Blusas y camisas",
+  "price": 25.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Oxford + Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p95"
+ },
+ {
+  "slug": "camisa-rayada-amarilla",
+  "code": null,
+  "name": "Camisa rayada amarilla",
+  "category": "nina-3-10",
+  "subcategory": "Blusas y camisas",
+  "price": 25.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Oxford + Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p96"
+ },
+ {
+  "slug": "blusa-roja",
+  "code": null,
+  "name": "Blusa roja",
+  "category": "nina-3-10",
+  "subcategory": "Blusas y camisas",
+  "price": 25.0,
+  "sizes": [
+   "9 - 10 años"
+  ],
+  "material": "Oxford + Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p97"
+ },
+ {
+  "slug": "camisa-naranja",
+  "code": null,
+  "name": "Camisa naranja",
+  "category": "nina-3-10",
+  "subcategory": "Blusas y camisas",
+  "price": 25.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Oxford + Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p98"
+ },
+ {
+  "slug": "blusa-girasol-de-lazos",
+  "code": null,
+  "name": "Blusa girasol de lazos",
+  "category": "nina-3-10",
+  "subcategory": "Blusas y camisas",
+  "price": 25.0,
+  "sizes": [
+   "8 - 9 años"
+  ],
+  "material": "Oxford + Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p99"
+ },
+ {
+  "slug": "camisa-azul-elegante",
+  "code": null,
+  "name": "Camisa azul elegante",
+  "category": "nina-3-10",
+  "subcategory": "Blusas y camisas",
+  "price": 25.0,
+  "sizes": [
+   "6 - 7 años"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p100"
+ },
+ {
+  "slug": "polos-verano-3-pz",
+  "code": null,
+  "name": "Polos verano 3 pz",
+  "category": "nina-3-10",
+  "subcategory": "Blusas y camisas",
+  "price": 30.0,
+  "sizes": [
+   "9 - 10 años"
+  ],
+  "material": "Oxford + Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p101"
+ },
+ {
+  "slug": "polos-flor-3d",
+  "code": null,
+  "name": "Polos flor 3d",
+  "category": "nina-3-10",
+  "subcategory": "Blusas y camisas",
+  "price": 30.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Elastano +Algodón",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p102"
+ },
+ {
+  "slug": "camisa-rosa-a-rayas",
+  "code": null,
+  "name": "Camisa rosa a rayas",
+  "category": "nina-3-10",
+  "subcategory": "Blusas y camisas",
+  "price": 25.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p103"
+ },
+ {
+  "slug": "blusa-rosa-maria",
+  "code": null,
+  "name": "Blusa rosa maria",
+  "category": "nina-3-10",
+  "subcategory": "Blusas y camisas",
+  "price": 25.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Oxford",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p104"
+ },
+ {
+  "slug": "pys001-2",
+  "code": "PYS001",
+  "name": "Short de lazos",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "9 - 10 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p106"
+ },
+ {
+  "slug": "pys002-2",
+  "code": "PYS002",
+  "name": "Short estich",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p107"
+ },
+ {
+  "slug": "pys003",
+  "code": "PYS003",
+  "name": "Short flores",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p108"
+ },
+ {
+  "slug": "pys004-2",
+  "code": "PYS004",
+  "name": "Short lazos rosa",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "9 - 10 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p109"
+ },
+ {
+  "slug": "pys005-2",
+  "code": "PYS005",
+  "name": "Short margaritas",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p110"
+ },
+ {
+  "slug": "pys006-2",
+  "code": "PYS006",
+  "name": "Short margaritas 2",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p111"
+ },
+ {
+  "slug": "pys007",
+  "code": "PYS007",
+  "name": "Short doble lazos",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p112"
+ },
+ {
+  "slug": "pys008-2",
+  "code": "PYS008",
+  "name": "Pantalon gatita",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p113"
+ },
+ {
+  "slug": "pys009-2",
+  "code": "PYS009",
+  "name": "Pantalon vaquero",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p114"
+ },
+ {
+  "slug": "pys010",
+  "code": "PYS010",
+  "name": "Pantalon flores",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p115"
+ },
+ {
+  "slug": "pys011",
+  "code": "PYS011",
+  "name": "Pantalon estrella",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p116"
+ },
+ {
+  "slug": "pys012",
+  "code": "PYS012",
+  "name": "Pantalon cereza",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "6 - 7 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p117"
+ },
+ {
+  "slug": "pys013",
+  "code": "PYS013",
+  "name": "Pantalon perlas",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p118"
+ },
+ {
+  "slug": "pys014",
+  "code": "PYS014",
+  "name": "Pantalon margarita grande",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p119"
+ },
+ {
+  "slug": "pys015",
+  "code": "PYS015",
+  "name": "Pantalon margaritas",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p120"
+ },
+ {
+  "slug": "pys016",
+  "code": "PYS016",
+  "name": "Pantalon lazos blancos",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p121"
+ },
+ {
+  "slug": "pys018",
+  "code": "PYS018",
+  "name": "Pantalon flores rosas",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p122"
+ },
+ {
+  "slug": "pys019",
+  "code": "PYS019",
+  "name": "Pantalon flores varias",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "6 - 7 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p123"
+ },
+ {
+  "slug": "pys017",
+  "code": "PYS017",
+  "name": "Pantalon corazones rosas",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p124"
+ },
+ {
+  "slug": "pys020",
+  "code": "PYS020",
+  "name": "Pantalon cargolazos",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p125"
+ },
+ {
+  "slug": "pys021",
+  "code": "PYS021",
+  "name": "Pantalon cora",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p126"
+ },
+ {
+  "slug": "pys022",
+  "code": "PYS022",
+  "name": "Pantalon floreado",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p127"
+ },
+ {
+  "slug": "pys023",
+  "code": "PYS023",
+  "name": "Pantalon cargo",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "6 - 7 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p128"
+ },
+ {
+  "slug": "pys024",
+  "code": "PYS024",
+  "name": "Pantalon amor",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p129"
+ },
+ {
+  "slug": "pys025",
+  "code": "PYS025",
+  "name": "Pantalon patitas",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "6 - 7 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p130"
+ },
+ {
+  "slug": "pys026",
+  "code": "PYS026",
+  "name": "Pantalon florecitas",
+  "category": "nina-3-10",
+  "subcategory": "Pantalones y short",
+  "price": 32.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p131"
+ },
+ {
+  "slug": "ove001",
+  "code": "OVE001",
+  "name": "Vestido OVE corazoncitos rosa",
+  "category": "nina-3-10",
+  "subcategory": "Overoles",
+  "price": 32.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p133"
+ },
+ {
+  "slug": "ove002",
+  "code": "OVE002",
+  "name": "Overol corazones",
+  "category": "nina-3-10",
+  "subcategory": "Overoles",
+  "price": 38.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Mezclilla",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p134"
+ },
+ {
+  "slug": "pijama-pandita",
+  "code": null,
+  "name": "Pijama pandita",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 35.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p136"
+ },
+ {
+  "slug": "pijama-lazos",
+  "code": null,
+  "name": "Pijama lazos",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p137"
+ },
+ {
+  "slug": "pijama-3-juegos",
+  "code": null,
+  "name": "Pijama 3 juegos",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 95.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p138"
+ },
+ {
+  "slug": "pijama-dulce",
+  "code": null,
+  "name": "Pijama dulce",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p139"
+ },
+ {
+  "slug": "pijama-mariposa",
+  "code": null,
+  "name": "Pijama mariposa",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p140"
+ },
+ {
+  "slug": "pijama-corazon",
+  "code": null,
+  "name": "Pijama corazón",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 35.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p141"
+ },
+ {
+  "slug": "pijama-sirenita",
+  "code": null,
+  "name": "Pijama sirenita",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "algodón + elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p142"
+ },
+ {
+  "slug": "pijama-marina",
+  "code": null,
+  "name": "Pijama marina",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "algodón + elastano",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p143"
+ },
+ {
+  "slug": "pijama-gatita",
+  "code": null,
+  "name": "Pijama gatita",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p144"
+ },
+ {
+  "slug": "pijama-osita",
+  "code": null,
+  "name": "Pijama osita",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "8 - 9 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p145"
+ },
+ {
+  "slug": "pijama-animal-prints",
+  "code": null,
+  "name": "Pijama animal prints",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p146"
+ },
+ {
+  "slug": "pijama-conejita",
+  "code": null,
+  "name": "Pijama conejita",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p147"
+ },
+ {
+  "slug": "pijama-love",
+  "code": null,
+  "name": "Pijama love",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p148"
+ },
+ {
+  "slug": "pijama-vs",
+  "code": null,
+  "name": "Pijama VS",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "4 - 5 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p149"
+ },
+ {
+  "slug": "pijama-cereza",
+  "code": null,
+  "name": "Pijama cereza",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p150"
+ },
+ {
+  "slug": "pijama-conejita-2",
+  "code": null,
+  "name": "Pijama conejita",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p151"
+ },
+ {
+  "slug": "pijama-corazones",
+  "code": null,
+  "name": "Pijama corazones",
+  "category": "nina-3-10",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "5 - 6 años"
+  ],
+  "material": "Satín",
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p152"
+ },
+ {
+  "slug": "vestido-flor-bordada",
+  "code": null,
+  "name": "Vestido flor bordada",
+  "category": "nina-3-10",
+  "subcategory": "Liquidación",
+  "price": 30.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p154"
+ },
+ {
+  "slug": "vestido-de-tull-floreado",
+  "code": null,
+  "name": "Vestido de tull floreado",
+  "category": "nina-3-10",
+  "subcategory": "Liquidación",
+  "price": 30.0,
+  "sizes": [],
+  "material": null,
+  "image": null,
+  "exclusive": false,
+  "source": "canva3 p155"
+ },
+ {
+  "slug": "pijama-algodon",
+  "code": null,
+  "name": "Pijama algodón",
+  "category": "ninos",
+  "subcategory": "Pijamas",
+  "price": 30.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Algodón",
+  "image": "/catalogo/pijama-algodon.webp",
+  "exclusive": false,
+  "source": "canva4 p4"
+ },
+ {
+  "slug": "pijama-algodon-2",
+  "code": null,
+  "name": "Pijama algodón",
+  "category": "ninos",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Algodón",
+  "image": "/catalogo/pijama-algodon-2.webp",
+  "exclusive": false,
+  "source": "canva4 p5"
+ },
+ {
+  "slug": "pijama-satin",
+  "code": null,
+  "name": "Pijama satín",
+  "category": "ninos",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Satín",
+  "image": "/catalogo/pijama-satin.webp",
+  "exclusive": false,
+  "source": "canva4 p6"
+ },
+ {
+  "slug": "pijama-satin-2",
+  "code": null,
+  "name": "Pijama satín",
+  "category": "ninos",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Satín",
+  "image": "/catalogo/pijama-satin-2.webp",
+  "exclusive": false,
+  "source": "canva4 p7"
+ },
+ {
+  "slug": "pijama-satin-3",
+  "code": null,
+  "name": "Pijama satín",
+  "category": "ninos",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "9 - 12 meses"
+  ],
+  "material": "Satín",
+  "image": "/catalogo/pijama-satin-3.webp",
+  "exclusive": false,
+  "source": "canva4 p8"
+ },
+ {
+  "slug": "pijama-algodon-3",
+  "code": null,
+  "name": "Pijama algodón",
+  "category": "ninos",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "9 - 12 meses",
+   "12 - 18 meses"
+  ],
+  "material": "Algodón",
+  "image": "/catalogo/pijama-algodon-3.webp",
+  "exclusive": false,
+  "source": "canva4 p9"
+ },
+ {
+  "slug": "pijama-algodon-4",
+  "code": null,
+  "name": "Pijama algodón",
+  "category": "ninos",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Algodón",
+  "image": "/catalogo/pijama-algodon-4.webp",
+  "exclusive": false,
+  "source": "canva4 p10"
+ },
+ {
+  "slug": "pijama-algodon-5",
+  "code": null,
+  "name": "Pijama algodón",
+  "category": "ninos",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "12 - 18 meses"
+  ],
+  "material": "Algodón",
+  "image": "/catalogo/pijama-algodon-5.webp",
+  "exclusive": false,
+  "source": "canva4 p11"
+ },
+ {
+  "slug": "pijama-satin-4",
+  "code": null,
+  "name": "Pijama satín",
+  "category": "ninos",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Satín",
+  "image": "/catalogo/pijama-satin-4.webp",
+  "exclusive": false,
+  "source": "canva4 p12"
+ },
+ {
+  "slug": "pijama-algodon-6",
+  "code": null,
+  "name": "Pijama algodón",
+  "category": "ninos",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "18 - 24 meses"
+  ],
+  "material": "Algodón",
+  "image": "/catalogo/pijama-algodon-6.webp",
+  "exclusive": false,
+  "source": "canva4 p13"
+ },
+ {
+  "slug": "pijama-algodon-7",
+  "code": null,
+  "name": "Pijama algodón",
+  "category": "ninos",
+  "subcategory": "Pijamas",
+  "price": 40.0,
+  "sizes": [
+   "2 - 3 años"
+  ],
+  "material": "Algodón",
+  "image": "/catalogo/pijama-algodon-7.webp",
+  "exclusive": false,
+  "source": "canva4 p14"
+ },
+ {
+  "slug": "pijama-satin-5",
+  "code": null,
+  "name": "Pijama satín",
+  "category": "ninos",
+  "subcategory": "Pijamas",
+  "price": 35.0,
+  "sizes": [
+   "3 - 4 años"
+  ],
+  "material": "Satín",
+  "image": "/catalogo/pijama-satin-5.webp",
+  "exclusive": false,
+  "source": "canva4 p15"
+ },
+ {
+  "slug": "pijama-satin-6",
+  "code": null,
+  "name": "Pijama satín",
+  "category": "ninos",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "6 - 7 años"
+  ],
+  "material": "Satín",
+  "image": "/catalogo/pijama-satin-6.webp",
+  "exclusive": false,
+  "source": "canva4 p16"
+ },
+ {
+  "slug": "pijama-satin-7",
+  "code": null,
+  "name": "Pijama satín",
+  "category": "ninos",
+  "subcategory": "Pijamas",
+  "price": 35.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Satín",
+  "image": "/catalogo/pijama-satin-7.webp",
+  "exclusive": false,
+  "source": "canva4 p17"
+ },
+ {
+  "slug": "pijama-satin-8",
+  "code": null,
+  "name": "Pijama satín",
+  "category": "ninos",
+  "subcategory": "Pijamas",
+  "price": 38.0,
+  "sizes": [
+   "7 - 8 años"
+  ],
+  "material": "Satín",
+  "image": "/catalogo/pijama-satin-8.webp",
+  "exclusive": false,
+  "source": "canva4 p18"
+ }
+]
