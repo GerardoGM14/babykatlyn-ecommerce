@@ -1,0 +1,31 @@
+---
+import AnnouncementBar from '@/features/layout/components/AnnouncementBar.astro';
+import SiteFooter from '@/features/layout/components/SiteFooter.astro';
+import SiteHeader from '@/features/layout/components/SiteHeader.astro';
+import BaseLayout from './BaseLayout.astro';
+
+type Props = {
+  title?: string;
+  description?: string;
+  image?: string;
+  /** 'full': tienda. 'error': cabecera sin categorías, pie reducido con código de referencia. */
+  variant?: 'full' | 'error';
+  reference?: string;
+};
+
+const { title, description, image, variant = 'full', reference } = Astro.props;
+const isError = variant === 'error';
+---
+<BaseLayout title={title} description={description} image={image} noindex={isError}>
+  <div class="flex min-h-screen flex-col">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-crema focus:px-4 focus:py-2">
+      Saltar al contenido
+    </a>
+    {!isError && <AnnouncementBar />}
+    <SiteHeader showNav={!isError} />
+    <main id="contenido" class="flex-1">
+      <slot />
+    </main>
+    <SiteFooter compact={isError} reference={reference} />
+  </div>
+</BaseLayout>

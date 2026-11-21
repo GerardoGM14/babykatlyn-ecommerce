@@ -1,0 +1,17 @@
+---
+import { storePolicies } from '@/shared/storePolicies';
+
+const messages = [
+  `Envío gratis desde S/${storePolicies.freeShippingFrom} en ropa`,
+  `Delivery en Lima S/${storePolicies.limaDeliveryFee}`,
+  `Provincias por ${storePolicies.provinceCarriers.join(' y ')}`,
+];
+---
+<div class="flex flex-wrap justify-center gap-x-5 gap-y-1 bg-rosa-niebla px-4 py-2 text-center text-[12.5px] font-medium text-cacao">
+  {messages.map((m, i) => (
+    <>
+      {i > 0 && <span aria-hidden="true" class="hidden text-rosa-corazon sm:inline">●</span>}
+      <span class:list={[i === 2 && 'hidden sm:inline']}>{m}</span>
+    </>
+  ))}
+</div>
