@@ -1,0 +1,22 @@
+---
+/** Isla de servidor: subcategorías en círculos. */
+import { catalogService } from '../services/catalogService';
+
+const shortcuts = await catalogService.homeShortcuts(12);
+---
+<ul class="grid grid-cols-4 gap-x-3 gap-y-5 sm:grid-cols-6 lg:grid-cols-12">
+  {shortcuts.map((c) => (
+    <li>
+      <a href={c.href} class="group flex flex-col items-center gap-2 text-cacao">
+        <span class="block aspect-square w-full max-w-[100px] overflow-hidden rounded-full border-2 border-linea p-[3px] transition-colors group-hover:border-rosa">
+          {c.imageUrl ? (
+            <img src={c.imageUrl} alt="" width="200" height="200" loading="lazy" decoding="async" class="size-full rounded-full bg-rosa-logo object-cover" />
+          ) : (
+            <span class="block size-full rounded-full bg-rosa-logo"></span>
+          )}
+        </span>
+        <span class="text-center text-[13px] leading-tight font-medium">{c.name}</span>
+      </a>
+    </li>
+  ))}
+</ul>

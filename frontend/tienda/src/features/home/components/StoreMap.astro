@@ -1,0 +1,62 @@
+---
+import { config, whatsappLink } from '@/shared/config';
+import { storeLocation } from '../model/storeLocation';
+---
+<section class="mx-auto max-w-[1360px] px-4 pt-14 sm:px-6" aria-labelledby="mapa-titulo">
+  <div class="flex flex-wrap items-stretch gap-6">
+    <a
+      href={storeLocation.mapsUrl}
+      target="_blank"
+      rel="noopener"
+      aria-label="Abrir la ubicación en Google Maps"
+      class="relative block min-h-[300px] min-w-0 flex-[1.4_1_420px] overflow-hidden rounded-3xl border border-linea"
+    >
+      <img
+        src={storeLocation.mapImage}
+        alt=""
+        width="1200"
+        height="700"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 size-full object-cover"
+      />
+      <span class="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-full flex-col items-center">
+        <span class="rounded-full bg-cacao px-3.5 py-[7px] text-[13px] font-semibold whitespace-nowrap text-crema">
+          {config.siteName}
+        </span>
+        <span aria-hidden="true" class="-mt-[7px] size-3.5 rotate-45 bg-cacao"></span>
+      </span>
+    </a>
+
+    <div class="flex min-w-0 flex-[1_1_320px] flex-col justify-center gap-4 rounded-3xl border border-linea p-8">
+      <p class="text-[11.5px] font-semibold tracking-[0.22em] text-rosa-oscuro uppercase">Encuéntranos</p>
+      <h2 id="mapa-titulo" class="text-[26px] leading-tight font-semibold">Nuestra tienda</h2>
+      <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[14.5px]">
+        <dt class="text-cacao-suave">Dirección</dt>
+        <dd class="font-medium">{storeLocation.address}</dd>
+        <dt class="text-cacao-suave">Horario</dt>
+        <dd class="font-medium">{storeLocation.schedule}</dd>
+        <dt class="text-cacao-suave">WhatsApp</dt>
+        <dd class="font-medium">+{config.whatsappNumber}</dd>
+      </dl>
+      <div class="flex flex-wrap gap-2.5">
+        <a
+          href={storeLocation.mapsUrl}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex min-h-[46px] items-center rounded-full bg-cacao px-5 text-[14.5px] font-semibold text-crema hover:bg-rosa-oscuro"
+        >
+          Cómo llegar
+        </a>
+        <a
+          href={whatsappLink('Hola, quisiera información de la tienda.')}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex min-h-[46px] items-center rounded-full border-[1.5px] border-rosa-corazon px-5 text-[14.5px] font-semibold text-cacao hover:bg-rosa-niebla"
+        >
+          Escríbenos
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

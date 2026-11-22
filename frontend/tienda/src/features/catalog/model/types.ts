@@ -1,0 +1,50 @@
+/** Categoría principal (Bebé 1–3, Niña 3–10, Niños, Accesorios, Juguetes) con sus subcategorías. */
+export type Category = {
+  slug: string;
+  name: string;
+  shortName: string;
+  isClothing: boolean;
+  subcategories: Subcategory[];
+};
+
+export type Subcategory = {
+  slug: string;
+  name: string;
+  /** Foto para el círculo de la portada (la de algún producto de esa subcategoría). */
+  imageUrl: string | null;
+  productCount: number;
+};
+
+/** Acceso directo de la portada: una subcategoría dentro de su categoría. */
+export type CategoryShortcut = {
+  name: string;
+  href: string;
+  imageUrl: string | null;
+};
+
+export type Product = {
+  slug: string;
+  code: string | null;
+  name: string;
+  categorySlug: string;
+  categoryName: string;
+  subcategory: string | null;
+  price: number;
+  /** Precio anterior (tachado) cuando está en oferta. */
+  compareAt?: number;
+  /** Tallas por edad que ofrece este producto. */
+  sizes: string[];
+  material: string | null;
+  imageUrl: string | null;
+  /** Exclusivo: se vende por serie y tiene precio propio. */
+  exclusive: boolean;
+  isClothing: boolean;
+  inStock: boolean;
+};
+
+export type ProductPage = {
+  items: Product[];
+  total: number;
+  page: number;
+  pageSize: number;
+};

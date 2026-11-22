@@ -1,0 +1,55 @@
+---
+import CategoryCircles from '@/features/catalog/components/CategoryCircles.astro';
+import CategoryCirclesSkeleton from '@/features/catalog/components/CategoryCirclesSkeleton.astro';
+import ForYou from '@/features/catalog/components/ForYou.astro';
+import ProductGridSkeleton from '@/features/catalog/components/ProductGridSkeleton.astro';
+import Benefits from '@/features/home/components/Benefits.astro';
+import HowToBuy from '@/features/home/components/HowToBuy.astro';
+import { HeroCarousel } from '@/features/home/components/HeroCarousel';
+import StoreMap from '@/features/home/components/StoreMap.astro';
+import { heroSlides } from '@/features/home/model/heroSlides';
+import StoreLayout from '@/layouts/StoreLayout.astro';
+---
+<StoreLayout>
+  <HeroCarousel client:load slides={heroSlides} />
+
+  <section class="mx-auto max-w-[1360px] px-4 pt-9 pb-2 sm:px-6" aria-labelledby="categorias-titulo">
+    <div class="mb-5 flex items-end justify-between gap-4">
+      <div>
+        <p class="mb-1 text-[11.5px] font-semibold tracking-[0.22em] text-rosa-oscuro uppercase">Explora Baby Katlyn</p>
+        <h2 id="categorias-titulo" class="text-2xl leading-tight font-semibold">Categorías</h2>
+      </div>
+      <a href="/categoria/bebe-1-3" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-rosa-oscuro hover:text-cacao">
+        Ver todo
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+    <CategoryCircles server:defer>
+      <CategoryCirclesSkeleton slot="fallback" />
+    </CategoryCircles>
+  </section>
+
+  <section class="mx-auto max-w-[1360px] px-4 pt-11 pb-3 sm:px-6" aria-labelledby="para-ti-titulo">
+    <div class="mb-6 flex items-center justify-center gap-4">
+      <span aria-hidden="true" class="h-px w-16 bg-rosa-corazon"></span>
+      <h2 id="para-ti-titulo" class="text-[26px] leading-tight font-medium italic">Para ti</h2>
+      <span aria-hidden="true" class="h-px w-16 bg-rosa-corazon"></span>
+    </div>
+    <ForYou server:defer>
+      <ProductGridSkeleton slot="fallback" />
+    </ForYou>
+    <div class="mt-9 flex justify-center">
+      <a
+        href="/categoria/bebe-1-3"
+        class="inline-flex min-h-12 items-center gap-2.5 rounded-full border-[1.5px] border-cacao px-[26px] text-[15px] font-semibold text-cacao transition-colors hover:bg-rosa-niebla"
+      >
+        Ver todos los productos
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+  </section>
+
+  <HowToBuy />
+  <StoreMap />
+  <Benefits />
+</StoreLayout>

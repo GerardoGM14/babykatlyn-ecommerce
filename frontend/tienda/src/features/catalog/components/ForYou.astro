@@ -1,0 +1,15 @@
+---
+/**
+ * Isla de servidor (`server:defer`): la página llega al instante con el skeleton
+ * y esta sección se completa cuando el servidor tiene los productos.
+ */
+import { catalogService } from '../services/catalogService';
+import { ProductGrid } from './ProductGrid';
+
+const products = await catalogService.forYou(10);
+---
+{products.length > 0 ? (
+  <ProductGrid client:visible products={products} />
+) : (
+  <p class="rounded-2xl bg-rosa-niebla px-5 py-8 text-center text-cacao-suave">Pronto tendremos novedades para ti.</p>
+)}

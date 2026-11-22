@@ -1,0 +1,25 @@
+---
+import { storePolicies } from '@/shared/storePolicies';
+
+const benefits = [
+  { title: `Envío gratis desde S/${storePolicies.freeShippingFrom}`, text: 'En compras de ropa', icon: 'M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1' },
+  { title: `Delivery en Lima S/${storePolicies.limaDeliveryFee}`, text: 'Tarifa plana a domicilio', icon: 'M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21zM12 7.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4' },
+  { title: `Provincias: ${storePolicies.provinceCarriers.join(' y ')}`, text: storePolicies.provinceDeliveryTime, icon: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8' },
+  { title: 'Paga con Yape o transferencia', text: 'Sube tu voucher y listo', icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z' },
+];
+---
+<section class="mx-auto max-w-[1360px] px-4 py-14 sm:px-6" aria-label="Beneficios">
+  <ul class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4 border-y border-linea py-5">
+    {benefits.map((b) => (
+      <li class="flex items-center gap-3.5">
+        <span class="grid size-[46px] shrink-0 place-items-center rounded-full bg-rosa-niebla text-rosa">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={b.icon}></path></svg>
+        </span>
+        <span class="flex flex-col">
+          <strong class="text-[14.5px] font-semibold">{b.title}</strong>
+          <span class="text-[13px] text-cacao-suave">{b.text}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>

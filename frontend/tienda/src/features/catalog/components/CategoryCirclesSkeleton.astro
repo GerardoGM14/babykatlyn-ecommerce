@@ -1,0 +1,11 @@
+---
+const items = Array.from({ length: 12 }, (_, i) => i);
+---
+<ul role="status" aria-label="Cargando categorías" class="grid grid-cols-4 gap-x-3 gap-y-5 sm:grid-cols-6 lg:grid-cols-12">
+  {items.map(() => (
+    <li class="flex flex-col items-center gap-2" aria-hidden="true">
+      <span class="block aspect-square w-full max-w-[100px] animate-pulse-soft rounded-full bg-skeleton"></span>
+      <span class="block h-3 w-2/3 animate-pulse-soft rounded-full bg-skeleton"></span>
+    </li>
+  ))}
+</ul>
