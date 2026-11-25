@@ -1,0 +1,36 @@
+---
+/** Encabezado común de las páginas de error: etiqueta, título con una palabra subrayada y texto. */
+type Props = {
+  eyebrow: string;
+  before: string;
+  highlight: string;
+  after?: string;
+  text: string;
+  /** Etiqueta en píldora rosada (403, 503) en vez de texto en mayúsculas. */
+  pill?: boolean;
+  center?: boolean;
+};
+const { eyebrow, before, highlight, after = '', text, pill = false, center = false } = Astro.props;
+---
+<div class:list={['flex flex-col gap-[18px]', center ? 'items-center text-center' : 'items-start']}>
+  {pill ? (
+    <span class="inline-flex items-center gap-2 rounded-full bg-rosa-niebla px-3.5 py-[7px] text-[13px] font-semibold text-rosa-oscuro">
+      <slot name="pill-icon" />
+      {eyebrow}
+    </span>
+  ) : (
+    <p class="text-[11.5px] font-semibold tracking-[0.22em] text-rosa-oscuro uppercase">{eyebrow}</p>
+  )}
+  <h1 class="text-[clamp(34px,5vw,50px)] leading-[1.08] font-semibold tracking-[-0.01em]">
+    {before}{' '}
+    <span class="relative inline-block whitespace-nowrap">{highlight}<svg
+        viewBox="0 0 200 14"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        class="absolute -bottom-1.5 -left-[3%] h-3 w-[106%] text-rosa-corazon"
+      ><path d="M3 9c40-6 90-7 194-3" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"
+        ></path></svg
+      ></span>{after}
+  </h1>
+  <p class="max-w-[460px] text-[17px] text-cacao-suave">{text}</p>
+</div>

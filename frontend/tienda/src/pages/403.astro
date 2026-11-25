@@ -1,0 +1,55 @@
+---
+import ErrorIntro from '@/features/errors/components/ErrorIntro.astro';
+import HomeButton from '@/features/errors/components/HomeButton.astro';
+import StoreLayout from '@/layouts/StoreLayout.astro';
+import { whatsappLink } from '@/shared/config';
+import { errorReference } from '@/shared/lib/reference';
+
+Astro.response.status = 403;
+const reference = errorReference(403);
+const help = whatsappLink(`Hola, no puedo entrar a una sección de la tienda. Código: ${reference}`);
+---
+<StoreLayout title="Sección privada" variant="error" reference={reference}>
+  <div class="mx-auto flex w-full max-w-[1240px] flex-wrap-reverse items-center gap-x-16 gap-y-12 px-6 pt-16 pb-[72px]">
+    <div class="flex min-w-0 flex-[1_1_420px] flex-col items-start gap-[18px]">
+      <ErrorIntro
+        pill
+        eyebrow="Error 403 · Sección privada"
+        before="Este regalito todavía"
+        highlight="no es para ti"
+        text="No tienes permiso para ver esta sección. Si crees que es un error, escríbenos y lo revisamos contigo."
+      >
+        <svg slot="pill-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+      </ErrorIntro>
+      <div class="mt-2 flex flex-wrap items-center gap-3">
+        <HomeButton />
+        <a href={help} target="_blank" rel="noopener" class="inline-flex min-h-[52px] items-center gap-2.5 rounded-full border-[1.5px] border-cacao px-[22px] text-[15px] font-semibold text-cacao hover:bg-rosa-niebla">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19zM9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"></path></svg>
+          Pedir ayuda
+        </a>
+      </div>
+    </div>
+
+    <div class="flex min-w-0 flex-[1_1_360px] justify-center">
+      <svg viewBox="0 0 340 300" role="img" aria-label="Caja de regalo cerrada con una etiqueta de candado que dice 403" class="h-auto w-full max-w-[420px] overflow-visible">
+        <rect x="50" y="134" width="210" height="150" rx="14" fill="#F4DEDD" stroke="#4A3A36" stroke-width="5"></rect>
+        <rect x="140" y="134" width="30" height="150" fill="#A85A6A"></rect>
+        <rect x="36" y="100" width="238" height="44" rx="12" fill="#E7B9BC" stroke="#4A3A36" stroke-width="5"></rect>
+        <rect x="140" y="102" width="30" height="40" fill="#A85A6A"></rect>
+        <path d="M155 98C128 58 86 62 96 88c6 16 36 14 59 10z" fill="#FBEFEE" stroke="#4A3A36" stroke-width="5" stroke-linejoin="round"></path>
+        <path d="M155 98C182 58 224 62 214 88c-6 16-36 14-59 10z" fill="#FBEFEE" stroke="#4A3A36" stroke-width="5" stroke-linejoin="round"></path>
+        <circle cx="155" cy="98" r="11" fill="#A85A6A" stroke="#4A3A36" stroke-width="5"></circle>
+        <path d="M70 180v60M240 180v40" stroke="#FFFBF8" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"></path>
+        <g class="animate-swing" style="transform-origin: 292px 118px">
+          <path d="M274 118C286 116 292 120 292 150" fill="none" stroke="#4A3A36" stroke-width="3" stroke-linecap="round"></path>
+          <rect x="257" y="150" width="70" height="110" rx="14" fill="#FFFBF8" stroke="#4A3A36" stroke-width="4"></rect>
+          <circle cx="292" cy="165" r="5" fill="none" stroke="#4A3A36" stroke-width="3"></circle>
+          <path d="M281 198v-8a11 11 0 0 1 22 0v8" fill="none" stroke="#4A3A36" stroke-width="4" stroke-linecap="round"></path>
+          <rect x="275" y="197" width="34" height="26" rx="6" fill="#A85A6A"></rect>
+          <circle cx="292" cy="208" r="3.5" fill="#FFFBF8"></circle>
+          <text x="292" y="249" text-anchor="middle" font-family="Albert Sans, sans-serif" font-size="20" font-weight="700" fill="#4A3A36">403</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</StoreLayout>

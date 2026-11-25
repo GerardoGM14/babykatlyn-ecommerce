@@ -1,0 +1,72 @@
+---
+import { NotifyForm } from '@/features/errors/components/NotifyForm';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { config, whatsappLink } from '@/shared/config';
+import { errorReference } from '@/shared/lib/reference';
+
+Astro.response.status = 503;
+Astro.response.headers.set('Retry-After', '600');
+const reference = errorReference(503);
+const year = new Date().getFullYear();
+---
+<BaseLayout title="Volvemos en un ratito" noindex>
+  <div class="flex min-h-screen flex-col">
+    <header class="bg-cacao text-crema">
+      <div class="mx-auto flex h-[72px] max-w-[1440px] items-center justify-center gap-3 px-6">
+        <img src="/logo.png" alt="" width="48" height="48" class="size-12 rounded-full border-[3px] border-rosa-logo object-cover" />
+        <span class="text-lg font-semibold">{config.siteName}</span>
+      </div>
+    </header>
+
+    <main class="mx-auto flex w-full max-w-[640px] flex-1 flex-col items-center gap-[18px] px-6 py-[72px] text-center">
+      <span class="inline-flex items-center gap-2 rounded-full bg-rosa-niebla px-3.5 py-[7px] text-[13px] font-semibold text-rosa-oscuro">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>
+        Estamos en mantenimiento
+      </span>
+      <h1 class="text-[clamp(34px,5vw,48px)] leading-[1.1] font-semibold tracking-[-0.01em]">
+        Volvemos en un
+        <span class="relative inline-block whitespace-nowrap">ratito<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" class="absolute -bottom-1.5 -left-[3%] h-3 w-[106%] text-rosa-corazon"><path d="M3 9c40-6 90-7 194-3" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path></svg></span>
+      </h1>
+      <p class="max-w-[460px] text-[17px] text-cacao-suave">
+        Estamos acomodando la tienda para ti. Tu bolsa y tus favoritos te esperan tal como los dejaste.
+      </p>
+
+      <div role="progressbar" aria-label="Mantenimiento en curso" class="mt-2.5 mb-1 h-2 w-full max-w-[360px] overflow-hidden rounded-full bg-linea">
+        <div class="maintenance-bar h-full w-[38%] rounded-full bg-rosa"></div>
+      </div>
+      <p class="text-sm text-cacao-suave">Tiempo estimado: unos minutos</p>
+
+      <div class="mt-[18px] flex w-full flex-col items-center gap-3.5 rounded-3xl border border-linea bg-white p-[26px]">
+        <NotifyForm client:load />
+      </div>
+
+      <a
+        href={whatsappLink('Hola, tengo un pedido urgente.')}
+        target="_blank"
+        rel="noopener"
+        class="mt-1.5 inline-flex min-h-[46px] items-center gap-2.5 rounded-full border-[1.5px] border-cacao px-5 text-[14.5px] font-semibold text-cacao hover:bg-rosa-niebla"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19zM9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"></path></svg>
+        Pedidos urgentes por WhatsApp
+      </a>
+    </main>
+
+    <footer class="bg-cacao px-6 py-[18px] text-center text-sm text-rosa-logo">
+      © {year} {config.siteName} · Código de referencia: <strong class="font-semibold tracking-[0.04em] text-crema">{reference}</strong>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  @keyframes maintenance-slide {
+    from {
+      transform: translateX(-110%);
+    }
+    to {
+      transform: translateX(270%);
+    }
+  }
+  .maintenance-bar {
+    animation: maintenance-slide 2.2s ease-in-out infinite;
+  }
+</style>

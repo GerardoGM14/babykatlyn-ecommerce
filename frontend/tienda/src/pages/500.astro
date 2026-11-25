@@ -1,0 +1,66 @@
+---
+import ErrorIntro from '@/features/errors/components/ErrorIntro.astro';
+import { RetryButton } from '@/features/errors/components/RetryButton';
+import StoreLayout from '@/layouts/StoreLayout.astro';
+import { errorReference } from '@/shared/lib/reference';
+
+// Astro muestra esta página ante cualquier error no controlado al renderizar.
+type Props = { error: unknown };
+const { error } = Astro.props;
+const reference = errorReference(500);
+console.error(`[${reference}]`, error);
+
+const checks = ['Tus productos siguen en la bolsa', 'No se hizo ningún cobro', 'Tus datos están protegidos'];
+---
+<StoreLayout title="Algo falló" variant="error" reference={reference}>
+  <div class="mx-auto flex w-full max-w-[1240px] flex-wrap items-center gap-x-16 gap-y-12 px-6 pt-16 pb-[72px]">
+    <div class="relative flex min-w-0 flex-[1_1_380px] justify-center">
+      <svg viewBox="0 0 440 220" role="img" aria-label="Error 500: un 5 y dos botones de costura unidos por un hilo" class="h-auto w-full max-w-[500px] overflow-visible">
+        <text x="0" y="184" font-family="Albert Sans, sans-serif" font-size="210" font-weight="700" fill="#4A3A36" letter-spacing="-8">5</text>
+        <circle cx="210" cy="118" r="80" fill="#F4DEDD" stroke="#4A3A36" stroke-width="6"></circle>
+        <circle cx="210" cy="118" r="58" fill="none" stroke="#E7B9BC" stroke-width="4"></circle>
+        <circle cx="194" cy="102" r="9" fill="#4A3A36"></circle>
+        <circle cx="226" cy="102" r="9" fill="#4A3A36"></circle>
+        <circle cx="194" cy="134" r="9" fill="#4A3A36"></circle>
+        <circle cx="226" cy="134" r="9" fill="#4A3A36"></circle>
+        <path d="M194 102L226 134" stroke="#A85A6A" stroke-width="4" stroke-linecap="round"></path>
+        <circle cx="352" cy="128" r="70" fill="#FBEFEE" stroke="#4A3A36" stroke-width="6"></circle>
+        <circle cx="352" cy="128" r="50" fill="none" stroke="#E7B9BC" stroke-width="4"></circle>
+        <circle cx="338" cy="114" r="8" fill="#4A3A36"></circle>
+        <circle cx="366" cy="114" r="8" fill="#4A3A36"></circle>
+        <circle cx="338" cy="142" r="8" fill="#4A3A36"></circle>
+        <circle cx="366" cy="142" r="8" fill="#4A3A36"></circle>
+        <path d="M226 134C262 196 300 170 338 142" fill="none" stroke="#A85A6A" stroke-width="3.5" stroke-dasharray="9 8" stroke-linecap="round"></path>
+        <path d="M366 114C388 70 396 40 412 18" fill="none" stroke="#A85A6A" stroke-width="3.5" stroke-dasharray="9 8" stroke-linecap="round"></path>
+        <path d="M398 40L436 2" stroke="#4A3A36" stroke-width="5" stroke-linecap="round"></path>
+      </svg>
+      <span class="absolute bottom-[-14px] left-[6%] flex -rotate-[4deg] items-center gap-2 rounded-full border-[1.5px] border-cacao bg-crema px-3.5 py-2 text-[13.5px] font-semibold">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A85A6A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+        Tu bolsa está a salvo
+      </span>
+    </div>
+
+    <div class="flex min-w-0 flex-[1_1_420px] flex-col items-start gap-[18px]">
+      <ErrorIntro
+        eyebrow="Error 500 · Algo falló de nuestro lado"
+        before="Se nos soltó una"
+        highlight="costura"
+        text="No es tu culpa. Ya estamos cosiéndolo; vuelve a intentarlo en unos segundos."
+      />
+      <ul class="mt-1 flex w-full max-w-[460px] flex-col gap-2.5 rounded-[20px] bg-rosa-niebla px-5 py-[18px] text-[15px]">
+        {checks.map((c) => (
+          <li class="flex items-center gap-2.5">
+            <span class="grid size-[26px] shrink-0 place-items-center rounded-full bg-crema text-rosa">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+            </span>
+            {c}
+          </li>
+        ))}
+      </ul>
+      <div class="mt-1.5 flex flex-wrap items-center gap-3">
+        <RetryButton client:load />
+        <a href="/" class="inline-flex min-h-[52px] items-center rounded-full border-[1.5px] border-cacao px-[22px] text-[15px] font-semibold text-cacao hover:bg-rosa-niebla">Volver al inicio</a>
+      </div>
+    </div>
+  </div>
+</StoreLayout>

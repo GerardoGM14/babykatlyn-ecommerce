@@ -1,0 +1,81 @@
+---
+import { ProductImage } from '@/features/catalog/components/ProductImage';
+import { catalogService } from '@/features/catalog/services/catalogService';
+import ErrorIntro from '@/features/errors/components/ErrorIntro.astro';
+import HomeButton from '@/features/errors/components/HomeButton.astro';
+import StoreLayout from '@/layouts/StoreLayout.astro';
+import { money } from '@/shared/lib/money';
+import { errorReference } from '@/shared/lib/reference';
+
+Astro.response.status = 404;
+const reference = errorReference(404);
+const popular = [
+  { label: 'Vestidos de tul', href: '/categoria/bebe-1-3/vestidos-de-tul' },
+  { label: 'Pijamas', href: '/categoria/nina-3-10/pijamas' },
+  { label: 'Temáticas cumplemes', href: '/categoria/bebe-1-3/tematicas-cumplemes' },
+  { label: 'Accesorios', href: '/categoria/accesorios' },
+];
+const suggestions = (await catalogService.forYou(4)).slice(0, 4);
+---
+<StoreLayout title="Página no encontrada" variant="error" reference={reference}>
+  <div class="mx-auto flex w-full max-w-[1240px] flex-col gap-16 px-6 pt-14 pb-16">
+    <div class="flex flex-wrap-reverse items-center gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_420px] flex-col items-start gap-[18px]">
+        <ErrorIntro
+          eyebrow="Error 404 · Página no encontrada"
+          before="Esta página se fue a"
+          highlight="jugar"
+          text="Puede que el enlace esté mal escrito o que la prenda ya no esté disponible. Búscala de nuevo o sigue mirando la tienda."
+        />
+        <form
+          role="search"
+          action="/buscar"
+          method="get"
+          class="mt-1 flex h-[54px] w-full max-w-[480px] items-center gap-2.5 rounded-full border-[1.5px] border-rosa-corazon bg-white pr-1.5 pl-[18px] focus-within:border-rosa"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" class="shrink-0 text-cacao-suave"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <label for="q404" class="sr-only">Buscar en la tienda</label>
+          <input id="q404" name="q" type="search" placeholder="¿Qué estabas buscando?" class="min-w-0 flex-1 bg-transparent text-[15.5px] text-cacao placeholder:text-cacao-suave focus:outline-none" />
+          <button type="submit" class="h-[42px] rounded-full bg-cacao px-5 text-sm font-semibold text-crema hover:bg-rosa-oscuro">Buscar</button>
+        </form>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mr-0.5 text-[13.5px] text-cacao-suave">Lo más buscado:</span>
+          {popular.map((p) => (
+            <a href={p.href} class="inline-flex min-h-10 items-center rounded-full bg-rosa-niebla px-[15px] text-[13.5px] font-medium text-cacao hover:bg-rosa-logo">{p.label}</a>
+          ))}
+        </div>
+        <div class="mt-2"><HomeButton /></div>
+      </div>
+
+      <div role="img" aria-label="404" class="relative flex min-w-0 flex-[1_1_380px] items-center justify-center gap-2 py-5">
+        <span aria-hidden="true" class="text-[clamp(130px,17vw,220px)] leading-none font-bold tracking-[-0.04em]">4</span>
+        <span aria-hidden="true" class="relative aspect-square w-[clamp(120px,15vw,190px)] shrink-0 -rotate-[8deg] rounded-full bg-rosa-logo p-2.5">
+          <img src="/logo.png" alt="" width="190" height="190" class="size-full rounded-full object-cover" />
+          <span class="absolute -top-2.5 -right-6 rotate-[14deg] rounded-full border-[1.5px] border-cacao bg-crema px-3 py-1.5 text-sm font-bold">¡Ups!</span>
+        </span>
+        <span aria-hidden="true" class="text-[clamp(130px,17vw,220px)] leading-none font-bold tracking-[-0.04em]">4</span>
+      </div>
+    </div>
+
+    <section aria-labelledby="sugerencias">
+      <div class="mb-6 flex items-center justify-center gap-4">
+        <span aria-hidden="true" class="h-px w-14 bg-rosa-corazon"></span>
+        <h2 id="sugerencias" class="text-[22px] font-medium italic">Quizás te guste</h2>
+        <span aria-hidden="true" class="h-px w-14 bg-rosa-corazon"></span>
+      </div>
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4">
+        {suggestions.map((p) => (
+          <li>
+            <a href={`/producto/${p.slug}`} class="flex flex-col gap-2 text-cacao">
+              <span class="block aspect-square overflow-hidden rounded-2xl bg-rosa-logo">
+                <ProductImage src={p.imageUrl} alt={p.name} />
+              </span>
+              <span class="text-[14.5px] font-medium">{p.name}</span>
+              <span class="text-base font-semibold">{money(p.price)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</StoreLayout>
