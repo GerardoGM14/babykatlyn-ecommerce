@@ -1,0 +1,45 @@
+---
+/** Isla de servidor: grilla paginada de una categoría (el skeleton se ve mientras carga). */
+import { catalogService } from '../services/catalogService';
+import { ProductGrid } from './ProductGrid';
+
+type Props = { categorySlug: string; subcategorySlug?: string; page: number; basePath: string };
+const { categorySlug, subcategorySlug, page, basePath } = Astro.props;
+
+const result = await catalogService.products(categorySlug, subcategorySlug, page);
+const pages = Math.max(1, Math.ceil(result.total / result.pageSize));
+const from = result.total === 0 ? 0 : (page - 1) * result.pageSize + 1;
+const to = Math.min(page * result.pageSize, result.total);
+const pageHref = (p: number) => (p === 1 ? basePath : `${basePath}?pagina=${p}`);
+---
+{result.items.length === 0 ? (
+  <p class="rounded-3xl bg-rosa-niebla px-6 py-12 text-center text-cacao-suave">Pronto tendremos prendas en esta sección.</p>
+) : (
+  <>
+    <ProductGrid client:visible products={result.items} />
+    {pages > 1 && (
+      <nav aria-label="Paginación" class="mt-10 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm text-cacao-suave">
+          Mostrando <strong class="font-semibold text-cacao">{from}–{to}</strong> de <strong class="font-semibold text-cacao">{result.total}</strong> productos
+        </p>
+        <ul class="flex items-center gap-1">
+          {Array.from({ length: pages }, (_, i) => i + 1).map((p) => (
+            <li>
+              <a
+                href={pageHref(p)}
+                aria-current={p === page ? 'page' : undefined}
+                aria-label={`Página ${p}`}
+                class:list={[
+                  'grid size-10 place-items-center rounded-full text-sm font-semibold',
+                  p === page ? 'bg-cacao text-crema' : 'text-cacao hover:bg-rosa-niebla',
+                ]}
+              >
+                {p}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </>
+)}

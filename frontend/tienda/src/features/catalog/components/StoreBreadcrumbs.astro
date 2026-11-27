@@ -1,0 +1,20 @@
+---
+type Crumb = { label: string; href?: string };
+const { items } = Astro.props as { items: Crumb[] };
+---
+<nav aria-label="Ruta de navegación" class="text-[13.5px]">
+  <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+    {items.map((c, i) => (
+      <li class="flex items-center gap-1.5">
+        {i > 0 && (
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="text-rosa-corazon"><path d="m9 6 6 6-6 6"></path></svg>
+        )}
+        {c.href ? (
+          <a href={c.href} class="text-cacao-suave hover:text-rosa-oscuro">{c.label}</a>
+        ) : (
+          <span aria-current="page" class="font-semibold text-cacao">{c.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

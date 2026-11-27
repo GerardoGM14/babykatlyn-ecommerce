@@ -1,0 +1,118 @@
+---
+import { ProductBuyBox } from '@/features/catalog/components/ProductBuyBox';
+import { ProductGrid } from '@/features/catalog/components/ProductGrid';
+import { ProductImage } from '@/features/catalog/components/ProductImage';
+import StoreBreadcrumbs from '@/features/catalog/components/StoreBreadcrumbs.astro';
+import { priceView } from '@/features/catalog/model/pricing';
+import { catalogService } from '@/features/catalog/services/catalogService';
+import StoreLayout from '@/layouts/StoreLayout.astro';
+import { slugify } from '@bk/seed';
+import { config } from '@/shared/config';
+import { storePolicies } from '@/shared/storePolicies';
+
+const product = await catalogService.product(Astro.params.slug ?? '');
+if (!product) return Astro.rewrite('/404');
+
+const price = priceView(product);
+const related = await catalogService.related(product, 5);
+const productUrl = new URL(`/producto/${product.slug}`, config.siteUrl).toString();
+const subHref = product.subcategory ? `/categoria/${product.categorySlug}/${slugify(product.subcategory)}` : undefined;
+
+const details = [
+  { label: 'Modelo', value: product.name },
+  { label: 'Código', value: product.code },
+  { label: 'Categoría', value: product.categoryName },
+  { label: 'Subcategoría', value: product.subcategory },
+  { label: 'Material', value: product.material },
+].filter((d) => d.value);
+---
+<StoreLayout
+  title={product.name}
+  description={`${product.name}${product.material ? ` de ${product.material.toLowerCase()}` : ''}. ${price.main}. ${product.categoryName}.`}
+  image={product.imageUrl ?? undefined}
+>
+  <div class="mx-auto max-w-[1240px] px-4 pt-6 pb-14 sm:px-6">
+    <StoreBreadcrumbs
+      items={[
+        { label: 'Inicio', href: '/' },
+        { label: product.categoryName, href: `/categoria/${product.categorySlug}` },
+        ...(product.subcategory ? [{ label: product.subcategory, href: subHref }] : []),
+        { label: product.name },
+      ]}
+    />
+
+    <div class="mt-6 flex flex-wrap gap-x-12 gap-y-8">
+      <div class="min-w-0 flex-[1_1_420px]">
+        <div class="relative aspect-square overflow-hidden rounded-3xl bg-rosa-logo">
+          <ProductImage src={product.imageUrl} alt={product.name} eager />
+          {product.exclusive && (
+            <span class="absolute top-4 left-4 -rotate-3 rounded-full border-[1.5px] border-cacao bg-cacao px-3 py-1 text-[12.5px] font-semibold text-white">Exclusivo · venta por serie</span>
+          )}
+        </div>
+      </div>
+
+      <div class="flex min-w-0 flex-[1_1_380px] flex-col gap-6">
+        <div class="flex flex-col items-start gap-3">
+          <a href={subHref ?? `/categoria/${product.categorySlug}`} class="rounded-full bg-rosa-logo px-3.5 py-1.5 text-[12.5px] font-bold tracking-[0.1em] text-rosa-oscuro uppercase hover:bg-rosa-corazon">
+            {product.subcategory ?? product.categoryName}
+          </a>
+          <h1 class="text-[clamp(26px,3vw,34px)] leading-tight font-semibold">{product.name}</h1>
+          <p class="flex flex-wrap items-baseline gap-x-3">
+            <span class:list={['text-[28px] font-semibold', price.onSale ? 'text-rosa' : 'text-cacao']}>{price.main}</span>
+            {price.compareAt && <span class="text-lg text-cacao-suave line-through"><span class="sr-only">Antes </span>{price.compareAt}</span>}
+          </p>
+          {product.code && <p class="text-sm text-cacao-suave">Código {product.code}</p>}
+        </div>
+
+        <ProductBuyBox client:load product={product} productUrl={productUrl} />
+
+        <section aria-labelledby="detalles">
+          <h2 id="detalles" class="mb-3 text-lg font-semibold">Detalles del producto</h2>
+          <dl class="overflow-hidden rounded-2xl border border-linea">
+            {details.map((d, i) => (
+              <div class:list={['grid grid-cols-[130px_1fr] text-[14.5px]', i > 0 && 'border-t border-linea']}>
+                <dt class="bg-rosa-niebla px-4 py-3 text-cacao-suave">{d.label}</dt>
+                <dd class="px-4 py-3 font-medium">{d.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <ul class="flex flex-col divide-y divide-linea rounded-2xl border border-linea">
+          <li class="flex items-start gap-3.5 px-4 py-4">
+            <span class="grid size-10 shrink-0 place-items-center rounded-full bg-rosa-niebla text-rosa">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1"></path></svg>
+            </span>
+            <span class="flex flex-col gap-0.5 text-sm">
+              <strong class="text-[15px] font-semibold">Envíos a todo el Perú</strong>
+              {product.isClothing
+                ? <span class="font-semibold text-rosa-oscuro">Envío gratis desde S/{storePolicies.freeShippingFrom} en ropa</span>
+                : <span class="text-cacao-suave">El envío gratis aplica a compras de ropa desde S/{storePolicies.freeShippingFrom}</span>}
+              <span class="text-cacao-suave">Lima: delivery S/{storePolicies.limaDeliveryFee} · Provincias: {storePolicies.provinceCarriers.join(' u ')} ({storePolicies.provinceDeliveryTime})</span>
+            </span>
+          </li>
+          <li class="flex items-start gap-3.5 px-4 py-4">
+            <span class="grid size-10 shrink-0 place-items-center rounded-full bg-rosa-niebla text-rosa">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            </span>
+            <span class="flex flex-col gap-0.5 text-sm">
+              <strong class="text-[15px] font-semibold">Pagos seguros</strong>
+              <span class="text-cacao-suave">Paga con <strong class="font-semibold text-cacao">Yape</strong> o por transferencia y sube tu voucher.</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    {related.length > 0 && (
+      <section class="mt-16" aria-labelledby="relacionados">
+        <div class="mb-6 flex items-center justify-center gap-4">
+          <span aria-hidden="true" class="h-px w-14 bg-rosa-corazon"></span>
+          <h2 id="relacionados" class="text-[22px] font-medium italic">También te puede gustar</h2>
+          <span aria-hidden="true" class="h-px w-14 bg-rosa-corazon"></span>
+        </div>
+        <ProductGrid client:visible products={related} eagerCount={0} />
+      </section>
+    )}
+  </div>
+</StoreLayout>

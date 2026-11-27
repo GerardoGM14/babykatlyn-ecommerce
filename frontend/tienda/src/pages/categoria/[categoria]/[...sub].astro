@@ -1,0 +1,68 @@
+---
+import CategoryProducts from '@/features/catalog/components/CategoryProducts.astro';
+import ProductGridSkeleton from '@/features/catalog/components/ProductGridSkeleton.astro';
+import StoreBreadcrumbs from '@/features/catalog/components/StoreBreadcrumbs.astro';
+import { catalogService } from '@/features/catalog/services/catalogService';
+import StoreLayout from '@/layouts/StoreLayout.astro';
+
+const category = await catalogService.category(Astro.params.categoria ?? '');
+if (!category) return Astro.rewrite('/404');
+
+const subSlug = Astro.params.sub || undefined;
+const sub = subSlug ? category.subcategories.find((s) => s.slug === subSlug) : undefined;
+if (subSlug && !sub) return Astro.rewrite('/404');
+
+const page = Math.max(1, Number(Astro.url.searchParams.get('pagina')) || 1);
+const basePath = `/categoria/${category.slug}${sub ? `/${sub.slug}` : ''}`;
+const chips = category.subcategories.filter((s) => s.productCount > 0);
+const total = sub ? sub.productCount : chips.reduce((n, s) => n + s.productCount, 0);
+---
+<StoreLayout title={sub ? `${sub.name} · ${category.shortName}` : category.name} description={`${sub?.name ?? category.name} en Baby Katlyn: ${total} productos.`}>
+  <div class="mx-auto max-w-[1360px] px-4 pt-6 pb-14 sm:px-6">
+    <StoreBreadcrumbs
+      items={[
+        { label: 'Inicio', href: '/' },
+        sub ? { label: category.name, href: `/categoria/${category.slug}` } : { label: category.name },
+        ...(sub ? [{ label: sub.name }] : []),
+      ]}
+    />
+
+    <div class="mt-5 mb-6 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="mb-1 text-[11.5px] font-semibold tracking-[0.22em] text-rosa-oscuro uppercase">{sub ? category.name : 'Categoría'}</p>
+        <h1 class="text-[clamp(26px,3vw,34px)] leading-tight font-semibold">{sub?.name ?? category.name}</h1>
+      </div>
+      <p class="text-sm text-cacao-suave">{total} productos</p>
+    </div>
+
+    <nav aria-label="Subcategorías" class="no-scrollbar -mx-4 mb-8 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <ul class="flex w-max gap-2 sm:w-auto sm:flex-wrap">
+        <li>
+          <a
+            href={`/categoria/${category.slug}`}
+            aria-current={!sub ? 'page' : undefined}
+            class:list={['inline-flex min-h-10 items-center rounded-full px-4 text-[13.5px] font-semibold whitespace-nowrap', !sub ? 'bg-cacao text-crema' : 'bg-rosa-niebla text-cacao hover:bg-rosa-logo']}
+          >
+            Todo
+          </a>
+        </li>
+        {chips.map((s) => (
+          <li>
+            <a
+              href={`/categoria/${category.slug}/${s.slug}`}
+              aria-current={sub?.slug === s.slug ? 'page' : undefined}
+              class:list={['inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-semibold whitespace-nowrap', sub?.slug === s.slug ? 'bg-cacao text-crema' : 'bg-rosa-niebla text-cacao hover:bg-rosa-logo']}
+            >
+              {s.name}
+              <span class:list={['text-xs font-medium', sub?.slug === s.slug ? 'text-rosa-corazon' : 'text-cacao-suave']}>{s.productCount}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <CategoryProducts server:defer categorySlug={category.slug} subcategorySlug={sub?.slug} page={page} basePath={basePath}>
+      <ProductGridSkeleton slot="fallback" count={10} />
+    </CategoryProducts>
+  </div>
+</StoreLayout>
