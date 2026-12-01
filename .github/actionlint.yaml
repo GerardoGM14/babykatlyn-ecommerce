@@ -1,0 +1,4 @@
+# Etiquetas del runner propio instalado en el VPS (ver documentacion/despliegue/ci-cd.md).
+self-hosted-runner:
+  labels:
+    - vps

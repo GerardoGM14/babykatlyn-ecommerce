@@ -1,0 +1,133 @@
+# CI: se ejecuta en cada push a main y en cada pull request.
+# Solo valida (pruebas, calidad y seguridad); NO construye contenedores ni despliega.
+# El workflow "Build y despliegue" lo reutiliza antes de construir (workflow_call).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '22'
+  PYTHON_VERSION: '3.12'
+  TRIVY_IMAGE: aquasec/trivy:0.76.2
+
+jobs:
+  frontend:
+    name: Frontend · tipos, Vitest y build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+
+      - name: Chequeo de tipos (ui, seed, admin, tienda)
+        run: npm run typecheck
+
+      - name: Pruebas (Vitest) con cobertura
+        run: npm run test:coverage
+
+      - name: Build de tienda y admin
+        run: npm run build
+
+      - name: Guardar cobertura
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-frontend
+          path: frontend/coverage/lcov.info
+          retention-days: 7
+
+  backend:
+    name: Backend · ruff y pytest
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+
+      - name: Instalar dependencias
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint (ruff)
+        run: ruff check app tests
+
+      - name: Pruebas (pytest) con cobertura
+        run: pytest -q --cov=app --cov-report=xml:coverage.xml
+
+      - name: Guardar cobertura
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-backend
+          path: backend/coverage.xml
+          retention-days: 7
+
+  trivy-fs:
+    name: Trivy · dependencias, secretos y configuración
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Reporte (ALTAS y CRÍTICAS)
+        run: |
+          docker run --rm -v "$PWD:/src" -v trivy-cache:/root/.cache "$TRIVY_IMAGE" fs \
+            --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --ignore-unfixed \
+            --ignorefile /src/.trivyignore --no-progress --exit-code 0 /src
+
+      - name: Bloquear si hay vulnerabilidades o secretos CRÍTICOS
+        run: |
+          docker run --rm -v "$PWD:/src" -v trivy-cache:/root/.cache "$TRIVY_IMAGE" fs \
+            --scanners vuln,secret --severity CRITICAL --ignore-unfixed \
+            --ignorefile /src/.trivyignore --no-progress --exit-code 1 /src
+
+  sonar:
+    name: SonarQube · calidad de código
+    needs: [frontend, backend]
+    runs-on: ubuntu-latest
+    # Se activa al configurar la variable SONAR_HOST_URL y el secreto SONAR_TOKEN (ver documentacion/despliegue/ci-cd.md).
+    if: ${{ vars.SONAR_HOST_URL != '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Sonar necesita el historial para detectar código nuevo
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: coverage-*
+
+      - name: Ubicar los reportes de cobertura
+        run: |
+          mkdir -p frontend/coverage
+          mv coverage-frontend/lcov.info frontend/coverage/lcov.info
+          mv coverage-backend/coverage.xml backend/coverage.xml
+
+      - name: Análisis
+        uses: SonarSource/sonarqube-scan-action@v8
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+        with:
+          args: >
+            -Dsonar.qualitygate.wait=true
+            ${{ vars.SONAR_ORGANIZATION != '' && format('-Dsonar.organization={0}', vars.SONAR_ORGANIZATION) || '' }}

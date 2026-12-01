@@ -25,3 +25,9 @@ Thumbs.db
 
 # Claude Code (configuración local)
 .claude/settings.local.json
+
+# Cobertura (Vitest / pytest) y reportes de análisis
+coverage/
+coverage.xml
+.coverage
+trivy-*.txt

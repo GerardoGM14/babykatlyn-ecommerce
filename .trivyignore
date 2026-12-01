@@ -1,0 +1,3 @@
+# Hallazgos de Trivy aceptados conscientemente. Cada línea: ID + motivo + fecha de revisión.
+# Ejemplo:
+# CVE-2026-00000  # no aplica: la función vulnerable no se usa (revisar 2027-01-01)
