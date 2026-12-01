@@ -39,7 +39,7 @@ Reglas:
 
 | Tipo | Nombre | Ejemplo / uso |
 |---|---|---|
-| Variable | `PUBLIC_SITE_URL` | Sin dominio: `http://IP-DEL-VPS:8080` · con dominio: `https://www.tu-dominio.pe` |
+| Variable | `PUBLIC_SITE_URL` | Actual: `https://babykatlyn.77-216-161-201.sslip.io` · solo IP: `http://IP-DEL-VPS:8080` · con dominio: `https://www.tu-dominio.pe` |
 | Variable | `WHATSAPP_NUMBER` | `51999999999` — se compila en la tienda |
 | Variable | `DEPLOY_DIR` | `/opt/babykatlyn` (opcional; es el valor por defecto) |
 | Variable | `SONAR_HOST_URL` | `http://127.0.0.1:9000` (SonarQube en el VPS; el análisis lo corre el runner del VPS). **Si no existe, el job de Sonar se omite.** |
@@ -91,7 +91,22 @@ sudo apt-get install -y docker-compose-v2 unzip curl jq
    - **Por IP (sin dominio, configuración actual):** en `.env`, `WEB_BIND=0.0.0.0`, `WEB_PORT=8080` y
      `PUBLIC_SITE_URL=http://IP-DEL-VPS:8080`. Abre el puerto: `sudo ufw allow 8080/tcp`. La tienda queda en
      `http://IP-DEL-VPS:8080` y el admin en `http://IP-DEL-VPS:8080/admin/`. Cambia `WEB_PORT` si el 8080 lo usa el otro proyecto.
-   - **Con dominio (más adelante):** `WEB_BIND=127.0.0.1` y el proxy del VPS (nginx, Caddy o Traefik) reenvía el dominio
+   - **HTTPS sin comprar dominio (configuración actual):** el Caddy que ya corre en el VPS (proyecto SentinelData,
+     `/home/deploy/app-sentinel-data/Caddyfile`, puertos 80/443) atiende `babykatlyn.77-216-161-201.sslip.io` con
+     certificado automático y reenvía al nginx de la tienda por la puerta de enlace de su red Docker:
+
+     ```caddyfile
+     babykatlyn.77-216-161-201.sslip.io {
+     	encode gzip
+     	reverse_proxy 172.18.0.1:8080
+     }
+     ```
+
+     Recargar sin cortar SentinelData: `docker exec sentineldata-prod-caddy-1 caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile`.
+     Agregar líneas con `>>` (un editor que reemplace el archivo rompe el montaje en el contenedor).
+     `PUBLIC_SITE_URL=https://babykatlyn.77-216-161-201.sslip.io` en `.env` y en la variable de GitHub.
+     `WEB_BIND` debe seguir en `0.0.0.0` (Caddy entra por la IP del host, no por 127.0.0.1).
+   - **Con dominio propio (más adelante):** `WEB_BIND=127.0.0.1` y el proxy del VPS (nginx, Caddy o Traefik) reenvía el dominio
      con HTTPS a `http://127.0.0.1:8080`. Actualiza `PUBLIC_SITE_URL` aquí y en GitHub, y vuelve a desplegar.
 
 5. **SonarQube propio** (en `/opt/sonarqube`, separado de la tienda):
