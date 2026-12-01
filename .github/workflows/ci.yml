@@ -1,8 +1,8 @@
-# Pipeline único: se crea solo en cada push a main y en cada pull request.
-#   Etapas automáticas: frontend (tipos, Vitest, build) · backend (ruff, pytest) · Trivy (código) · SonarQube.
-#   Etapas MANUALES: contenedores → Trivy (imágenes) → despliegue en el VPS.
-#   En un push aparecen como omitidas; corren solo con Actions → Pipeline → Run workflow,
-#   y solo si todas las etapas anteriores terminan en verde.
+# Pipeline único.
+#   Push a main: frontend (tipos, Vitest, build) · backend (ruff, pytest) · Trivy (código) · SonarQube
+#                → si todo está en verde: contenedores → Trivy (imágenes) → despliegue en el VPS.
+#   Pull request: solo las validaciones; contenedores y despliegue aparecen omitidos.
+#   Run workflow (manual): pipeline completo; la casilla "Desplegar" permite solo construir.
 name: Pipeline
 
 on:
@@ -143,9 +143,10 @@ jobs:
   build:
     name: Contenedor · ${{ matrix.name }}
     needs: [frontend, backend, trivy-fs, sonar]
-    # Solo a mano, y solo si todo lo anterior está en verde (Sonar puede omitirse si aún no está configurado).
+    # Push a main o ejecución manual (nunca en pull requests), y solo si todo lo anterior está en verde.
+    # Sonar puede omitirse si aún no está configurado.
     if: >-
-      ${{ !cancelled() && github.event_name == 'workflow_dispatch'
+      ${{ !cancelled() && github.event_name != 'pull_request'
           && needs.frontend.result == 'success' && needs.backend.result == 'success'
           && needs.trivy-fs.result == 'success'
           && contains(fromJSON('["success","skipped"]'), needs.sonar.result) }}
@@ -237,7 +238,7 @@ jobs:
     name: Despliegue en el VPS
     needs: [build, scan-images]
     if: >-
-      ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.desplegar
+      ${{ !cancelled() && (github.event_name == 'push' || inputs.desplegar)
           && needs.build.result == 'success' && needs.scan-images.result == 'success' }}
     runs-on: [self-hosted, vps]
     # Nunca dos despliegues a la vez; el segundo espera al primero.
