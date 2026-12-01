@@ -4,17 +4,18 @@ Un solo workflow, **Pipeline** (`.github/workflows/ci.yml`), con todas las etapa
 
 | Cómo se ejecuta | Etapas que corren |
 |---|---|
-| **Automático**: cada push a `main` y cada pull request | Frontend (tipos, Vitest, build), backend (ruff, pytest), Trivy (código) y SonarQube. Las etapas de contenedores y despliegue aparecen **omitidas**. |
-| **Manual**: Actions → *Pipeline* → *Run workflow* | Todo lo anterior y, si está en verde, construye las imágenes, las analiza con Trivy y despliega en el VPS (casilla *Desplegar*). |
+| **Push a `main`** (automático) | Frontend (tipos, Vitest, build), backend (ruff, pytest), Trivy (código) y SonarQube; si todo está en verde, construye las imágenes, las analiza con Trivy y **despliega en el VPS**. |
+| **Pull request** (automático) | Solo las validaciones. Contenedores y despliegue aparecen **omitidos**. |
+| **Manual**: Actions → *Pipeline* → *Run workflow* | Pipeline completo, útil para redesplegar. Desmarca *Desplegar* para solo construir las imágenes. |
 
 ```mermaid
 flowchart LR
-  subgraph AUTO["Automático (push y pull request)"]
+  subgraph AUTO["Validaciones (push, pull request y manual)"]
     F[Frontend<br/>tipos · Vitest · build] --> S[SonarQube]
     B[Backend<br/>ruff · pytest] --> S
     T[Trivy<br/>dependencias · secretos · config]
   end
-  subgraph MANUAL["Solo con Run workflow"]
+  subgraph ENTREGA["Push a main o Run workflow"]
     BUILD[Contenedores<br/>backend · tienda · web<br/>→ GHCR] --> SCAN[Trivy<br/>imágenes]
     SCAN -->|"si marcaste Desplegar"| DEPLOY[Despliegue<br/>runner en el VPS]
   end
@@ -29,6 +30,7 @@ Reglas:
 - Las imágenes se publican en GitHub Container Registry (privadas):
   `ghcr.io/gerardogm14/babykatlyn-{backend,tienda,web}` con etiquetas `sha-<commit>` y `latest`.
 - El despliegue usa la etiqueta `sha-<commit>`: para volver a una versión anterior, ejecuta el Pipeline a mano desde ese commit.
+- Cada push a `main` llega a producción si pasa todas las etapas: trabaja en ramas y usa pull requests para cambios que aún no deben publicarse.
 - Si SonarQube aún no está configurado (sin `SONAR_HOST_URL`), su etapa se omite y no bloquea los contenedores.
 
 ## Configuración en GitHub

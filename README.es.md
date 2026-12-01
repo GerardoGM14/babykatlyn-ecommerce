@@ -139,11 +139,10 @@ muestra su página de mantenimiento.
 
 Un único **Pipeline** (`.github/workflows/ci.yml`):
 
-- **Automático** en cada push a `main` y en cada pull request: chequeo de tipos, Vitest, builds, ruff, pytest,
-  Trivy (dependencias, secretos y configuración) y SonarQube.
-- **Manual** (*Actions → Pipeline → Run workflow*): además construye las imágenes `backend`, `tienda` y `web`,
-  las sube a GHCR, las analiza con Trivy y despliega en el VPS mediante un runner propio. En los push estas etapas
-  aparecen como omitidas.
+- **En cada pull request**: chequeo de tipos, Vitest, builds, ruff, pytest, Trivy (dependencias, secretos y
+  configuración) y SonarQube.
+- **En cada push a `main`** (o a mano con *Run workflow*): lo anterior y, si todo está en verde, construye las imágenes
+  `backend`, `tienda` y `web`, las sube a GHCR, las analiza con Trivy y despliega en el VPS mediante un runner propio.
 
 Configuración (variables, secretos y runner del VPS): [documentacion/despliegue/ci-cd.md](documentacion/despliegue/ci-cd.md).
 

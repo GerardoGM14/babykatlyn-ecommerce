@@ -139,11 +139,11 @@ and the store shows its maintenance page.
 
 A single **Pipeline** (`.github/workflows/ci.yml`):
 
-- **Automatic** on every push to `main` and every pull request: type checks, Vitest, builds, ruff, pytest,
-  Trivy (dependencies, secrets, config) and SonarQube.
-- **Manual** (*Actions → Pipeline → Run workflow*): it also builds the `backend`, `tienda` and `web` images,
-  pushes them to GHCR, scans them with Trivy and deploys to the VPS through a self-hosted runner. On pushes these
-  stages show up as skipped.
+- **On every pull request**: type checks, Vitest, builds, ruff, pytest, Trivy (dependencies, secrets, config)
+  and SonarQube.
+- **On every push to `main`** (or manually with *Run workflow*): all of the above and, if everything is green, it builds
+  the `backend`, `tienda` and `web` images, pushes them to GHCR, scans them with Trivy and deploys to the VPS through a
+  self-hosted runner.
 
 Setup (variables, secrets, VPS runner): [documentacion/despliegue/ci-cd.md](documentacion/despliegue/ci-cd.md).
 

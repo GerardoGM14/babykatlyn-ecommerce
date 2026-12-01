@@ -1,4 +1,4 @@
-# Producción en el VPS. El Pipeline (ejecución manual) copia este archivo a $DEPLOY_DIR/docker-compose.yml
+# Producción en el VPS. El Pipeline copia este archivo a $DEPLOY_DIR/docker-compose.yml
 # y define IMAGE_OWNER e IMAGE_TAG. El resto de variables vive en $DEPLOY_DIR/.env (ver deploy/.env.example).
 name: babykatlyn
 
