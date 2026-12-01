@@ -1,13 +1,20 @@
-# CI: se ejecuta en cada push a main y en cada pull request.
-# Solo valida (pruebas, calidad y seguridad); NO construye contenedores ni despliega.
-# El workflow "Build y despliegue" lo reutiliza antes de construir (workflow_call).
-name: CI
+# Pipeline único: se crea solo en cada push a main y en cada pull request.
+#   Etapas automáticas: frontend (tipos, Vitest, build) · backend (ruff, pytest) · Trivy (código) · SonarQube.
+#   Etapas MANUALES: contenedores → Trivy (imágenes) → despliegue en el VPS.
+#   En un push aparecen como omitidas; corren solo con Actions → Pipeline → Run workflow,
+#   y solo si todas las etapas anteriores terminan en verde.
+name: Pipeline
 
 on:
   push:
     branches: [main]
   pull_request:
-  workflow_call:
+  workflow_dispatch:
+    inputs:
+      desplegar:
+        description: 'Desplegar en el VPS después de construir los contenedores'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -132,3 +139,161 @@ jobs:
           args: >
             -Dsonar.qualitygate.wait=true
             ${{ vars.SONAR_ORGANIZATION != '' && format('-Dsonar.organization={0}', vars.SONAR_ORGANIZATION) || '' }}
+
+  build:
+    name: Contenedor · ${{ matrix.name }}
+    needs: [frontend, backend, trivy-fs, sonar]
+    # Solo a mano, y solo si todo lo anterior está en verde (Sonar puede omitirse si aún no está configurado).
+    if: >-
+      ${{ !cancelled() && github.event_name == 'workflow_dispatch'
+          && needs.frontend.result == 'success' && needs.backend.result == 'success'
+          && needs.trivy-fs.result == 'success'
+          && contains(fromJSON('["success","skipped"]'), needs.sonar.result) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - name: backend
+            context: backend
+            target: prod
+          - name: tienda
+            context: frontend
+            target: tienda-prod
+          - name: web
+            context: frontend
+            target: web
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Nombre de la imagen (GHCR exige minúsculas)
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/babykatlyn-${{ matrix.name }}" >> "$GITHUB_ENV"
+
+      - uses: docker/setup-buildx-action@v4
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Etiquetas
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=sha,prefix=sha-
+            type=raw,value=latest
+
+      - name: Construir y subir
+        uses: docker/build-push-action@v7
+        with:
+          context: ${{ matrix.context }}
+          target: ${{ matrix.target }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            PUBLIC_SITE_URL=${{ vars.PUBLIC_SITE_URL }}
+            PUBLIC_WHATSAPP_NUMBER=${{ vars.WHATSAPP_NUMBER }}
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+
+  scan-images:
+    name: Trivy · imagen ${{ matrix.name }}
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [backend, tienda, web]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Analizar la imagen construida
+        env:
+          TRIVY_USERNAME: ${{ github.actor }}
+          TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/babykatlyn-${{ matrix.name }}:sha-${GITHUB_SHA::7}"
+          run_trivy() {
+            docker run --rm -e TRIVY_USERNAME -e TRIVY_PASSWORD -v "$PWD:/src" -v trivy-cache:/root/.cache \
+              "$TRIVY_IMAGE" image --ignore-unfixed --ignorefile /src/.trivyignore --no-progress "$@" "$IMAGE"
+          }
+          echo "::group::Reporte ALTAS y CRÍTICAS"
+          run_trivy --severity HIGH,CRITICAL --exit-code 0
+          echo "::endgroup::"
+          run_trivy --severity CRITICAL --exit-code 1
+
+  deploy:
+    name: Despliegue en el VPS
+    needs: [build, scan-images]
+    if: >-
+      ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.desplegar
+          && needs.build.result == 'success' && needs.scan-images.result == 'success' }}
+    runs-on: [self-hosted, vps]
+    # Nunca dos despliegues a la vez; el segundo espera al primero.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: ${{ vars.PUBLIC_SITE_URL }}
+    permissions:
+      contents: read
+      packages: read
+    env:
+      DEPLOY_DIR: ${{ vars.DEPLOY_DIR || '/opt/babykatlyn' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: deploy
+
+      - name: Preparar variables
+        run: |
+          echo "IMAGE_OWNER=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
+          echo "IMAGE_TAG=sha-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+          test -f "$DEPLOY_DIR/.env" || { echo "::error::Falta $DEPLOY_DIR/.env en el VPS (ver documentacion/despliegue/ci-cd.md)"; exit 1; }
+
+      - name: Copiar docker-compose de producción
+        run: install -m 644 deploy/docker-compose.prod.yml "$DEPLOY_DIR/docker-compose.yml"
+
+      - name: Descargar imágenes
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          cd "$DEPLOY_DIR"
+          docker compose pull
+          docker logout ghcr.io
+
+      - name: Levantar la nueva versión
+        run: |
+          cd "$DEPLOY_DIR"
+          docker compose up -d --remove-orphans
+          echo "IMAGE_TAG=$IMAGE_TAG" > .last-deploy
+
+      - name: Verificar que responde
+        run: |
+          cd "$DEPLOY_DIR"
+          PORT=$(grep -E '^WEB_PORT=' .env | cut -d= -f2); PORT=${PORT:-8080}
+          for _ in $(seq 1 30); do
+            if curl -fsS "http://127.0.0.1:$PORT/api/v1/health" | grep -q '"status":"ok"' \
+               && curl -fsS -o /dev/null "http://127.0.0.1:$PORT/"; then
+              echo "Tienda y API en línea (versión $IMAGE_TAG)"; exit 0
+            fi
+            sleep 4
+          done
+          echo "::error::La nueva versión no respondió a tiempo"
+          docker compose ps; docker compose logs --tail 80
+          exit 1
+
+      - name: Limpiar imágenes antiguas
+        if: success()
+        run: docker image prune -af --filter "until=168h"
