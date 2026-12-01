@@ -104,9 +104,10 @@ jobs:
   sonar:
     name: SonarQube · calidad de código
     needs: [frontend, backend]
-    runs-on: ubuntu-latest
-    # Se activa al configurar la variable SONAR_HOST_URL y el secreto SONAR_TOKEN (ver documentacion/despliegue/ci-cd.md).
-    if: ${{ vars.SONAR_HOST_URL != '' }}
+    # SonarQube vive en el VPS: el análisis lo hace el runner propio contra SONAR_HOST_URL (p. ej. http://127.0.0.1:9000).
+    runs-on: [self-hosted, vps]
+    # Se activa al configurar SONAR_HOST_URL y SONAR_TOKEN. La edición Community no analiza pull requests.
+    if: ${{ vars.SONAR_HOST_URL != '' && github.event_name != 'pull_request' }}
     steps:
       - uses: actions/checkout@v7
         with:
