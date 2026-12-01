@@ -12,7 +12,7 @@ Customers browse the catalog, add items to their bag and either pay by Yape / ba
 
 | Part | Technology |
 |---|---|
-| Store (`frontend/tienda`) | Astro 5 (server-side rendering on Node) + React 18 islands + Tailwind CSS v4 |
+| Store (`frontend/tienda`) | Astro 7 (server-side rendering on Node) + React 18 islands + Tailwind CSS v4 |
 | Admin panel (`frontend/admin`) | React 18 + TypeScript + Vite + React Router + Tailwind CSS v4 |
 | Shared UI (`frontend/packages/ui`) | Brand palette, icons and base components used by both apps |
 | Backend (`backend`) | FastAPI + SQLAlchemy 2 + Alembic |
@@ -135,6 +135,16 @@ Every backend error uses the same shape:
 can quote it on WhatsApp. With `MAINTENANCE_MODE=true` the API answers 503 (except `/health`)
 and the store shows its maintenance page.
 
+## CI/CD
+
+- **CI** (`.github/workflows/ci.yml`) runs on every push to `main` and every pull request: type checks, Vitest,
+  builds, ruff, pytest, Trivy (dependencies, secrets, config) and SonarQube.
+- **Build y despliegue** (`.github/workflows/release.yml`) runs **only when triggered manually**: it re-runs CI, builds the
+  `backend`, `tienda` and `web` images, pushes them to GHCR, scans them with Trivy and deploys to the VPS through a
+  self-hosted runner.
+
+Setup (variables, secrets, VPS runner): [documentacion/despliegue/ci-cd.md](documentacion/despliegue/ci-cd.md).
+
 ## Useful commands
 
 ```bash
@@ -145,6 +155,9 @@ docker compose run --rm --no-deps --entrypoint "" backend ruff check app tests
 # Migrations
 docker compose exec backend alembic revision --autogenerate -m "create products table"
 docker compose exec backend alembic upgrade head
+
+# Frontend tests (Vitest) with coverage
+docker compose run --rm --no-deps tienda sh -c "cd .. && npm run test:coverage"
 
 # Frontend build (includes type checking: astro check / tsc)
 docker compose run --rm --no-deps tienda npm run build

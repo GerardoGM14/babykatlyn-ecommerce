@@ -12,7 +12,7 @@ Las clientas recorren el catálogo, agregan prendas a su bolsa y pagan por Yape 
 
 | Parte | Tecnología |
 |---|---|
-| Tienda (`frontend/tienda`) | Astro 5 (renderizado en servidor con Node) + islas React 18 + Tailwind CSS v4 |
+| Tienda (`frontend/tienda`) | Astro 7 (renderizado en servidor con Node) + islas React 18 + Tailwind CSS v4 |
 | Panel admin (`frontend/admin`) | React 18 + TypeScript + Vite + React Router + Tailwind CSS v4 |
 | UI compartida (`frontend/packages/ui`) | Paleta de la marca, íconos y componentes base de ambas apps |
 | Backend (`backend`) | FastAPI + SQLAlchemy 2 + Alembic |
@@ -135,6 +135,16 @@ Todos los errores del backend tienen el mismo formato:
 dictarlo por WhatsApp. Con `MAINTENANCE_MODE=true` la API responde 503 (salvo `/health`) y la tienda
 muestra su página de mantenimiento.
 
+## CI/CD
+
+- **CI** (`.github/workflows/ci.yml`) corre en cada push a `main` y en cada pull request: chequeo de tipos, Vitest,
+  builds, ruff, pytest, Trivy (dependencias, secretos y configuración) y SonarQube.
+- **Build y despliegue** (`.github/workflows/release.yml`) corre **solo si lo ejecutas a mano**: repite el CI, construye las
+  imágenes `backend`, `tienda` y `web`, las sube a GHCR, las analiza con Trivy y despliega en el VPS mediante un
+  runner propio.
+
+Configuración (variables, secretos y runner del VPS): [documentacion/despliegue/ci-cd.md](documentacion/despliegue/ci-cd.md).
+
 ## Comandos útiles
 
 ```bash
@@ -145,6 +155,9 @@ docker compose run --rm --no-deps --entrypoint "" backend ruff check app tests
 # Migraciones
 docker compose exec backend alembic revision --autogenerate -m "crear tabla productos"
 docker compose exec backend alembic upgrade head
+
+# Pruebas del frontend (Vitest) con cobertura
+docker compose run --rm --no-deps tienda sh -c "cd .. && npm run test:coverage"
 
 # Build del frontend (incluye chequeo de tipos: astro check / tsc)
 docker compose run --rm --no-deps tienda npm run build
