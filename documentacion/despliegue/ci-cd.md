@@ -48,7 +48,13 @@ Reglas:
 
 ## Preparar el VPS (una sola vez)
 
-Requisitos: Linux con Docker Engine y el plugin `docker compose`.
+Requisitos: Linux con Docker Engine, el plugin `docker compose` y `unzip`, `curl` y `jq`
+(`unzip` lo usa la acción de SonarQube para instalar su scanner; lo descarga solo la primera vez y luego lo reutiliza
+desde la caché del runner, `_work/_tool`).
+
+```bash
+sudo apt-get install -y docker-compose-v2 unzip curl jq
+```
 
 1. **Usuario para el runner** (sin contraseña de root en el pipeline):
 
