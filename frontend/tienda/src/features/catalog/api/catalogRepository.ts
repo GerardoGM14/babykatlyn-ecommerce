@@ -82,7 +82,8 @@ const seedCatalogRepository: CatalogRepository = {
 
 /** En desarrollo simula la latencia de la API para ver los skeletons. En producción no espera. */
 function devLatency(ms = 600): Promise<void> {
-  return import.meta.env.DEV ? new Promise((resolve) => setTimeout(resolve, ms)) : Promise.resolve();
+  const simulate = import.meta.env.DEV && import.meta.env.MODE !== 'test';
+  return simulate ? new Promise((resolve) => setTimeout(resolve, ms)) : Promise.resolve();
 }
 
 export const catalogRepository: CatalogRepository = seedCatalogRepository;

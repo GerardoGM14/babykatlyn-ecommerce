@@ -12,6 +12,12 @@
     "dev:tienda": "npm run dev -w tienda",
     "dev:admin": "npm run dev -w admin",
     "build": "npm run build -w tienda && npm run build -w admin",
-    "typecheck": "npm run typecheck -w @bk/ui && npm run typecheck -w @bk/seed && npm run typecheck -w admin && npm run typecheck -w tienda"
+    "typecheck": "npm run typecheck -w @bk/ui && npm run typecheck -w @bk/seed && npm run typecheck -w admin && npm run typecheck -w tienda",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "3.2.7",
+    "vitest": "3.2.7"
   }
 }

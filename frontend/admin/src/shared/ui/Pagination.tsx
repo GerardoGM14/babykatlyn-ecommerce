@@ -10,7 +10,7 @@ type Props = {
 };
 
 /** Números visibles: 1 … 4 5 6 … 12 */
-function pageItems(page: number, pages: number): Array<number | 'gap'> {
+export function pageItems(page: number, pages: number): Array<number | 'gap'> {
   if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
   const items: Array<number | 'gap'> = [1];
   const start = Math.max(2, page - 1);
