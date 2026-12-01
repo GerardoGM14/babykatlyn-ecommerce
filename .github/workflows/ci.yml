@@ -271,8 +271,16 @@ jobs:
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           cd "$DEPLOY_DIR"
-          docker compose pull
+          # Hasta 4 intentos: un corte de red puntual con GHCR no debe tumbar el despliegue.
+          # Las capas ya descargadas se conservan, así que cada intento solo baja lo que falta.
+          ok=false
+          for intento in 1 2 3 4; do
+            if docker compose pull --quiet; then ok=true; break; fi
+            echo "::warning::Fallo al descargar imágenes (intento $intento de 4); reintentando en $((intento * 10)) s"
+            sleep $((intento * 10))
+          done
           docker logout ghcr.io
+          $ok || { echo "::error::No se pudieron descargar las imágenes tras 4 intentos"; exit 1; }
 
       - name: Levantar la nueva versión
         run: |
