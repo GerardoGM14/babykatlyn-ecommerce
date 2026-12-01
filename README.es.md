@@ -137,11 +137,13 @@ muestra su página de mantenimiento.
 
 ## CI/CD
 
-- **CI** (`.github/workflows/ci.yml`) corre en cada push a `main` y en cada pull request: chequeo de tipos, Vitest,
-  builds, ruff, pytest, Trivy (dependencias, secretos y configuración) y SonarQube.
-- **Build y despliegue** (`.github/workflows/release.yml`) corre **solo si lo ejecutas a mano**: repite el CI, construye las
-  imágenes `backend`, `tienda` y `web`, las sube a GHCR, las analiza con Trivy y despliega en el VPS mediante un
-  runner propio.
+Un único **Pipeline** (`.github/workflows/ci.yml`):
+
+- **Automático** en cada push a `main` y en cada pull request: chequeo de tipos, Vitest, builds, ruff, pytest,
+  Trivy (dependencias, secretos y configuración) y SonarQube.
+- **Manual** (*Actions → Pipeline → Run workflow*): además construye las imágenes `backend`, `tienda` y `web`,
+  las sube a GHCR, las analiza con Trivy y despliega en el VPS mediante un runner propio. En los push estas etapas
+  aparecen como omitidas.
 
 Configuración (variables, secretos y runner del VPS): [documentacion/despliegue/ci-cd.md](documentacion/despliegue/ci-cd.md).
 

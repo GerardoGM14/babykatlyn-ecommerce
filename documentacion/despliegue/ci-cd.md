@@ -1,22 +1,24 @@
 # CI/CD y despliegue en el VPS
 
-Dos workflows en `.github/workflows/`:
+Un solo workflow, **Pipeline** (`.github/workflows/ci.yml`), con todas las etapas:
 
-| Workflow | Cuándo corre | Qué hace |
-|---|---|---|
-| **CI** (`ci.yml`) | Automático en cada push a `main` y en cada pull request | Tipos, Vitest, build, ruff, pytest, Trivy (código) y SonarQube. **No** construye ni despliega. |
-| **Build y despliegue** (`release.yml`) | **Solo a mano**: Actions → *Build y despliegue* → *Run workflow* | Repite el CI; si todo está en verde construye las imágenes, las analiza con Trivy y despliega en el VPS (casilla *Desplegar*). |
+| Cómo se ejecuta | Etapas que corren |
+|---|---|
+| **Automático**: cada push a `main` y cada pull request | Frontend (tipos, Vitest, build), backend (ruff, pytest), Trivy (código) y SonarQube. Las etapas de contenedores y despliegue aparecen **omitidas**. |
+| **Manual**: Actions → *Pipeline* → *Run workflow* | Todo lo anterior y, si está en verde, construye las imágenes, las analiza con Trivy y despliega en el VPS (casilla *Desplegar*). |
 
 ```mermaid
 flowchart LR
-  subgraph CI["CI (automático y reutilizado)"]
+  subgraph AUTO["Automático (push y pull request)"]
     F[Frontend<br/>tipos · Vitest · build] --> S[SonarQube]
     B[Backend<br/>ruff · pytest] --> S
     T[Trivy<br/>dependencias · secretos · config]
   end
-  CI --> BUILD[Construir imágenes<br/>backend · tienda · web<br/>→ GHCR]
-  BUILD --> SCAN[Trivy<br/>imágenes]
-  SCAN -->|"si marcaste Desplegar"| DEPLOY[Despliegue<br/>runner en el VPS]
+  subgraph MANUAL["Solo con Run workflow"]
+    BUILD[Contenedores<br/>backend · tienda · web<br/>→ GHCR] --> SCAN[Trivy<br/>imágenes]
+    SCAN -->|"si marcaste Desplegar"| DEPLOY[Despliegue<br/>runner en el VPS]
+  end
+  AUTO --> BUILD
 ```
 
 Reglas:
@@ -26,7 +28,8 @@ Reglas:
 - Sonar espera el *Quality Gate* (`sonar.qualitygate.wait=true`): si el gate falla, el job falla.
 - Las imágenes se publican en GitHub Container Registry (privadas):
   `ghcr.io/gerardogm14/babykatlyn-{backend,tienda,web}` con etiquetas `sha-<commit>` y `latest`.
-- El despliegue usa la etiqueta `sha-<commit>`: para volver a una versión anterior, ejecuta el workflow desde ese commit.
+- El despliegue usa la etiqueta `sha-<commit>`: para volver a una versión anterior, ejecuta el Pipeline a mano desde ese commit.
+- Si SonarQube aún no está configurado (sin `SONAR_HOST_URL`), su etapa se omite y no bloquea los contenedores.
 
 ## Configuración en GitHub
 
@@ -73,7 +76,7 @@ Requisitos: Linux con Docker Engine y el plugin `docker compose`.
    sudo ./svc.sh start
    ```
 
-   El runner solo recibe el job de despliegue (`runs-on: [self-hosted, vps]`); las pruebas y builds corren en los runners de GitHub.
+   El runner solo recibe el análisis de SonarQube y el despliegue (`runs-on: [self-hosted, vps]`); las pruebas y builds corren en los runners de GitHub.
    No necesita puertos abiertos: el runner se conecta hacia GitHub.
 
 4. **Acceso a la tienda**
@@ -102,7 +105,7 @@ Requisitos: Linux con Docker Engine y el plugin `docker compose`.
    - La edición Community analiza solo `main`: el job corre en cada push a `main` y en el pipeline manual, no en pull requests.
    - Necesita unos 2 GB de RAM libres; si el VPS tiene poca memoria, revisa `docker stats` tras levantarlo.
 
-6. **Primer despliegue**: Actions → *Build y despliegue* → *Run workflow* (rama `main`, *Desplegar* marcado).
+6. **Primer despliegue**: Actions → *Pipeline* → *Run workflow* (rama `main`, *Desplegar* marcado).
 
 ## Operación
 
