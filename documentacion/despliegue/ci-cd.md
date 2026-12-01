@@ -34,12 +34,12 @@ Reglas:
 
 | Tipo | Nombre | Ejemplo / uso |
 |---|---|---|
-| Variable | `PUBLIC_SITE_URL` | `https://www.tu-dominio.pe` — URL pública (Open Graph, enlaces) |
+| Variable | `PUBLIC_SITE_URL` | Sin dominio: `http://IP-DEL-VPS:8080` · con dominio: `https://www.tu-dominio.pe` |
 | Variable | `WHATSAPP_NUMBER` | `51999999999` — se compila en la tienda |
 | Variable | `DEPLOY_DIR` | `/opt/babykatlyn` (opcional; es el valor por defecto) |
-| Variable | `SONAR_HOST_URL` | `https://sonarcloud.io` o la URL de tu SonarQube. **Si no existe, el job de Sonar se omite.** |
-| Variable | `SONAR_ORGANIZATION` | Solo para SonarQube Cloud |
-| Secreto | `SONAR_TOKEN` | Token del proyecto en Sonar |
+| Variable | `SONAR_HOST_URL` | `http://127.0.0.1:9000` (SonarQube en el VPS; el análisis lo corre el runner del VPS). **Si no existe, el job de Sonar se omite.** |
+| Variable | `SONAR_ORGANIZATION` | Solo si algún día se usa SonarQube Cloud; con SonarQube propio no se define |
+| Secreto | `SONAR_TOKEN` | Token de análisis generado en SonarQube (ver paso 5) |
 
 *Settings → Environments* → crear **`production`**. En planes que lo permiten, agrega *Required reviewers* para aprobar cada despliegue.
 
@@ -76,11 +76,33 @@ Requisitos: Linux con Docker Engine y el plugin `docker compose`.
    El runner solo recibe el job de despliegue (`runs-on: [self-hosted, vps]`); las pruebas y builds corren en los runners de GitHub.
    No necesita puertos abiertos: el runner se conecta hacia GitHub.
 
-4. **Dominio y HTTPS**: el contenedor `web` escucha solo en `127.0.0.1:8080`. Como el VPS ya tiene otro proyecto,
-   el proxy que ya usa (nginx, Caddy o Traefik) debe reenviar el dominio de la tienda a `http://127.0.0.1:8080`.
-   Si no hay proxy, se puede agregar Caddy (certificados automáticos). Cambia `WEB_PORT` si el 8080 está ocupado.
+4. **Acceso a la tienda**
+   - **Por IP (sin dominio, configuración actual):** en `.env`, `WEB_BIND=0.0.0.0`, `WEB_PORT=8080` y
+     `PUBLIC_SITE_URL=http://IP-DEL-VPS:8080`. Abre el puerto: `sudo ufw allow 8080/tcp`. La tienda queda en
+     `http://IP-DEL-VPS:8080` y el admin en `http://IP-DEL-VPS:8080/admin/`. Cambia `WEB_PORT` si el 8080 lo usa el otro proyecto.
+   - **Con dominio (más adelante):** `WEB_BIND=127.0.0.1` y el proxy del VPS (nginx, Caddy o Traefik) reenvía el dominio
+     con HTTPS a `http://127.0.0.1:8080`. Actualiza `PUBLIC_SITE_URL` aquí y en GitHub, y vuelve a desplegar.
 
-5. **Primer despliegue**: Actions → *Build y despliegue* → *Run workflow* (rama `main`, *Desplegar* marcado).
+5. **SonarQube propio** (en `/opt/sonarqube`, separado de la tienda):
+
+   ```bash
+   # Requisitos del kernel para Elasticsearch (embebido en SonarQube)
+   echo -e "vm.max_map_count=524288\nfs.file-max=131072" | sudo tee /etc/sysctl.d/99-sonarqube.conf
+   sudo sysctl --system
+
+   sudo mkdir -p /opt/sonarqube && sudo chown deploy:deploy /opt/sonarqube
+   # Copiar deploy/sonarqube/docker-compose.yml y deploy/sonarqube/.env.example (como .env, completado)
+   cd /opt/sonarqube && docker compose up -d
+   sudo ufw allow 9000/tcp   # solo si quieres entrar desde el navegador
+   ```
+
+   - Entra a `http://IP-DEL-VPS:9000` (usuario `admin` / `admin`) y **cambia la contraseña**.
+   - Crea el proyecto manualmente con la clave **`babykatlyn-ecommerce`** y genera un token de análisis.
+   - En GitHub: secreto `SONAR_TOKEN` = ese token y variable `SONAR_HOST_URL` = `http://127.0.0.1:9000`.
+   - La edición Community analiza solo `main`: el job corre en cada push a `main` y en el pipeline manual, no en pull requests.
+   - Necesita unos 2 GB de RAM libres; si el VPS tiene poca memoria, revisa `docker stats` tras levantarlo.
+
+6. **Primer despliegue**: Actions → *Build y despliegue* → *Run workflow* (rama `main`, *Desplegar* marcado).
 
 ## Operación
 
