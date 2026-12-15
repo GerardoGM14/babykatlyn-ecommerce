@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { AlertIcon, EyeIcon, EyeOffIcon, Highlight, RetryIcon, buttonClasses } from '@bk/ui';
 import logo from '@/assets/logo.png';
 import { useToast } from '@/shared/ui/toast/ToastProvider';
+import { DEMO_USER } from '../api/authApi';
 import { useSession } from '../hooks/SessionProvider';
 
 export function LoginPage() {
@@ -101,7 +102,7 @@ export function LoginPage() {
 
           {import.meta.env.DEV && (
             <p className="rounded-2xl bg-osito px-4 py-3 text-[13px] text-cacao-suave">
-              Modo demo: el backend aún no tiene login; cualquier correo y contraseña funcionan.
+              Modo demo: entra con {DEMO_USER.email} / {DEMO_USER.password}.
             </p>
           )}
         </form>
