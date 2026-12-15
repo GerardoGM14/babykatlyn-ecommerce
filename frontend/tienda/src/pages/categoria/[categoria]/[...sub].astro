@@ -14,7 +14,9 @@ if (subSlug && !sub) return Astro.rewrite('/404');
 
 const page = Math.max(1, Number(Astro.url.searchParams.get('pagina')) || 1);
 const basePath = `/categoria/${category.slug}${sub ? `/${sub.slug}` : ''}`;
-const chips = category.subcategories.filter((s) => s.productCount > 0);
+const withProducts = category.subcategories.filter((s) => s.productCount > 0);
+// Una categoría aún vacía (Juguetes) muestra igual sus subcategorías.
+const chips = withProducts.length > 0 ? withProducts : category.subcategories;
 const total = sub ? sub.productCount : chips.reduce((n, s) => n + s.productCount, 0);
 ---
 <StoreLayout title={sub ? `${sub.name} · ${category.shortName}` : category.name} description={`${sub?.name ?? category.name} en Baby Katlyn: ${total} productos.`}>
@@ -54,7 +56,9 @@ const total = sub ? sub.productCount : chips.reduce((n, s) => n + s.productCount
               class:list={['inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-semibold whitespace-nowrap', sub?.slug === s.slug ? 'bg-cacao text-crema' : 'bg-rosa-niebla text-cacao hover:bg-rosa-logo']}
             >
               {s.name}
-              <span class:list={['text-xs font-medium', sub?.slug === s.slug ? 'text-rosa-corazon' : 'text-cacao-suave']}>{s.productCount}</span>
+              {s.productCount > 0 && (
+                <span class:list={['text-xs font-medium', sub?.slug === s.slug ? 'text-rosa-corazon' : 'text-cacao-suave']}>{s.productCount}</span>
+              )}
             </a>
           </li>
         ))}

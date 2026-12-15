@@ -13,7 +13,7 @@ const to = Math.min(page * result.pageSize, result.total);
 const pageHref = (p: number) => (p === 1 ? basePath : `${basePath}?pagina=${p}`);
 ---
 {result.items.length === 0 ? (
-  <p class="rounded-3xl bg-rosa-niebla px-6 py-12 text-center text-cacao-suave">Pronto tendremos prendas en esta sección.</p>
+  <p class="rounded-3xl bg-rosa-niebla px-6 py-12 text-center text-cacao-suave">Pronto tendremos productos en esta sección.</p>
 ) : (
   <>
     <ProductGrid client:visible products={result.items} />
