@@ -4,8 +4,8 @@ import json, re, sys, unicodedata
 CATALOGS = [
     # (carpeta, slug categoría, nombre categoría)
     ('canva1', 'accesorios', 'Accesorios'),
-    ('canva2', 'bebe-1-3', 'Prendas de bebé 1–3 años'),
-    ('canva3', 'nina-3-10', 'Prendas de niña 3–10 años'),
+    ('canva2', 'bebe-0-3', 'Prendas de bebé 0–3 años'),
+    ('canva3', 'nina-4-12', 'Prendas de niña 4–12 años'),
     ('canva4', 'ninos', 'Niños'),
 ]
 

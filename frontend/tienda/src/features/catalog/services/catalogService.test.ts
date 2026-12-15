@@ -27,12 +27,12 @@ describe('catalogService', () => {
   });
 
   it('pagina los productos de una categoría', async () => {
-    const page1 = await catalogService.products('bebe-1-3', undefined, 1);
-    const page2 = await catalogService.products('bebe-1-3', undefined, 2);
+    const page1 = await catalogService.products('bebe-0-3', undefined, 1);
+    const page2 = await catalogService.products('bebe-0-3', undefined, 2);
     expect(page1.items).toHaveLength(24);
     expect(page1.total).toBeGreaterThan(24);
     expect(page2.items[0]?.slug).not.toBe(page1.items[0]?.slug);
-    for (const p of page1.items) expect(p.categorySlug).toBe('bebe-1-3');
+    for (const p of page1.items) expect(p.categorySlug).toBe('bebe-0-3');
   });
 
   it('filtra por subcategoría usando su slug', async () => {

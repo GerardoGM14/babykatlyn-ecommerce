@@ -10,9 +10,9 @@ import { errorReference } from '@/shared/lib/reference';
 Astro.response.status = 404;
 const reference = errorReference(404);
 const popular = [
-  { label: 'Vestidos de tul', href: '/categoria/bebe-1-3/vestidos-de-tul' },
-  { label: 'Pijamas', href: '/categoria/nina-3-10/pijamas' },
-  { label: 'Temáticas cumplemes', href: '/categoria/bebe-1-3/tematicas-cumplemes' },
+  { label: 'Vestidos de tul', href: '/categoria/bebe-0-3/vestidos-de-tul' },
+  { label: 'Pijamas', href: '/categoria/nina-4-12/pijamas' },
+  { label: 'Temáticas cumplemes', href: '/categoria/bebe-0-3/tematicas-cumplemes' },
   { label: 'Accesorios', href: '/categoria/accesorios' },
 ];
 const suggestions = (await catalogService.forYou(4)).slice(0, 4);

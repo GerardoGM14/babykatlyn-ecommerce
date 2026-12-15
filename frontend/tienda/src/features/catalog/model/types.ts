@@ -1,4 +1,4 @@
-/** Categoría principal (Bebé 1–3, Niña 3–10, Niños, Accesorios, Juguetes) con sus subcategorías. */
+/** Categoría principal (Bebé 0–3, Niña 4–12, Niños, Accesorios, Juguetes) con sus subcategorías. */
 export type Category = {
   slug: string;
   name: string;
@@ -39,6 +39,8 @@ export type Product = {
   /** Exclusivo: se vende por serie y tiene precio propio. */
   exclusive: boolean;
   isClothing: boolean;
+  /** Rango de edad de su categoría para mostrar sobre la foto ("0-3 años"); null si no aplica. */
+  ageRange: string | null;
   inStock: boolean;
 };
 

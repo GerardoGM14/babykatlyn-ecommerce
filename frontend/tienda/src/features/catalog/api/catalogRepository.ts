@@ -27,11 +27,13 @@ function toProduct(p: SeedProduct): Product {
     categoryName: category?.name ?? p.category,
     subcategory: p.subcategory,
     price: p.price,
+    compareAt: p.compareAt ?? undefined,
     sizes: p.sizes,
     material: p.material,
     imageUrl: p.image,
     exclusive: p.exclusive,
     isClothing: category?.isClothing ?? true,
+    ageRange: category?.ageRange ?? null,
     inStock: true,
   };
 }

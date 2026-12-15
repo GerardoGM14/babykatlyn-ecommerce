@@ -19,7 +19,7 @@ describe('categorías', () => {
   it('marcan como ropa solo las categorías de prendas (envío gratis)', () => {
     expect(categoriaPorSlug('accesorios')?.isClothing).toBe(false);
     expect(categoriaPorSlug('juguetes')?.isClothing).toBe(false);
-    expect(categoriaPorSlug('bebe-1-3')?.isClothing).toBe(true);
+    expect(categoriaPorSlug('bebe-0-3')?.isClothing).toBe(true);
   });
 });
 

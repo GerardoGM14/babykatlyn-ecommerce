@@ -27,12 +27,18 @@ export function ProductCard({ product, isFavorite, onToggleFavorite, onAdd, eage
           {product.exclusive && <Sticker tone="cacao">Exclusivo</Sticker>}
           {!product.inStock && <Sticker tone="cacao">Agotado</Sticker>}
         </span>
+        {product.ageRange && (
+          <span className="absolute top-2.5 right-2.5 rounded-full bg-crema/90 px-2.5 py-1 text-[11.5px] font-semibold whitespace-nowrap text-cacao">
+            <span className="sr-only">Edad: </span>
+            {product.ageRange}
+          </span>
+        )}
         <button
           type="button"
           onClick={onToggleFavorite}
           aria-pressed={isFavorite}
           aria-label={isFavorite ? `Quitar ${product.name} de favoritos` : `Agregar ${product.name} a favoritos`}
-          className="absolute top-2.5 right-2.5 grid size-10 place-items-center rounded-full border border-linea bg-white text-rosa transition-colors hover:bg-rosa-niebla"
+          className="absolute right-2.5 bottom-2.5 grid size-10 place-items-center rounded-full border border-linea bg-white text-rosa transition-colors hover:bg-rosa-niebla"
         >
           <HeartIcon size={18} fill={isFavorite ? 'currentColor' : 'none'} />
         </button>
@@ -57,6 +63,11 @@ export function ProductCard({ product, isFavorite, onToggleFavorite, onAdd, eage
           <span className={cn('text-[16.5px] font-semibold whitespace-nowrap', price.onSale ? 'text-rosa' : 'text-cacao')}>
             {price.main}
           </span>
+          {price.discountPercent && (
+            <span className="rounded-md bg-rosa-niebla px-1.5 py-0.5 text-[12px] font-bold whitespace-nowrap text-rosa-oscuro">
+              <span className="sr-only">Rebaja de </span>-{price.discountPercent}%
+            </span>
+          )}
           {price.compareAt && (
             <span className="text-[13px] whitespace-nowrap text-cacao-suave line-through">
               <span className="sr-only">Antes </span>

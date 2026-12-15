@@ -48,6 +48,11 @@ const details = [
           {product.exclusive && (
             <span class="absolute top-4 left-4 -rotate-3 rounded-full border-[1.5px] border-cacao bg-cacao px-3 py-1 text-[12.5px] font-semibold text-white">Exclusivo · venta por serie</span>
           )}
+          {product.ageRange && (
+            <span class="absolute top-4 right-4 rounded-full bg-crema/90 px-3 py-1 text-[13px] font-semibold whitespace-nowrap text-cacao">
+              <span class="sr-only">Edad: </span>{product.ageRange}
+            </span>
+          )}
         </div>
       </div>
 
@@ -59,6 +64,11 @@ const details = [
           <h1 class="text-[clamp(26px,3vw,34px)] leading-tight font-semibold">{product.name}</h1>
           <p class="flex flex-wrap items-baseline gap-x-3">
             <span class:list={['text-[28px] font-semibold', price.onSale ? 'text-rosa' : 'text-cacao']}>{price.main}</span>
+            {price.discountPercent && (
+              <span class="self-center rounded-lg bg-rosa-niebla px-2 py-0.5 text-[15px] font-bold text-rosa-oscuro">
+                <span class="sr-only">Rebaja de </span>-{price.discountPercent}%
+              </span>
+            )}
             {price.compareAt && <span class="text-lg text-cacao-suave line-through"><span class="sr-only">Antes </span>{price.compareAt}</span>}
           </p>
           {product.code && <p class="text-sm text-cacao-suave">Código {product.code}</p>}
