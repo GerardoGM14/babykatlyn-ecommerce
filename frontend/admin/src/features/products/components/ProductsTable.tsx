@@ -1,4 +1,4 @@
-import { EditIcon, EyeIcon, EyeOffIcon, Skeleton, StarIcon, TrashIcon, cn } from '@bk/ui';
+import { EditIcon, EyeIcon, EyeOffIcon, Skeleton, StarIcon, TagIcon, TrashIcon, cn } from '@bk/ui';
 import { money } from '@/shared/lib/money';
 import type { AdminProduct } from '../model/types';
 import { ProductThumb } from './ProductThumb';
@@ -24,6 +24,23 @@ function StatusCell({ product }: { product: AdminProduct }) {
   );
 }
 
+function PriceCell({ product }: { product: AdminProduct }) {
+  if (product.compareAt === null) return <span className="font-semibold">{money(product.price)}</span>;
+  const percent = Math.max(1, Math.round((1 - product.price / product.compareAt) * 100));
+  return (
+    <span className="flex flex-col">
+      <span className="flex items-center gap-1.5">
+        <span className="font-semibold text-rosa">{money(product.price)}</span>
+        <span className="rounded-md bg-rosa-niebla px-1.5 py-0.5 text-[11px] font-bold text-rosa-oscuro">-{percent}%</span>
+      </span>
+      <span className="text-xs text-cacao-suave line-through">
+        <span className="sr-only">Antes </span>
+        {money(product.compareAt)}
+      </span>
+    </span>
+  );
+}
+
 function SizesCell({ sizes }: { sizes: string[] }) {
   if (sizes.length === 0) return <span className="text-cacao-suave">—</span>;
   const shown = sizes.slice(0, 2);
@@ -45,11 +62,12 @@ type Props = {
   pageSize: number;
   onToggleStatus: (p: AdminProduct) => void;
   onToggleExclusive: (p: AdminProduct) => void;
+  onDiscount: (p: AdminProduct) => void;
   onEdit: (p: AdminProduct) => void;
   onDelete: (p: AdminProduct) => void;
 };
 
-export function ProductsTable({ products, loading, pageSize, onToggleStatus, onToggleExclusive, onEdit, onDelete }: Props) {
+export function ProductsTable({ products, loading, pageSize, onToggleStatus, onToggleExclusive, onDiscount, onEdit, onDelete }: Props) {
   return (
     <div className="overflow-x-auto rounded-3xl border border-linea bg-white">
       <table className="w-full min-w-[900px] border-collapse text-[14.5px]">
@@ -112,7 +130,9 @@ export function ProductsTable({ products, loading, pageSize, onToggleStatus, onT
                     <p className="whitespace-nowrap">{p.categoryName}</p>
                     <p className="text-xs text-cacao-suave">{p.subcategory ?? '—'}</p>
                   </td>
-                  <td className={`${td} font-semibold whitespace-nowrap`}>{money(p.price)}</td>
+                  <td className={`${td} whitespace-nowrap`}>
+                    <PriceCell product={p} />
+                  </td>
                   <td className={td}>
                     <SizesCell sizes={p.sizes} />
                   </td>
@@ -130,6 +150,15 @@ export function ProductsTable({ products, loading, pageSize, onToggleStatus, onT
                         title={p.exclusive ? 'Quitar exclusivo' : 'Marcar como exclusivo (venta por serie)'}
                       >
                         <StarIcon size={18} fill={p.exclusive ? 'currentColor' : 'none'} />
+                      </button>
+                      <button
+                        type="button"
+                        className={cn(iconBtn, p.compareAt !== null && 'text-rosa')}
+                        onClick={() => onDiscount(p)}
+                        aria-label={p.compareAt !== null ? `Cambiar la rebaja de ${p.name}` : `Rebajar el precio de ${p.name}`}
+                        title={p.compareAt !== null ? 'Cambiar o quitar la rebaja' : 'Rebajar precio'}
+                      >
+                        <TagIcon size={18} />
                       </button>
                       <button
                         type="button"

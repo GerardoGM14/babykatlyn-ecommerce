@@ -52,6 +52,28 @@ describe('productsApi.list', () => {
     expect(productsApi.indexOf(second!.id)).toBe(index);
   });
 
+  it('rebaja el precio, lo encuentra en rebajados y lo restaura', async () => {
+    const [, , third] = (await productsApi.list(query())).items;
+    const original = third!.price;
+    const rebajado = await productsApi.setSalePrice(third!.id, original - 5);
+    expect(rebajado.price).toBe(original - 5);
+    expect(rebajado.compareAt).toBe(original);
+    expect((await productsApi.list(query({ status: 'rebajados', pageSize: 500 }))).items.map((p) => p.id)).toContain(third!.id);
+
+    // Cambiar la rebaja mantiene el precio original como referencia
+    expect((await productsApi.setSalePrice(third!.id, original - 8)).compareAt).toBe(original);
+
+    const restaurado = await productsApi.setSalePrice(third!.id, null);
+    expect(restaurado.price).toBe(original);
+    expect(restaurado.compareAt).toBeNull();
+  });
+
+  it('rechaza una rebaja que no baja el precio', async () => {
+    const [first] = (await productsApi.list(query())).items;
+    await expect(productsApi.setSalePrice(first!.id, first!.price)).rejects.toThrow('menor que');
+    await expect(productsApi.setSalePrice(first!.id, 0)).rejects.toThrow();
+  });
+
   it('cuenta los productos sin foto para el resumen', async () => {
     const { items, total } = await productsApi.withoutPhoto(3);
     expect(items).toHaveLength(3);

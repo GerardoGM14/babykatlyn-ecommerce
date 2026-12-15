@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BoxIcon, FileSheetIcon, PlusIcon, buttonClasses } from '@bk/ui';
+import { money } from '@/shared/lib/money';
 import { useDebounced } from '@/shared/lib/useDebounced';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { Pagination } from '@/shared/ui/Pagination';
 import { useToast } from '@/shared/ui/toast/ToastProvider';
 import { productsApi } from '../api/productsApi';
+import { DiscountDialog } from '../components/DiscountDialog';
 import { ProductsTable } from '../components/ProductsTable';
 import { ProductsToolbar } from '../components/ProductsToolbar';
 import { useProducts } from '../hooks/useProducts';
 import type { AdminProduct, CategoryOption, StatusFilter } from '../model/types';
 
 const PAGE_SIZE = 10;
-const STATUSES: StatusFilter[] = ['todos', 'activos', 'ocultos', 'exclusivos', 'sin-foto'];
+const STATUSES: StatusFilter[] = ['todos', 'activos', 'ocultos', 'exclusivos', 'rebajados', 'sin-foto'];
 
 export function ProductsPage() {
   const { toast } = useToast();
@@ -27,6 +29,7 @@ export function ProductsPage() {
   const [searchInput, setSearchInput] = useState(params.get('q') ?? '');
   const search = useDebounced(searchInput);
   const [categories, setCategories] = useState<CategoryOption[]>([]);
+  const [discounting, setDiscounting] = useState<AdminProduct | null>(null);
 
   const { data, loading, error, reload } = useProducts({ page, pageSize: PAGE_SIZE, search, category, status });
 
@@ -72,6 +75,23 @@ export function ProductsPage() {
     });
   }
 
+  async function saveDiscount(p: AdminProduct, salePrice: number | null) {
+    try {
+      const updated = await productsApi.setSalePrice(p.id, salePrice);
+      setDiscounting(null);
+      reload();
+      toast({
+        title: salePrice === null ? 'Rebaja quitada' : 'Precio rebajado',
+        description:
+          salePrice === null
+            ? `${p.name} vuelve a ${money(updated.price)}.`
+            : `${p.name}: ${money(updated.price)} (antes ${money(updated.compareAt ?? updated.price)}).`,
+      });
+    } catch (e) {
+      toast({ title: 'No se pudo guardar la rebaja', description: e instanceof Error ? e.message : undefined, tone: 'error' });
+    }
+  }
+
   async function remove(p: AdminProduct) {
     const index = productsApi.indexOf(p.id);
     try {
@@ -101,7 +121,7 @@ export function ProductsPage() {
     <>
       <PageHeader
         title="Productos"
-        description="Catálogo importado de Canva. Marca los exclusivos (venta por serie) y completa las fotos que faltan."
+        description="Catálogo importado de Canva. Marca los exclusivos (venta por serie), rebaja precios y completa las fotos que faltan."
         actions={
           <>
             <Link to="/importar" className={buttonClasses({ variant: 'outline', size: 'sm' })}>
@@ -163,6 +183,7 @@ export function ProductsPage() {
             pageSize={PAGE_SIZE}
             onToggleStatus={toggleStatus}
             onToggleExclusive={toggleExclusive}
+            onDiscount={setDiscounting}
             onEdit={(p) => toast({ title: 'Edición en camino', description: `Pronto podrás editar ${p.name}.`, tone: 'info' })}
             onDelete={remove}
           />
@@ -177,6 +198,8 @@ export function ProductsPage() {
           )}
         </div>
       )}
+
+      <DiscountDialog product={discounting} onClose={() => setDiscounting(null)} onSave={saveDiscount} />
     </>
   );
 }

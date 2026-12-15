@@ -15,6 +15,7 @@ let db: AdminProduct[] = productos.map((p) => ({
   subcategory: p.subcategory,
   imageUrl: p.image,
   price: p.price,
+  compareAt: p.compareAt ?? null,
   sizes: p.sizes,
   material: p.material,
   exclusive: p.exclusive,
@@ -39,6 +40,7 @@ export const productsApi = {
       if (q.status === 'activos' && p.status !== 'activo') return false;
       if (q.status === 'ocultos' && p.status !== 'oculto') return false;
       if (q.status === 'exclusivos' && !p.exclusive) return false;
+      if (q.status === 'rebajados' && p.compareAt === null) return false;
       if (q.status === 'sin-foto' && p.imageUrl) return false;
       return true;
     });
@@ -65,6 +67,26 @@ export const productsApi = {
   async setExclusive(id: string, exclusive: boolean): Promise<void> {
     await mockLatency(300);
     update(id, { exclusive });
+  },
+
+  /**
+   * Rebaja el precio: el precio actual (o el original, si ya estaba rebajado) pasa a mostrarse tachado.
+   * Con null quita la rebaja y vuelve al precio original.
+   */
+  async setSalePrice(id: string, salePrice: number | null): Promise<AdminProduct> {
+    await mockLatency(300);
+    const product = db.find((p) => p.id === id);
+    if (!product) throw new Error('El producto ya no existe.');
+    const original = product.compareAt ?? product.price;
+    if (salePrice === null) {
+      update(id, { price: original, compareAt: null });
+    } else {
+      if (!(salePrice > 0 && salePrice < original)) {
+        throw new Error(`El precio rebajado debe ser mayor que 0 y menor que S/ ${original.toFixed(2)}.`);
+      }
+      update(id, { price: Math.round(salePrice * 100) / 100, compareAt: original });
+    }
+    return db.find((p) => p.id === id)!;
   },
 
   async remove(id: string): Promise<AdminProduct> {

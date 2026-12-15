@@ -9,7 +9,10 @@ export type AdminProduct = {
   categoryName: string;
   subcategory: string | null;
   imageUrl: string | null;
+  /** Precio de venta actual. */
   price: number;
+  /** Precio anterior (tachado en la tienda) cuando está rebajado; null si no tiene rebaja. */
+  compareAt: number | null;
   /** Tallas por edad. */
   sizes: string[];
   material: string | null;
@@ -18,7 +21,7 @@ export type AdminProduct = {
   status: ProductStatus;
 };
 
-export type StatusFilter = 'todos' | 'activos' | 'ocultos' | 'exclusivos' | 'sin-foto';
+export type StatusFilter = 'todos' | 'activos' | 'ocultos' | 'exclusivos' | 'rebajados' | 'sin-foto';
 
 export type ProductQuery = {
   page: number;

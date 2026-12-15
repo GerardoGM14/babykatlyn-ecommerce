@@ -46,6 +46,7 @@ export function ProductsToolbar({ search, onSearch, category, categories, onCate
           <option value="activos">Visibles en la tienda</option>
           <option value="ocultos">Ocultos</option>
           <option value="exclusivos">Exclusivos</option>
+          <option value="rebajados">Rebajados</option>
           <option value="sin-foto">Sin foto</option>
         </select>
       </label>
