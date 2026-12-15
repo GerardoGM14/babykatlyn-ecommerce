@@ -60,7 +60,7 @@ export function DiscountDialog({ product, onClose, onSave }: Props) {
           method="dialog"
           onSubmit={(e) => {
             e.preventDefault();
-            if (valid) save(salePrice);
+            if (valid) void save(salePrice);
           }}
           className="flex flex-col gap-5 p-6"
         >
@@ -147,7 +147,7 @@ export function DiscountDialog({ product, onClose, onSave }: Props) {
               <button
                 type="button"
                 disabled={saving}
-                onClick={() => save(null)}
+                onClick={() => void save(null)}
                 className={buttonClasses({ variant: 'ghost', size: 'sm' })}
               >
                 Quitar rebaja
