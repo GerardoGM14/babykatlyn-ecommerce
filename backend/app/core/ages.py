@@ -10,13 +10,15 @@ from dataclasses import dataclass
 
 from app.core.text import normalize, slugify
 
-_PATTERN = re.compile(r"^\s*(\d+)\s*(?:-|a|–)?\s*(\d+)?\s*(mes|meses|ano|anos)\s*$")
+# Se aplica sobre el texto sin espacios ni tildes ("6-9meses", "3anos"): sin \s* no hay
+# retrocesos costosos con textos raros.
+_PATTERN = re.compile(r"^(\d{1,3})(?:[-a–](\d{1,3}))?(mes|meses|ano|anos)$")
 
 AgeRange = tuple[int, int]
 
 
 def parse_age(label: str) -> AgeRange | None:
-    match = _PATTERN.match(normalize(label).replace("ñ", "n"))
+    match = _PATTERN.match("".join(normalize(label).split()))
     if not match:
         return None
     start, end, unit = int(match[1]), int(match[2] or match[1]), match[3]

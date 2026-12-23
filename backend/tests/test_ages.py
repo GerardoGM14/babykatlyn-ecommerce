@@ -12,7 +12,8 @@ def test_parse_age_labels_from_the_catalog():
     assert parse_age("5 años") == (60, 72)
     assert parse_age("1 año") == (12, 24)
     assert parse_age("0-3 años") == (0, 48)
-    for not_an_age in ("AGOTADO", "21 (12.3cm)", "9 - 6 meses", ""):
+    assert parse_age("  6 a 9   meses ") == (6, 9)
+    for not_an_age in ("AGOTADO", "21 (12.3cm)", "9 - 6 meses", "", "1" * 5000 + " meses x"):
         assert parse_age(not_an_age) is None
 
 
