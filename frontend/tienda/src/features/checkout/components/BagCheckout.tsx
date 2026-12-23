@@ -139,14 +139,19 @@ function Summary({ items, delivery, settings, children }: { items: BagItem[]; de
 }
 
 function DeliveryOption({ value, current, onChange, title, text }: { value: DeliveryType; current: DeliveryType; onChange: (v: DeliveryType) => void; title: string; text: string }) {
+  const id = useId();
   return (
-    <label className={cn('flex cursor-pointer items-start gap-3 rounded-2xl border-[1.5px] p-4 transition-colors', current === value ? 'border-cacao bg-crema' : 'border-linea bg-white hover:border-rosa-corazon')}>
-      <input type="radio" name="entrega" value={value} checked={current === value} onChange={() => onChange(value)} className="mt-1 size-4 accent-rosa" />
-      <span>
-        <span className="block font-semibold">{title}</span>
-        <span className="block text-sm text-cacao-suave">{text}</span>
-      </span>
-    </label>
+    <div className={cn('flex items-start gap-3 rounded-2xl border-[1.5px] p-4 transition-colors', current === value ? 'border-cacao bg-crema' : 'border-linea bg-white hover:border-rosa-corazon')}>
+      <input id={id} type="radio" name="entrega" value={value} checked={current === value} onChange={() => onChange(value)} aria-describedby={`${id}-texto`} className="mt-1 size-4 accent-rosa" />
+      <div className="min-w-0">
+        <label htmlFor={id} className="block cursor-pointer font-semibold">
+          {title}
+        </label>
+        <p id={`${id}-texto`} className="text-sm text-cacao-suave">
+          {text}
+        </p>
+      </div>
+    </div>
   );
 }
 
