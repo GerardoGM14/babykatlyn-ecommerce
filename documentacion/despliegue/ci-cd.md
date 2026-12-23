@@ -143,3 +143,5 @@ cat .last-deploy                  # versión desplegada
 
 - **Mantenimiento**: `MAINTENANCE_MODE=true` en `.env` y `docker compose up -d backend`.
 - **Base de datos**: vive en el volumen `babykatlyn_pgdata`. Pendiente: respaldo diario con `pg_dump`.
+- **Fotos y vouchers**: viven en el volumen `babykatlyn_media` (fotos subidas desde el admin y capturas de
+  pago de los pedidos). Respáldalo junto con la base: sin él, los productos nuevos quedan sin foto.

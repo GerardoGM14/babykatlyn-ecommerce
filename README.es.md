@@ -25,29 +25,36 @@ Las clientas recorren el catálogo, agregan prendas a su bolsa y pagan por Yape 
 - Inicio con carrusel de banners, categorías en círculos, grilla “Para ti” y sección “¿Cómo comprar?”.
 - Páginas de categoría con filtro por subcategoría y paginación; ficha de producto con tallas por edad,
   detalles del producto, envíos y pagos.
-- Bolsa y favoritos guardados en el navegador; “Pedir por WhatsApp” con el detalle ya escrito.
+- Bolsa en el navegador y checkout en `/bolsa`: datos de entrega (Lima, provincia o recojo), pago por
+  Yape/transferencia con subida del voucher y confirmación con código de pedido (`/pedido/BK-…`).
+- Favoritos en el navegador; “Pedir por WhatsApp” con el detalle ya escrito.
+- Banners, WhatsApp, envíos, pagos, dirección y redes salen de la configuración del admin.
 - Skeletons mientras carga el contenido (islas de servidor de Astro).
 - Páginas de error con la marca: 404, 500, 403 y mantenimiento (503).
 - HTML generado en el servidor para SEO y vista previa de enlaces (Open Graph) en WhatsApp e Instagram.
 
 **Panel admin** (en `/admin`)
 - Sidebar colapsable, migas de pan, toasts abajo a la derecha, skeletons y paginación.
-- Tabla de productos con búsqueda, filtros (categoría, visibilidad, exclusivo, sin foto),
-  marca de “exclusivo” (venta por serie, precio propio), mostrar/ocultar y eliminar con deshacer.
-- Resumen con accesos rápidos y la lista de productos que aún no tienen foto.
+- Productos: búsqueda y filtros, crear y editar (foto, categoría, tallas, precios), exclusivo, ocultar,
+  rebajar y eliminar con deshacer.
+- Categorías (orden del menú, subcategorías con renombrado), banners del carrusel con vista previa,
+  pedidos con voucher y estados, importar/exportar Excel y configuración de la tienda y la contraseña.
+- Resumen con accesos rápidos, pedidos por revisar y productos sin foto. Todo responsive.
 
 **Backend**
 - API FastAPI en capas, con un único formato de error y código de referencia rastreable.
 - PostgreSQL con migraciones Alembic; modo mantenimiento que responde 503.
 - Login del panel con sesión en cookie httpOnly (contraseñas con scrypt; en la base solo el hash del token).
-- API del catálogo para el admin (`/api/v1/admin/...`): listado con búsqueda y filtros, ocultar,
-  exclusivo, rebaja de precio y eliminar con deshacer (borrado lógico).
+- API del admin (`/api/v1/admin/...`): productos, categorías, banners, configuración, pedidos y Excel.
+- API pública para la tienda: catálogo, banners, configuración y pedidos (los precios se recalculan en el
+  servidor). Fotos en WebP servidas en `/api/v1/media`; los vouchers son privados.
 - Carga inicial al arrancar: categorías, los 460 productos de Canva y la cuenta de administración.
 
 ### Estado actual
 
-La tienda y el admin trabajan contra el backend: el catálogo vive en PostgreSQL y lo que la dueña cambia
-en el admin (ocultar, eliminar, rebajar, marcar exclusivo) se ve al momento en la tienda (`/api/v1/catalogo`).
+La tienda y el admin trabajan contra el backend: catálogo, banners, configuración y pedidos viven en
+PostgreSQL, y lo que la dueña cambia en el admin se ve al momento en la tienda. Las fotos subidas y los
+vouchers se guardan en el volumen `media`.
 La cuenta del panel se crea en el primer arranque con `ADMIN_EMAIL` y `ADMIN_PASSWORD` del `.env`.
 Los 460 productos importados de Canva se cargan desde `backend/app/seed/`; `@bk/seed` queda para las pruebas
 del frontend. Si la API está en mantenimiento o no responde, la tienda muestra la página de mantenimiento.

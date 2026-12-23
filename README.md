@@ -40,15 +40,17 @@ Customers browse the catalog, add items to their bag and either pay by Yape / ba
 - Layered FastAPI API with a single error format and traceable error references.
 - PostgreSQL with Alembic migrations; maintenance mode that returns 503.
 - Admin login with an httpOnly session cookie (scrypt passwords; only the token hash is stored).
-- Catalog API for the admin (`/api/v1/admin/...`): search and filters, hide, exclusive flag,
-  price markdowns and delete with undo (soft delete).
+- Admin API (`/api/v1/admin/...`): products, categories, banners, store settings, orders and Excel
+  import/export. Public API for the store: catalog, banners, settings and orders (prices are recomputed
+  server-side). Photos are served as WebP from `/api/v1/media`; vouchers stay private.
 - Initial load on startup: categories, the 460 Canva products and the admin account.
 
 ### Current status
 
-The store and the admin work against the backend: the catalog lives in PostgreSQL and whatever the owner
-changes in the admin (hide, delete, mark down, mark exclusive) shows up in the store right away
-(`/api/v1/catalogo`). The admin account is created on first startup from `ADMIN_EMAIL` and `ADMIN_PASSWORD`
+The store and the admin work against the backend: catalog, banners, settings and orders live in
+PostgreSQL, and whatever the owner changes in the admin shows up in the store right away. Uploaded photos
+and payment vouchers are stored in the `media` volume. Customers check out at `/bolsa` (delivery details,
+Yape/bank transfer with voucher upload) and get an order code; the owner manages orders in the admin. The admin account is created on first startup from `ADMIN_EMAIL` and `ADMIN_PASSWORD`
 in `.env`. The 460 products imported from Canva are loaded from `backend/app/seed/`; `@bk/seed` remains for
 frontend tests. If the API is in maintenance or unreachable, the store shows the maintenance page.
 Checkout (customer details, voucher upload, order notifications) is the next milestone.
