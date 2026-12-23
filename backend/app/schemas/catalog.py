@@ -11,6 +11,14 @@ class StoreSubcategory(CamelModel):
     product_count: int
 
 
+class StoreAgeFilter(CamelModel):
+    """Filtro por edad de la categoría ("6 - 9 meses", "5 años") con cuántos productos tiene."""
+
+    slug: str
+    label: str
+    product_count: int
+
+
 class StoreCategory(CamelModel):
     slug: str
     name: str
@@ -18,6 +26,7 @@ class StoreCategory(CamelModel):
     is_clothing: bool
     age_range: str | None
     subcategories: list[StoreSubcategory]
+    age_filters: list[StoreAgeFilter]
 
 
 class StoreProduct(CamelModel):

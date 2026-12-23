@@ -23,8 +23,9 @@ def products(
     pagina: Annotated[int, Query(ge=1)] = 1,
     por_pagina: Annotated[int, Query(ge=1, le=200)] = 24,
     foto_primero: bool = False,
+    edad: Annotated[str | None, Query(max_length=40)] = None,
 ) -> StoreProductPage:
-    return service.products(categoria, subcategoria, pagina, por_pagina, foto_primero)
+    return service.products(categoria, subcategoria, pagina, por_pagina, foto_primero, edad)
 
 
 @router.get("/productos/{slug}", response_model=StoreProduct)

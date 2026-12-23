@@ -3,11 +3,18 @@
 
 from collections import defaultdict
 
+from app.core.ages import filters_for, matches
 from app.core.errors import NotFoundError
 from app.core.text import slugify
 from app.models import Product
 from app.repositories.product_repository import CategoryRepository, ProductRepository
-from app.schemas.catalog import StoreCategory, StoreProduct, StoreProductPage, StoreSubcategory
+from app.schemas.catalog import (
+    StoreAgeFilter,
+    StoreCategory,
+    StoreProduct,
+    StoreProductPage,
+    StoreSubcategory,
+)
 
 
 def to_store_product(p: Product) -> StoreProduct:
@@ -38,11 +45,24 @@ class CatalogService:
     def categories(self) -> list[StoreCategory]:
         counts: dict[tuple[int, str | None], int] = defaultdict(int)
         images: dict[tuple[int, str | None], str] = {}
-        for category_id, subcategory, image_url in self._products.published_summary():
+        sizes_by_category: dict[int, list[list[str]]] = defaultdict(list)
+        for category_id, subcategory, image_url, sizes in self._products.published_summary():
             key = (category_id, subcategory)
             counts[key] += 1
+            sizes_by_category[category_id].append(sizes)
             if image_url and key not in images:
                 images[key] = image_url
+
+        def age_filters(category_id: int, age_range: str | None) -> list[StoreAgeFilter]:
+            products = sizes_by_category[category_id]
+            return [
+                StoreAgeFilter(
+                    slug=f.slug,
+                    label=f.label,
+                    product_count=sum(matches(sizes, f.range) for sizes in products),
+                )
+                for f in filters_for(age_range)
+            ]
 
         return [
             StoreCategory(
@@ -60,6 +80,7 @@ class CatalogService:
                     )
                     for name in c.subcategories
                 ],
+                age_filters=age_filters(c.id, c.age_range),
             )
             for c in self._categories.all()
         ]
@@ -71,18 +92,40 @@ class CatalogService:
         page: int,
         page_size: int,
         image_first: bool,
+        age_slug: str | None = None,
     ) -> StoreProductPage:
+        empty = StoreProductPage(items=[], total=0, page=page, page_size=page_size)
+        category = self._categories.by_slug().get(category_slug or "")
         subcategory = None
         if subcategory_slug:
-            category = self._categories.by_slug().get(category_slug or "")
             names = {slugify(n): n for n in category.subcategories} if category else {}
             subcategory = names.get(subcategory_slug)
             if subcategory is None:
-                return StoreProductPage(items=[], total=0, page=page, page_size=page_size)
+                return empty
 
-        items, total = self._products.published_page(
-            category_slug, subcategory, (page - 1) * page_size, page_size, image_first
-        )
+        offset = (page - 1) * page_size
+        if age_slug:
+            age = next(
+                (
+                    f
+                    for f in filters_for(category.age_range if category else None)
+                    if f.slug == age_slug
+                ),
+                None,
+            )
+            if age is None:
+                return empty
+            # Las tallas son texto libre: el filtro por edad se hace en Python (catálogo chico).
+            found = [
+                p
+                for p in self._products.published_list(category_slug, subcategory, image_first)
+                if matches(p.sizes, age.range)
+            ]
+            items, total = found[offset : offset + page_size], len(found)
+        else:
+            items, total = self._products.published_page(
+                category_slug, subcategory, offset, page_size, image_first
+            )
         return StoreProductPage(
             items=[to_store_product(p) for p in items], total=total, page=page, page_size=page_size
         )

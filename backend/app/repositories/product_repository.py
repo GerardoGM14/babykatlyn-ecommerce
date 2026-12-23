@@ -60,25 +60,44 @@ class ProductRepository:
         limit: int,
         image_first: bool,
     ) -> tuple[list[Product], int]:
+        stmt = self._published_in(category_slug, subcategory)
+        total = self._db.scalar(select(func.count()).select_from(stmt.subquery())) or 0
+        items = self._db.scalars(
+            stmt.order_by(*self._store_order(image_first)).offset(offset).limit(limit)
+        ).all()
+        return list(items), total
+
+    def published_list(
+        self, category_slug: str | None, subcategory: str | None, image_first: bool
+    ) -> list[Product]:
+        """Todos los publicados de la categoría (para filtrar por edad en Python)."""
+        stmt = self._published_in(category_slug, subcategory)
+        return list(self._db.scalars(stmt.order_by(*self._store_order(image_first))))
+
+    def _published_in(
+        self, category_slug: str | None, subcategory: str | None
+    ) -> Select[tuple[Product]]:
         stmt = self._published()
         if category_slug:
             stmt = stmt.join(Product.category).where(Category.slug == category_slug)
         if subcategory:
             stmt = stmt.where(Product.subcategory == subcategory)
-        total = self._db.scalar(select(func.count()).select_from(stmt.subquery())) or 0
-        order = [Product.position, Product.id]
+        return stmt
+
+    @staticmethod
+    def _store_order(image_first: bool) -> list:
+        order: list = [Product.position, Product.id]
         if image_first:
             order.insert(0, Product.image_url.is_(None))
-        items = self._db.scalars(stmt.order_by(*order).offset(offset).limit(limit)).all()
-        return list(items), total
+        return order
 
     def published_by_slug(self, slug: str) -> Product | None:
         return self._db.scalar(self._published().where(Product.slug == slug))
 
-    def published_summary(self) -> list[tuple[int, str | None, str | None]]:
-        """(category_id, subcategoría, foto) de cada producto publicado, en orden de catálogo."""
+    def published_summary(self) -> list[tuple[int, str | None, str | None, list[str]]]:
+        """(category_id, subcategoría, foto, tallas) de cada publicado, en orden de catálogo."""
         rows = self._db.execute(
-            select(Product.category_id, Product.subcategory, Product.image_url)
+            select(Product.category_id, Product.subcategory, Product.image_url, Product.sizes)
             .where(Product.deleted_at.is_(None), Product.status == "activo")
             .order_by(Product.position, Product.id)
         ).all()

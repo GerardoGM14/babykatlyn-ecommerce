@@ -22,7 +22,9 @@ def test_categories_with_subcategory_counts_and_photo(client: TestClient):
         "bebe-0-3", "nina-4-12", "ninos", "accesorios", "juguetes",
     ]  # fmt: skip
     bebe = categories[0]
-    assert set(bebe) == {"slug", "name", "shortName", "isClothing", "ageRange", "subcategories"}
+    assert set(bebe) == {
+        "slug", "name", "shortName", "isClothing", "ageRange", "subcategories", "ageFilters",
+    }  # fmt: skip
     assert bebe["ageRange"] == "0-3 años"
     assert sum(s["productCount"] for c in categories for s in c["subcategories"]) == 460
     juguetes = categories[-1]
