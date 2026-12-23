@@ -1,9 +1,12 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { UNAUTHORIZED_EVENT } from '@/shared/api/httpClient';
 import { authApi } from '../api/authApi';
 import type { AdminUser } from '../model/types';
 
 type SessionApi = {
   user: AdminUser | null;
+  /** true mientras se consulta al servidor si hay una sesión abierta (al cargar el panel). */
+  checking: boolean;
   login: (email: string, password: string) => Promise<AdminUser>;
   logout: () => Promise<void>;
 };
@@ -11,7 +14,25 @@ type SessionApi = {
 const SessionContext = createContext<SessionApi | null>(null);
 
 export function SessionProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<AdminUser | null>(() => authApi.current());
+  const [user, setUser] = useState<AdminUser | null>(null);
+  const [checking, setChecking] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    authApi
+      .current()
+      .catch(() => null) // sin conexión: se muestra el login y el error aparece al intentar entrar
+      .then((u) => !cancelled && setUser(u))
+      .finally(() => !cancelled && setChecking(false));
+
+    // Si la sesión vence mientras se usa el panel, cualquier 401 lleva de vuelta al login.
+    const onUnauthorized = () => setUser(null);
+    globalThis.addEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
+    return () => {
+      cancelled = true;
+      globalThis.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
+    };
+  }, []);
 
   const login = useCallback(async (email: string, password: string) => {
     const u = await authApi.login(email, password);
@@ -20,11 +41,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(async () => {
-    await authApi.logout();
-    setUser(null);
+    try {
+      await authApi.logout();
+    } finally {
+      setUser(null);
+    }
   }, []);
 
-  const value = useMemo(() => ({ user, login, logout }), [user, login, logout]);
+  const value = useMemo(() => ({ user, checking, login, logout }), [user, checking, login, logout]);
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
 

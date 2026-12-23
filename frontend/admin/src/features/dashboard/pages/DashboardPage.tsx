@@ -22,7 +22,10 @@ export function DashboardPage() {
   const [noPhoto, setNoPhoto] = useState<{ items: AdminProduct[]; total: number } | null>(null);
 
   useEffect(() => {
-    productsApi.withoutPhoto(5).then(setNoPhoto);
+    productsApi
+      .withoutPhoto(5)
+      .then(setNoPhoto)
+      .catch(() => setNoPhoto({ items: [], total: 0 }));
   }, []);
 
   return (

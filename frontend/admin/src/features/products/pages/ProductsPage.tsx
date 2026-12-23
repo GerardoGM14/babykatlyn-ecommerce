@@ -34,8 +34,11 @@ export function ProductsPage() {
   const { data, loading, error, reload } = useProducts({ page, pageSize: PAGE_SIZE, search, category, status });
 
   useEffect(() => {
-    productsApi.categories().then(setCategories);
-  }, []);
+    productsApi
+      .categories()
+      .then(setCategories)
+      .catch(() => toast({ title: 'No pudimos cargar las categorías', tone: 'error' }));
+  }, [toast]);
 
   function update(changes: Record<string, string | number | null>, resetPage = true) {
     setParams((prev) => {
@@ -54,9 +57,18 @@ export function ProductsPage() {
     if ((params.get('q') ?? '') !== search) update({ q: search });
   }, [search]); // solo al cambiar la búsqueda, no cuando cambian otros filtros
 
+  function showError(title: string, e: unknown) {
+    toast({ title, description: e instanceof Error ? e.message : undefined, tone: 'error' });
+  }
+
   async function toggleStatus(p: AdminProduct) {
     const next = p.status === 'activo' ? 'oculto' : 'activo';
-    await productsApi.setStatus(p.id, next);
+    try {
+      await productsApi.setStatus(p.id, next);
+    } catch (e) {
+      showError('No se pudo cambiar la visibilidad', e);
+      return;
+    }
     reload();
     toast({
       title: next === 'oculto' ? 'Producto oculto' : 'Producto visible',
@@ -66,7 +78,12 @@ export function ProductsPage() {
   }
 
   async function toggleExclusive(p: AdminProduct) {
-    await productsApi.setExclusive(p.id, !p.exclusive);
+    try {
+      await productsApi.setExclusive(p.id, !p.exclusive);
+    } catch (e) {
+      showError('No se pudo cambiar el producto', e);
+      return;
+    }
     reload();
     toast({
       title: p.exclusive ? 'Ya no es exclusivo' : 'Marcado como exclusivo',
@@ -88,12 +105,11 @@ export function ProductsPage() {
             : `${p.name}: ${money(updated.price)} (antes ${money(updated.compareAt ?? updated.price)}).`,
       });
     } catch (e) {
-      toast({ title: 'No se pudo guardar la rebaja', description: e instanceof Error ? e.message : undefined, tone: 'error' });
+      showError('No se pudo guardar la rebaja', e);
     }
   }
 
   async function remove(p: AdminProduct) {
-    const index = productsApi.indexOf(p.id);
     try {
       const removed = await productsApi.remove(p.id);
       reload();
@@ -103,14 +119,19 @@ export function ProductsPage() {
         action: {
           label: 'Deshacer',
           onClick: async () => {
-            await productsApi.restore(removed, index);
+            try {
+              await productsApi.restore(removed.id);
+            } catch (e) {
+              showError('No se pudo restaurar', e);
+              return;
+            }
             reload();
             toast({ title: 'Producto restaurado', description: removed.name });
           },
         },
       });
     } catch (e) {
-      toast({ title: 'No se pudo eliminar', description: e instanceof Error ? e.message : undefined, tone: 'error' });
+      showError('No se pudo eliminar', e);
     }
   }
 

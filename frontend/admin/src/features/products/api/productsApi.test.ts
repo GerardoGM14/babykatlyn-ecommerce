@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { jsonResponse, mockFetch } from '@/shared/api/testing';
 import type { ProductQuery } from '../model/types';
-import { productsApi } from './productsApi';
+import { productsApi, productsQueryString } from './productsApi';
 
 const query = (q: Partial<ProductQuery> = {}): ProductQuery => ({
   page: 1,
@@ -11,72 +12,77 @@ const query = (q: Partial<ProductQuery> = {}): ProductQuery => ({
   ...q,
 });
 
-describe('productsApi.list', () => {
-  it('pagina el catálogo', async () => {
-    const page = await productsApi.list(query());
-    expect(page.items).toHaveLength(10);
-    expect(page.total).toBeGreaterThan(400);
+afterEach(() => vi.unstubAllGlobals());
+
+describe('productsQueryString', () => {
+  it('solo envía los filtros activos', () => {
+    expect(productsQueryString(query())).toBe('pagina=1&por_pagina=10');
   });
 
-  it('busca sin importar tildes ni mayúsculas, también por código', async () => {
-    const byName = await productsApi.list(query({ search: 'CARDIGAN' }));
-    expect(byName.total).toBeGreaterThan(0);
-    const byCode = await productsApi.list(query({ search: 'vel003' }));
-    expect(byCode.items[0]?.code).toBe('VEL003');
+  it('traduce la consulta a los parámetros del backend', () => {
+    const qs = new URLSearchParams(
+      productsQueryString(query({ page: 3, search: '  cárdigan ', category: 'accesorios', status: 'sin-foto' })),
+    );
+    expect(Object.fromEntries(qs)).toEqual({
+      pagina: '3',
+      por_pagina: '10',
+      q: 'cárdigan',
+      categoria: 'accesorios',
+      estado: 'sin-foto',
+    });
+  });
+});
+
+describe('productsApi', () => {
+  function calls() {
+    return mockFetch(() => jsonResponse({}));
+  }
+
+  it('usa las rutas del backend para listar', async () => {
+    const fetchMock = calls();
+    await productsApi.list(query({ status: 'rebajados' }));
+    await productsApi.withoutPhoto(3);
+    await productsApi.categories();
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      '/api/v1/admin/productos?pagina=1&por_pagina=10&estado=rebajados',
+      '/api/v1/admin/productos/sin-foto?limite=3',
+      '/api/v1/admin/categorias',
+    ]);
   });
 
-  it('filtra por categoría y por productos sin foto', async () => {
-    const acc = await productsApi.list(query({ category: 'accesorios', pageSize: 500 }));
-    for (const p of acc.items) expect(p.categorySlug).toBe('accesorios');
-    const noPhoto = await productsApi.list(query({ status: 'sin-foto', pageSize: 500 }));
-    expect(noPhoto.total).toBeGreaterThan(0);
-    for (const p of noPhoto.items) expect(p.imageUrl).toBeNull();
+  it('envía cada cambio con su método y cuerpo', async () => {
+    const fetchMock = calls();
+    await productsApi.setStatus('vestido-tul', 'oculto');
+    await productsApi.setExclusive('vestido-tul', true);
+    await productsApi.setSalePrice('vestido-tul', 39.9);
+    await productsApi.setSalePrice('vestido-tul', null);
+    await productsApi.remove('vestido-tul');
+    await productsApi.restore('vestido-tul');
+
+    const sent = fetchMock.mock.calls.map(([url, init]) => [init.method, url.replace('/api/v1/admin/productos/', ''), init.body]);
+    expect(sent).toEqual([
+      ['PATCH', 'vestido-tul', '{"status":"oculto"}'],
+      ['PATCH', 'vestido-tul', '{"exclusive":true}'],
+      ['PUT', 'vestido-tul/rebaja', '{"salePrice":39.9}'],
+      ['PUT', 'vestido-tul/rebaja', '{"salePrice":null}'],
+      ['DELETE', 'vestido-tul', undefined],
+      ['POST', 'vestido-tul/restaurar', undefined],
+    ]);
   });
 
-  it('marca exclusivos y los encuentra con el filtro', async () => {
-    const [first] = (await productsApi.list(query())).items;
-    await productsApi.setExclusive(first!.id, true);
-    const exclusives = await productsApi.list(query({ status: 'exclusivos' }));
-    expect(exclusives.items.map((p) => p.id)).toContain(first!.id);
+  it('codifica el id en la URL', async () => {
+    const fetchMock = calls();
+    await productsApi.remove('a/b?c');
+    expect(fetchMock.mock.calls[0]![0]).toBe('/api/v1/admin/productos/a%2Fb%3Fc');
   });
 
-  it('oculta, elimina y restaura un producto en su misma posición', async () => {
-    const [, second] = (await productsApi.list(query())).items;
-    await productsApi.setStatus(second!.id, 'oculto');
-    expect((await productsApi.list(query({ status: 'ocultos' }))).items.map((p) => p.id)).toContain(second!.id);
-
-    const index = productsApi.indexOf(second!.id);
-    const removed = await productsApi.remove(second!.id);
-    expect(productsApi.indexOf(second!.id)).toBe(-1);
-    await productsApi.restore(removed, index);
-    expect(productsApi.indexOf(second!.id)).toBe(index);
-  });
-
-  it('rebaja el precio, lo encuentra en rebajados y lo restaura', async () => {
-    const [, , third] = (await productsApi.list(query())).items;
-    const original = third!.price;
-    const rebajado = await productsApi.setSalePrice(third!.id, original - 5);
-    expect(rebajado.price).toBe(original - 5);
-    expect(rebajado.compareAt).toBe(original);
-    expect((await productsApi.list(query({ status: 'rebajados', pageSize: 500 }))).items.map((p) => p.id)).toContain(third!.id);
-
-    // Cambiar la rebaja mantiene el precio original como referencia
-    expect((await productsApi.setSalePrice(third!.id, original - 8)).compareAt).toBe(original);
-
-    const restaurado = await productsApi.setSalePrice(third!.id, null);
-    expect(restaurado.price).toBe(original);
-    expect(restaurado.compareAt).toBeNull();
-  });
-
-  it('rechaza una rebaja que no baja el precio', async () => {
-    const [first] = (await productsApi.list(query())).items;
-    await expect(productsApi.setSalePrice(first!.id, first!.price)).rejects.toThrow('menor que');
-    await expect(productsApi.setSalePrice(first!.id, 0)).rejects.toThrow();
-  });
-
-  it('cuenta los productos sin foto para el resumen', async () => {
-    const { items, total } = await productsApi.withoutPhoto(3);
-    expect(items).toHaveLength(3);
-    expect(total).toBeGreaterThan(3);
+  it('muestra el mensaje del backend cuando rechaza la rebaja', async () => {
+    mockFetch(() =>
+      jsonResponse(
+        { error: { status: 422, code: 'validation_error', message: 'El precio rebajado debe ser mayor que 0 y menor que S/ 28.00.', reference: 'KTL-422-AAAA' } },
+        422,
+      ),
+    );
+    await expect(productsApi.setSalePrice('x', 30)).rejects.toThrow('menor que S/ 28.00');
   });
 });

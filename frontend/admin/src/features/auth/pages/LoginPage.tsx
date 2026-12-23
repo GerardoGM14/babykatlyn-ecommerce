@@ -3,11 +3,11 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { AlertIcon, EyeIcon, EyeOffIcon, Highlight, RetryIcon, buttonClasses } from '@bk/ui';
 import logo from '@/assets/logo.png';
 import { useToast } from '@/shared/ui/toast/ToastProvider';
-import { DEMO_USER } from '../api/authApi';
+import { SessionCheck } from '../components/RequireAuth';
 import { useSession } from '../hooks/SessionProvider';
 
 export function LoginPage() {
-  const { user, login } = useSession();
+  const { user, checking, login } = useSession();
   const { toast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -17,6 +17,7 @@ export function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  if (checking) return <SessionCheck />;
   if (user) return <Navigate to={from} replace />;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -102,7 +103,7 @@ export function LoginPage() {
 
           {import.meta.env.DEV && (
             <p className="rounded-2xl bg-osito px-4 py-3 text-[13px] text-cacao-suave">
-              Modo demo: entra con {DEMO_USER.email} / {DEMO_USER.password}.
+              Desarrollo: entra con ADMIN_EMAIL y ADMIN_PASSWORD de tu archivo .env.
             </p>
           )}
         </form>
