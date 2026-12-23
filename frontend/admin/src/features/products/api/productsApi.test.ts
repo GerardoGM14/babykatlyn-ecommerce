@@ -39,7 +39,7 @@ describe('productsApi', () => {
   }
 
   it('usa las rutas del backend para listar', async () => {
-    const fetchMock = calls();
+    const fetchMock = mockFetch((url) => jsonResponse(url.includes('categorias') ? [] : {}));
     await productsApi.list(query({ status: 'rebajados' }));
     await productsApi.withoutPhoto(3);
     await productsApi.categories();

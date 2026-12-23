@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRightIcon, BoxIcon, CheckIcon, FileSheetIcon, ImageIcon, ReceiptIcon, Skeleton } from '@bk/ui';
 import { useSession } from '@/features/auth/hooks/SessionProvider';
+import { ordersApi } from '@/features/orders/api/ordersApi';
 import { productsApi } from '@/features/products/api/productsApi';
 import { ProductThumb } from '@/features/products/components/ProductThumb';
 import type { AdminProduct } from '@/features/products/model/types';
@@ -20,17 +21,42 @@ const shortcuts: Array<{ to: string; title: string; text: string; icon: ReactNod
 export function DashboardPage() {
   const { user } = useSession();
   const [noPhoto, setNoPhoto] = useState<{ items: AdminProduct[]; total: number } | null>(null);
+  const [pending, setPending] = useState<number | null>(null);
 
   useEffect(() => {
     productsApi
       .withoutPhoto(5)
       .then(setNoPhoto)
       .catch(() => setNoPhoto({ items: [], total: 0 }));
+    ordersApi
+      .list({ status: 'nuevo', search: '', page: 1, pageSize: 1 })
+      .then((page) => setPending(page.counts.nuevo))
+      .catch(() => setPending(null));
   }, []);
 
   return (
     <>
       <PageHeader title={`Hola, ${user?.name ?? ''}`} description={`Hoy es ${today.format(new Date())}. ¿Qué quieres hacer?`} />
+
+      {pending !== null && pending > 0 && (
+        <Link
+          to="/pedidos?estado=nuevo"
+          className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-cacao px-5 py-4 text-crema transition-colors hover:bg-rosa-oscuro"
+        >
+          <span className="flex items-center gap-3">
+            <span className="grid size-11 place-items-center rounded-full bg-crema/15">
+              <ReceiptIcon />
+            </span>
+            <span>
+              <span className="block text-lg font-semibold">{pending === 1 ? '1 pedido por revisar' : `${pending} pedidos por revisar`}</span>
+              <span className="block text-sm text-rosa-logo">Revisa el voucher y confirma el pago.</span>
+            </span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
+            Ver pedidos <ArrowRightIcon size={16} />
+          </span>
+        </Link>
+      )}
 
       <ul className="mb-8 grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-4">
         {shortcuts.map((s) => (

@@ -1,5 +1,6 @@
 import { http } from '@/shared/api/httpClient';
-import type { AdminProduct, CategoryOption, Page, ProductQuery, ProductStatus } from '../model/types';
+import { categoriesApi } from '@/features/categories/api/categoriesApi';
+import type { AdminProduct, CategoryOption, Page, ProductInput, ProductQuery, ProductStatus } from '../model/types';
 
 /** Catálogo en el backend (/api/v1/admin/productos). Todas las rutas exigen sesión. */
 export function productsQueryString(q: ProductQuery): string {
@@ -23,8 +24,20 @@ export const productsApi = {
     return http.get(`/admin/productos/sin-foto?limite=${limit}`);
   },
 
-  categories(): Promise<CategoryOption[]> {
-    return http.get('/admin/categorias');
+  async categories(): Promise<CategoryOption[]> {
+    return (await categoriesApi.list()).map((c) => ({ slug: c.slug, name: c.shortName }));
+  },
+
+  get(id: string): Promise<AdminProduct> {
+    return http.get(productPath(id));
+  },
+
+  create(body: ProductInput): Promise<AdminProduct> {
+    return http.post('/admin/productos', body);
+  },
+
+  update(id: string, body: ProductInput): Promise<AdminProduct> {
+    return http.put(productPath(id), body);
   },
 
   setStatus(id: string, status: ProductStatus): Promise<AdminProduct> {

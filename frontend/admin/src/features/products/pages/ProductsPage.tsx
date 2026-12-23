@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { BoxIcon, FileSheetIcon, PlusIcon, buttonClasses } from '@bk/ui';
 import { money } from '@/shared/lib/money';
 import { useDebounced } from '@/shared/lib/useDebounced';
@@ -19,6 +19,7 @@ const STATUSES: StatusFilter[] = ['todos', 'activos', 'ocultos', 'exclusivos', '
 
 export function ProductsPage() {
   const { toast } = useToast();
+  const navigate = useNavigate();
   // Filtros y página en la URL: se pueden compartir y sobreviven a recargar.
   const [params, setParams] = useSearchParams();
   const page = Math.max(1, Number(params.get('pagina')) || 1);
@@ -142,7 +143,7 @@ export function ProductsPage() {
     <>
       <PageHeader
         title="Productos"
-        description="Catálogo importado de Canva. Marca los exclusivos (venta por serie), rebaja precios y completa las fotos que faltan."
+        description="Crea y edita productos, marca los exclusivos (venta por serie), rebaja precios y completa las fotos que faltan."
         actions={
           <>
             <Link to="/importar" className={buttonClasses({ variant: 'outline', size: 'sm' })}>
@@ -205,7 +206,7 @@ export function ProductsPage() {
             onToggleStatus={toggleStatus}
             onToggleExclusive={toggleExclusive}
             onDiscount={setDiscounting}
-            onEdit={(p) => toast({ title: 'Edición en camino', description: `Pronto podrás editar ${p.name}.`, tone: 'info' })}
+            onEdit={(p) => navigate(`/productos/${encodeURIComponent(p.id)}`)}
             onDelete={remove}
           />
           {data && data.total > 0 && (

@@ -34,3 +34,18 @@ export type ProductQuery = {
 export type Page<T> = { items: T[]; total: number };
 
 export type CategoryOption = { slug: string; name: string };
+
+/** Datos del formulario de producto (crear o editar). */
+export type ProductInput = {
+  name: string;
+  code: string | null;
+  categorySlug: string;
+  subcategory: string | null;
+  price: number;
+  compareAt: number | null;
+  sizes: string[];
+  material: string | null;
+  imageUrl: string | null;
+  exclusive: boolean;
+  status: ProductStatus;
+};
