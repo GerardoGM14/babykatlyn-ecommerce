@@ -1,0 +1,99 @@
+[
+ {
+  "slug": "bebe-0-3",
+  "name": "Prendas de bebé 0–3 años",
+  "shortName": "Bebé 0–3 años",
+  "ageRange": "0-3 años",
+  "isClothing": true,
+  "subcategories": [
+   "Vintage",
+   "Conjuntos jeans",
+   "Temáticas cumplemes",
+   "Rompers de verano",
+   "Vestidos elegantes",
+   "Vestidos de tul",
+   "Vestidos para bautizo",
+   "Vestidos coreanos",
+   "Prendas de verano",
+   "Casacas jeans",
+   "Overoles",
+   "Ropa de baño",
+   "Packs",
+   "Pantalones y short",
+   "Pijamas",
+   "Prendas invierno",
+   "Cárdigan y suéteres",
+   "Blusas y camisas",
+   "Navideños",
+   "Liquidación"
+  ]
+ },
+ {
+  "slug": "nina-4-12",
+  "name": "Prendas de niña 4–12 años",
+  "shortName": "Niña 4–12 años",
+  "ageRange": "4-12 años",
+  "isClothing": true,
+  "subcategories": [
+   "Vintage",
+   "Conjuntos jeans",
+   "Temáticas cumplemes",
+   "Rompers de verano",
+   "Vestidos elegantes",
+   "Vestidos de tul",
+   "Vestidos para bautizo",
+   "Vestidos coreanos",
+   "Prendas de verano",
+   "Casacas jeans",
+   "Overoles",
+   "Ropa de baño",
+   "Packs",
+   "Pantalones y short",
+   "Pijamas",
+   "Prendas invierno",
+   "Cárdigan y suéteres",
+   "Blusas y camisas",
+   "Navideños",
+   "Liquidación"
+  ]
+ },
+ {
+  "slug": "ninos",
+  "name": "Niños",
+  "shortName": "Niños",
+  "ageRange": null,
+  "isClothing": true,
+  "subcategories": [
+   "Pijamas",
+   "Conjuntos de invierno",
+   "Conjuntos de verano"
+  ]
+ },
+ {
+  "slug": "accesorios",
+  "name": "Accesorios",
+  "shortName": "Accesorios",
+  "ageRange": null,
+  "isClothing": false,
+  "subcategories": [
+   "Medias",
+   "Pantimedias",
+   "Sombreros y gorros",
+   "Zapatos",
+   "Coronas y vinchas",
+   "Decoración",
+   "Accesorios de cabello"
+  ]
+ },
+ {
+  "slug": "juguetes",
+  "name": "Juguetes",
+  "shortName": "Juguetes",
+  "ageRange": null,
+  "isClothing": false,
+  "subcategories": [
+   "Carros eléctricos",
+   "Juegos didácticos"
+  ]
+ }
+]

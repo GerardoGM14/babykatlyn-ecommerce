@@ -19,6 +19,18 @@ class AppError(Exception):
             self.message = message
 
 
+class UnauthorizedError(AppError):
+    status_code = 401
+    code = "unauthorized"
+    message = "Necesitas iniciar sesión."
+
+
+class InvalidDataError(AppError):
+    status_code = 422
+    code = "validation_error"
+    message = "Algunos datos no son válidos."
+
+
 class NotFoundError(AppError):
     status_code = 404
     code = "not_found"

@@ -17,6 +17,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url=f"{settings.api_prefix}/openapi.json",
         docs_url=f"{settings.api_prefix}/docs",
     )
+    app.state.settings = settings
 
     app.add_middleware(
         MaintenanceMiddleware,

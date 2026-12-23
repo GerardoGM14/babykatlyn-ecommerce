@@ -29,6 +29,10 @@ services:
       ENVIRONMENT: production
       MAINTENANCE_MODE: ${MAINTENANCE_MODE:-false}
       CORS_ORIGINS: '["${PUBLIC_SITE_URL}"]'
+      # Cuenta del panel: se crea en el primer arranque si aún no hay usuarios.
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-Administradora}
     depends_on:
       db:
         condition: service_healthy
