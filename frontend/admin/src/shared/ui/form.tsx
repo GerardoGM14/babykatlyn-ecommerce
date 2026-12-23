@@ -1,4 +1,4 @@
-import { useId, useState, type InputHTMLAttributes, type KeyboardEvent, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { useId, useState, type InputHTMLAttributes, type KeyboardEvent, type ReactNode, type TextareaHTMLAttributes } from 'react';
 import { CloseIcon, cn } from '@bk/ui';
 
 /** Campo de texto de la marca: alto cómodo para el dedo, borde rosado al enfocar o con error. */
@@ -40,14 +40,6 @@ export function TextInput({ className, ...props }: InputHTMLAttributes<HTMLInput
 
 export function TextArea({ className, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return <textarea rows={4} {...props} className={cn(inputClass, 'h-auto min-h-28 py-3 leading-relaxed', className)} />;
-}
-
-export function Select({ className, children, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
-  return (
-    <select {...props} className={cn(inputClass, 'pr-10', className)}>
-      {children}
-    </select>
-  );
 }
 
 /** Interruptor sí/no con texto. */

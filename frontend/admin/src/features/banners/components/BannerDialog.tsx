@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { buttonClasses } from '@bk/ui';
+import { Select, buttonClasses } from '@bk/ui';
 import { Dialog } from '@/shared/ui/Dialog';
-import { Field, Select, Switch, TextInput } from '@/shared/ui/form';
+import { Field, Switch, TextInput } from '@/shared/ui/form';
 import { ImageUpload } from '@/shared/ui/ImageUpload';
 import type { Banner, BannerInput } from '../model/types';
 import { BannerPreview } from './BannerPreview';
@@ -18,7 +18,7 @@ const EMPTY: BannerInput = {
   active: true,
 };
 
-const POSITIONS = [
+const POSITIONS: Array<{ value: string; label: string }> = [
   { value: 'center', label: 'Centro' },
   { value: 'center 25%', label: 'Arriba' },
   { value: 'center 75%', label: 'Abajo' },
@@ -90,14 +90,12 @@ export function BannerDialog({ banner, onClose, onSave }: Props) {
             <ImageUpload value={form.imageUrl || null} onChange={(url) => set('imageUrl', url ?? '')} folder="banners" aspect="16 / 10" objectPosition={form.imagePosition} label="Foto del banner" />
             <Field label="Encuadre" hint="Qué parte de la foto se ve primero.">
               {(a) => (
-                <Select {...a} value={form.imagePosition} onChange={(e) => set('imagePosition', e.target.value)}>
-                  {!positionKnown && <option value={form.imagePosition}>Personalizado ({form.imagePosition})</option>}
-                  {POSITIONS.map((p) => (
-                    <option key={p.value} value={p.value}>
-                      {p.label}
-                    </option>
-                  ))}
-                </Select>
+                <Select
+                  {...a}
+                  value={form.imagePosition}
+                  onChange={(v) => set('imagePosition', v)}
+                  options={[...(positionKnown ? [] : [{ value: form.imagePosition, label: `Personalizado (${form.imagePosition})` }]), ...POSITIONS]}
+                />
               )}
             </Field>
           </div>

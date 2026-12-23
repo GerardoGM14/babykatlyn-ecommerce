@@ -3,4 +3,5 @@ export { Button, ArrowBubble, buttonClasses, type ButtonVariant, type ButtonSize
 export { Skeleton } from './components/Skeleton';
 export { Highlight } from './components/Highlight';
 export { Sticker } from './components/Sticker';
+export { Select, type SelectOption } from './components/Select';
 export * from './icons';

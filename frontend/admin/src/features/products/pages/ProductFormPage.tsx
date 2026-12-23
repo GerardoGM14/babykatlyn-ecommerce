@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { BoxIcon, buttonClasses } from '@bk/ui';
+import { BoxIcon, Select, buttonClasses } from '@bk/ui';
 import { categoriesApi } from '@/features/categories/api/categoriesApi';
 import type { AdminCategory } from '@/features/categories/model/types';
 import { ApiError } from '@/shared/api/apiError';
 import { money } from '@/shared/lib/money';
 import { EmptyState } from '@/shared/ui/EmptyState';
-import { ChipsInput, Field, FormSection, Select, Switch, TextInput, parseMoney } from '@/shared/ui/form';
+import { ChipsInput, Field, FormSection, Switch, TextInput, parseMoney } from '@/shared/ui/form';
 import { ImageUpload } from '@/shared/ui/ImageUpload';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { useToast } from '@/shared/ui/toast/ToastProvider';
@@ -235,29 +235,23 @@ export function ProductFormPage() {
                     {...a}
                     value={form.categorySlug}
                     disabled={loading}
-                    onChange={(e) => {
-                      set('categorySlug', e.target.value);
+                    options={categories.map((c) => ({ value: c.slug, label: c.shortName }))}
+                    onChange={(v) => {
+                      set('categorySlug', v);
                       set('subcategory', '');
                     }}
-                  >
-                    {categories.map((c) => (
-                      <option key={c.slug} value={c.slug}>
-                        {c.shortName}
-                      </option>
-                    ))}
-                  </Select>
+                  />
                 )}
               </Field>
               <Field label="Subcategoría" optional error={errors.subcategory}>
                 {(a) => (
-                  <Select {...a} value={form.subcategory} onChange={(e) => set('subcategory', e.target.value)} disabled={loading || subcategories.length === 0}>
-                    <option value="">Sin subcategoría</option>
-                    {subcategories.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </Select>
+                  <Select
+                    {...a}
+                    value={form.subcategory}
+                    onChange={(v) => set('subcategory', v)}
+                    disabled={loading || subcategories.length === 0}
+                    options={[{ value: '', label: 'Sin subcategoría' }, ...subcategories.map((s) => ({ value: s, label: s }))]}
+                  />
                 )}
               </Field>
             </div>

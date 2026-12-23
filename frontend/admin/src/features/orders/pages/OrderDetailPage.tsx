@@ -1,11 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeftIcon, ExternalIcon, ReceiptIcon, Skeleton, WhatsAppIcon, buttonClasses } from '@bk/ui';
+import { ArrowLeftIcon, ExternalIcon, ReceiptIcon, Select, Skeleton, WhatsAppIcon, buttonClasses } from '@bk/ui';
 import { ProductThumb } from '@/features/products/components/ProductThumb';
 import { ApiError } from '@/shared/api/apiError';
 import { money } from '@/shared/lib/money';
 import { EmptyState } from '@/shared/ui/EmptyState';
-import { Field, Select, TextArea } from '@/shared/ui/form';
+import { Field, TextArea } from '@/shared/ui/form';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { useToast } from '@/shared/ui/toast/ToastProvider';
 import { ordersApi } from '../api/ordersApi';
@@ -208,13 +208,13 @@ export function OrderDetailPage() {
             <div className="flex flex-col gap-4">
               <Field label="Estado">
                 {(a) => (
-                  <Select {...a} value={order.status} disabled={saving} onChange={(e) => void save({ status: e.target.value as OrderStatus }, 'Estado actualizado')}>
-                    {ORDER_STATUSES.map((s) => (
-                      <option key={s} value={s}>
-                        {STATUS_LABELS[s]}
-                      </option>
-                    ))}
-                  </Select>
+                  <Select
+                    {...a}
+                    value={order.status}
+                    disabled={saving}
+                    onChange={(v) => void save({ status: v }, 'Estado actualizado')}
+                    options={ORDER_STATUSES.map((s) => ({ value: s, label: STATUS_LABELS[s] }))}
+                  />
                 )}
               </Field>
               <Field label="Nota interna" optional hint="Solo la ves tú (p. ej. número de operación de Yape).">

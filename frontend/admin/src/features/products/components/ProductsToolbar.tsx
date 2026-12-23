@@ -1,4 +1,4 @@
-import { SearchIcon } from '@bk/ui';
+import { SearchIcon, Select, type SelectOption } from '@bk/ui';
 import type { CategoryOption, StatusFilter } from '../model/types';
 
 type Props = {
@@ -10,6 +10,15 @@ type Props = {
   status: StatusFilter;
   onStatus: (v: StatusFilter) => void;
 };
+
+const STATUS_OPTIONS: SelectOption<StatusFilter>[] = [
+  { value: 'todos', label: 'Todos' },
+  { value: 'activos', label: 'Visibles en la tienda' },
+  { value: 'ocultos', label: 'Ocultos' },
+  { value: 'exclusivos', label: 'Exclusivos' },
+  { value: 'rebajados', label: 'Rebajados' },
+  { value: 'sin-foto', label: 'Sin foto' },
+];
 
 const field =
   'h-11 rounded-full border-[1.5px] border-linea bg-white px-4 text-[14.5px] text-cacao focus:border-rosa focus:outline-none';
@@ -28,28 +37,22 @@ export function ProductsToolbar({ search, onSearch, category, categories, onCate
           className={`${field} w-full pl-11 placeholder:text-cacao-suave`}
         />
       </label>
-      <label>
-        <span className="sr-only">Categoría</span>
-        <select value={category} onChange={(e) => onCategory(e.target.value)} className={`${field} pr-9`}>
-          <option value="">Todas las categorías</option>
-          {categories.map((c) => (
-            <option key={c.slug} value={c.slug}>
-              {c.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label>
-        <span className="sr-only">Estado</span>
-        <select value={status} onChange={(e) => onStatus(e.target.value as StatusFilter)} className={`${field} pr-9`}>
-          <option value="todos">Todos</option>
-          <option value="activos">Visibles en la tienda</option>
-          <option value="ocultos">Ocultos</option>
-          <option value="exclusivos">Exclusivos</option>
-          <option value="rebajados">Rebajados</option>
-          <option value="sin-foto">Sin foto</option>
-        </select>
-      </label>
+      <Select
+        variant="pill"
+        aria-label="Categoría"
+        value={category}
+        onChange={onCategory}
+        options={[{ value: '', label: 'Todas las categorías' }, ...categories.map((c) => ({ value: c.slug, label: c.name }))]}
+        className="min-w-[200px] flex-[1_1_200px] sm:flex-none"
+      />
+      <Select
+        variant="pill"
+        aria-label="Estado"
+        value={status}
+        onChange={onStatus}
+        options={STATUS_OPTIONS}
+        className="min-w-[200px] flex-[1_1_200px] sm:flex-none"
+      />
     </div>
   );
 }

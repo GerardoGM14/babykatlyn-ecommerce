@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { BagIcon, CameraIcon, CheckIcon, CloseIcon, LockIcon, RetryIcon, cn } from '@bk/ui';
+import { BagIcon, CameraIcon, CheckIcon, CloseIcon, LockIcon, RetryIcon, Select, cn } from '@bk/ui';
 import { bag, MAX_QUANTITY, type BagItem } from '@/features/bag/model/bagStore';
 import { money, shortMoney } from '@/shared/lib/money';
 import { placeOrder } from '../api/ordersApi';
@@ -289,11 +289,7 @@ export function BagCheckout({ settings }: { settings: CheckoutSettings }) {
                   </Field>
                   <Field label="Agencia" error={errors.carrier}>
                     {(a) => (
-                      <select {...a} className={`${input} pr-10`} value={form.carrier} onChange={(e) => set('carrier', e.target.value)}>
-                        {settings.provinceCarriers.map((c) => (
-                          <option key={c}>{c}</option>
-                        ))}
-                      </select>
+                      <Select {...a} value={form.carrier} onChange={(v) => set('carrier', v)} options={settings.provinceCarriers.map((c) => ({ value: c, label: c }))} />
                     )}
                   </Field>
                   <Field label="DNI" error={errors.document}>
