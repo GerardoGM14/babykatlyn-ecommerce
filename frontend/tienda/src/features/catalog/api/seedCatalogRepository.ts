@@ -1,21 +1,6 @@
 import { categorias, productos, slugify, type SeedProduct } from '@bk/seed';
-import type { Category, Product, ProductPage } from '../model/types';
-
-export type ProductFilter = {
-  categorySlug?: string;
-  subcategorySlug?: string;
-  page?: number;
-  pageSize?: number;
-  /** Primero los que tienen foto (para la portada). */
-  withImageFirst?: boolean;
-};
-
-/** Acceso a datos del catálogo. Los componentes nunca leen los datos directamente. */
-export interface CatalogRepository {
-  listCategories(): Promise<Category[]>;
-  listProducts(filter: ProductFilter): Promise<ProductPage>;
-  findBySlug(slug: string): Promise<Product | null>;
-}
+import type { Product } from '../model/types';
+import type { CatalogRepository } from './catalogRepository';
 
 function toProduct(p: SeedProduct): Product {
   const category = categorias.find((c) => c.slug === p.category);
@@ -41,17 +26,17 @@ function toProduct(p: SeedProduct): Product {
 const all = productos.map(toProduct);
 
 /**
- * Catálogo inicial importado de Canva (@bk/seed).
- * TODO(catálogo): reemplazar por la API (GET {API_URL}/catalogo/...) cuando exista el backend.
+ * Catálogo de @bk/seed en memoria, con el mismo comportamiento que la API.
+ * Solo para pruebas: la tienda lee el catálogo del backend (catalogRepository).
  */
-const seedCatalogRepository: CatalogRepository = {
+export const seedCatalogRepository: CatalogRepository = {
   async listCategories() {
-    await devLatency();
     return categorias.map((c) => ({
       slug: c.slug,
       name: c.name,
       shortName: c.shortName,
       isClothing: c.isClothing,
+      ageRange: c.ageRange,
       subcategories: c.subcategories.map((name) => {
         const items = all.filter((p) => p.categorySlug === c.slug && p.subcategory === name);
         return {
@@ -65,7 +50,6 @@ const seedCatalogRepository: CatalogRepository = {
   },
 
   async listProducts({ categorySlug, subcategorySlug, page = 1, pageSize = 24, withImageFirst = false }) {
-    await devLatency();
     let items = all.filter(
       (p) =>
         (!categorySlug || p.categorySlug === categorySlug) &&
@@ -77,15 +61,6 @@ const seedCatalogRepository: CatalogRepository = {
   },
 
   async findBySlug(slug) {
-    await devLatency(300);
     return all.find((p) => p.slug === slug) ?? null;
   },
 };
-
-/** En desarrollo simula la latencia de la API para ver los skeletons. En producción no espera. */
-function devLatency(ms = 600): Promise<void> {
-  const simulate = import.meta.env.DEV && import.meta.env.MODE !== 'test';
-  return simulate ? new Promise((resolve) => setTimeout(resolve, ms)) : Promise.resolve();
-}
-
-export const catalogRepository: CatalogRepository = seedCatalogRepository;

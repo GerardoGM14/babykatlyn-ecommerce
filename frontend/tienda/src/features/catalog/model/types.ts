@@ -4,6 +4,8 @@ export type Category = {
   name: string;
   shortName: string;
   isClothing: boolean;
+  /** Rango de edad que se muestra sobre la foto ("0-3 años"); null si no aplica. */
+  ageRange: string | null;
   subcategories: Subcategory[];
 };
 

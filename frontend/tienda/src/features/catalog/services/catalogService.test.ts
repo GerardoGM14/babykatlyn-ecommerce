@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { catalogService } from './catalogService';
+import { seedCatalogRepository } from '../api/seedCatalogRepository';
+import { createCatalogService } from './catalogService';
+
+// Mismas reglas que con la API, sobre el catálogo de @bk/seed en memoria.
+const catalogService = createCatalogService(seedCatalogRepository);
 
 describe('catalogService', () => {
   it('el menú solo muestra categorías con productos', async () => {

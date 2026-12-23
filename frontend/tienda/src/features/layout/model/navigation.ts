@@ -1,28 +1,31 @@
-import { categorias, productos, slugify } from '@bk/seed';
+import type { Category } from '@/features/catalog/model/types';
 
 export type NavLink = { label: string; href: string };
 export type NavCategory = NavLink & { subcategories: NavLink[] };
 
 /**
- * Menú desde las categorías de la dueña. Se muestran todas (también las que aún no tienen productos,
+ * Menú desde las categorías del catálogo (API). Se muestran todas (también las que aún no tienen productos,
  * como Juguetes); dentro de cada una, las subcategorías con productos, o todas si la categoría está vacía.
- * TODO(catálogo): leerlo de la API cuando exista el backend.
  */
-export const navCategories: NavCategory[] = categorias.map((c) => {
-  const withProducts = c.subcategories.filter((s) => productos.some((p) => p.category === c.slug && p.subcategory === s));
-  const subs = withProducts.length > 0 ? withProducts : c.subcategories;
-  return {
-    label: c.shortName,
-    href: `/categoria/${c.slug}`,
-    subcategories: subs.map((s) => ({ label: s, href: `/categoria/${c.slug}/${slugify(s)}` })),
-  };
-});
+export function buildNavCategories(categories: Category[]): NavCategory[] {
+  return categories.map((c) => {
+    const withProducts = c.subcategories.filter((s) => s.productCount > 0);
+    const subs = withProducts.length > 0 ? withProducts : c.subcategories;
+    return {
+      label: c.shortName,
+      href: `/categoria/${c.slug}`,
+      subcategories: subs.map((s) => ({ label: s.name, href: `/categoria/${c.slug}/${s.slug}` })),
+    };
+  });
+}
 
-export const mainNav: NavLink[] = [
-  { label: 'Inicio', href: '/' },
-  ...navCategories.map(({ label, href }) => ({ label, href })),
-  { label: 'Cómo comprar', href: '/#como-comprar' },
-];
+export function buildMainNav(navCategories: NavCategory[]): NavLink[] {
+  return [
+    { label: 'Inicio', href: '/' },
+    ...navCategories.map(({ label, href }) => ({ label, href })),
+    { label: 'Cómo comprar', href: '/#como-comprar' },
+  ];
+}
 
 export const legalNav: NavLink[] = [
   { label: 'Términos y condiciones', href: '/terminos' },

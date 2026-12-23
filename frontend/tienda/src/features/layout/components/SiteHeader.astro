@@ -1,7 +1,8 @@
 ---
 import { BagButton } from '@/features/bag/components/BagButton';
 import { config } from '@/shared/config';
-import { mainNav, navCategories } from '../model/navigation';
+import { catalogRepository } from '@/features/catalog/api/catalogRepository';
+import { buildMainNav, buildNavCategories } from '../model/navigation';
 import { MenuDrawer } from './MenuDrawer';
 
 type Props = {
@@ -9,6 +10,9 @@ type Props = {
   showNav?: boolean;
 };
 const { showNav = true } = Astro.props;
+// Las páginas de error también usan este header: si la API no responde, el menú queda sin categorías.
+const navCategories = buildNavCategories(await catalogRepository.listCategories().catch(() => []));
+const mainNav = buildMainNav(navCategories);
 // Marca la categoría actual: /categoria/bebe-0-3/vestidos-de-tul → /categoria/bebe-0-3
 const path = Astro.url.pathname;
 const active = mainNav.find((l) => l.href !== '/' && path.startsWith(l.href))?.href ?? (path === '/' ? '/' : '');

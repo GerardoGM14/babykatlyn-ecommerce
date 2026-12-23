@@ -1,4 +1,5 @@
 ---
+import { catalogRepository } from '@/features/catalog/api/catalogRepository';
 import CategoryCircles from '@/features/catalog/components/CategoryCircles.astro';
 import CategoryCirclesSkeleton from '@/features/catalog/components/CategoryCirclesSkeleton.astro';
 import ForYou from '@/features/catalog/components/ForYou.astro';
@@ -9,6 +10,10 @@ import { HeroCarousel } from '@/features/home/components/HeroCarousel';
 import StoreMap from '@/features/home/components/StoreMap.astro';
 import { heroSlides } from '@/features/home/model/heroSlides';
 import StoreLayout from '@/layouts/StoreLayout.astro';
+
+// El catálogo de la portada llega en islas aparte; esta consulta (en caché para el menú) hace que,
+// si la API está en mantenimiento, el middleware muestre /mantenimiento en lugar de una portada vacía.
+await catalogRepository.listCategories();
 ---
 <StoreLayout>
   <HeroCarousel client:load slides={heroSlides} />

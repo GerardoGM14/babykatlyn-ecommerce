@@ -1,8 +1,8 @@
-import { catalogRepository } from '../api/catalogRepository';
+import { catalogRepository as apiCatalogRepository, type CatalogRepository } from '../api/catalogRepository';
 import type { Category, CategoryShortcut, Product, ProductPage } from '../model/types';
 
 /** Casos de uso del catálogo para las páginas. */
-export const catalogService = {
+export const createCatalogService = (catalogRepository: CatalogRepository) => ({
   /** Solo categorías con productos (Juguetes aparecerá cuando tenga). */
   async menuCategories(): Promise<Category[]> {
     const cats = await catalogRepository.listCategories();
@@ -64,4 +64,6 @@ export const catalogService = {
     const others = page.items.filter((p) => p.slug !== product.slug && p.subcategory !== product.subcategory);
     return [...same, ...others].slice(0, limit);
   },
-};
+});
+
+export const catalogService = createCatalogService(apiCatalogRepository);

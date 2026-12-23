@@ -1,7 +1,11 @@
 import { categorias, slugify } from '@bk/seed';
 import { describe, expect, it } from 'vitest';
+import { seedCatalogRepository } from '@/features/catalog/api/seedCatalogRepository';
 import { heroSlides } from '@/features/home/model/heroSlides';
-import { mainNav, navCategories } from './navigation';
+import { buildMainNav, buildNavCategories } from './navigation';
+
+const navCategories = buildNavCategories(await seedCatalogRepository.listCategories());
+const mainNav = buildMainNav(navCategories);
 
 describe('navCategories', () => {
   it('muestra todas las categorías de la dueña, también las que aún no tienen productos', () => {
@@ -11,6 +15,7 @@ describe('navCategories', () => {
   it('una categoría vacía (Juguetes) lista igual sus subcategorías', () => {
     const juguetes = navCategories.find((c) => c.href === '/categoria/juguetes');
     expect(juguetes?.subcategories.map((s) => s.label)).toEqual(['Carros eléctricos', 'Juegos didácticos']);
+    expect(juguetes?.subcategories[0]?.href).toBe('/categoria/juguetes/carros-electricos');
   });
 
   it('las categorías con productos solo listan subcategorías con productos', () => {
@@ -23,6 +28,10 @@ describe('navCategories', () => {
   it('el menú principal empieza en Inicio y termina en Cómo comprar', () => {
     expect(mainNav[0]).toEqual({ label: 'Inicio', href: '/' });
     expect(mainNav.at(-1)?.href).toBe('/#como-comprar');
+  });
+
+  it('sin categorías (API caída) el menú solo tiene Inicio y Cómo comprar', () => {
+    expect(buildMainNav(buildNavCategories([])).map((l) => l.href)).toEqual(['/', '/#como-comprar']);
   });
 });
 
