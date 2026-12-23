@@ -18,7 +18,9 @@ export function ProductCard({ product, isFavorite, onToggleFavorite, onAdd, eage
   const needsSize = product.sizes.length > 1;
 
   return (
-    <article className={cn('flex flex-col gap-2.5', !product.inStock && 'opacity-60')}>
+    // h-full + mt-auto en el precio: en una fila, todos los precios quedan a la misma altura
+    // aunque los nombres ocupen distinto número de líneas.
+    <article className={cn('flex h-full flex-col gap-2.5', !product.inStock && 'opacity-60')}>
       <div className="relative aspect-square overflow-hidden rounded-2xl bg-rosa-logo">
         <a href={href} tabIndex={-1} aria-hidden="true" className="block size-full">
           <ProductImage src={product.imageUrl} alt="" eager={eager} className="transition-transform duration-500 hover:scale-[1.03]" />
@@ -58,7 +60,7 @@ export function ProductCard({ product, isFavorite, onToggleFavorite, onAdd, eage
         )}
       </div>
 
-      <div className="flex items-end justify-between gap-2">
+      <div className="mt-auto flex items-end justify-between gap-2">
         <span className="flex flex-wrap items-baseline gap-x-2">
           <span className={cn('text-[16.5px] font-semibold whitespace-nowrap', price.onSale ? 'text-rosa' : 'text-cacao')}>
             {price.main}
