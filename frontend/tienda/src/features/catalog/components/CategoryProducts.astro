@@ -3,17 +3,25 @@
 import { catalogService } from '../services/catalogService';
 import { ProductGrid } from './ProductGrid';
 
-type Props = { categorySlug: string; subcategorySlug?: string; page: number; basePath: string };
-const { categorySlug, subcategorySlug, page, basePath } = Astro.props;
+type Props = { categorySlug: string; subcategorySlug?: string; ageSlug?: string; page: number; basePath: string };
+const { categorySlug, subcategorySlug, ageSlug, page, basePath } = Astro.props;
 
-const result = await catalogService.products(categorySlug, subcategorySlug, page);
+const result = await catalogService.products(categorySlug, subcategorySlug, page, ageSlug);
 const pages = Math.max(1, Math.ceil(result.total / result.pageSize));
 const from = result.total === 0 ? 0 : (page - 1) * result.pageSize + 1;
 const to = Math.min(page * result.pageSize, result.total);
-const pageHref = (p: number) => (p === 1 ? basePath : `${basePath}?pagina=${p}`);
+const pageHref = (p: number) => {
+  const params = new URLSearchParams();
+  if (ageSlug) params.set('edad', ageSlug);
+  if (p > 1) params.set('pagina', String(p));
+  const qs = params.toString();
+  return qs ? `${basePath}?${qs}` : basePath;
+};
 ---
 {result.items.length === 0 ? (
-  <p class="rounded-3xl bg-rosa-niebla px-6 py-12 text-center text-cacao-suave">Pronto tendremos productos en esta sección.</p>
+  <p class="rounded-3xl bg-rosa-niebla px-6 py-12 text-center text-cacao-suave">
+    {ageSlug ? 'No hay prendas para esa edad en esta sección. Prueba con otra edad o con «Todas».' : 'Pronto tendremos productos en esta sección.'}
+  </p>
 ) : (
   <>
     <ProductGrid client:visible products={result.items} />

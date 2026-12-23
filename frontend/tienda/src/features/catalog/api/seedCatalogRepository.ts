@@ -37,6 +37,8 @@ export const seedCatalogRepository: CatalogRepository = {
       shortName: c.shortName,
       isClothing: c.isClothing,
       ageRange: c.ageRange,
+      // El filtro por edad lo resuelve la API; en este catálogo de prueba no aplica.
+      ageFilters: [],
       subcategories: c.subcategories.map((name) => {
         const items = all.filter((p) => p.categorySlug === c.slug && p.subcategory === name);
         return {

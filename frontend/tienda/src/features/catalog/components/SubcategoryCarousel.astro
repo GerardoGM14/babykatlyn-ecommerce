@@ -1,0 +1,55 @@
+---
+import type { Category, Subcategory } from '../model/types';
+
+/**
+ * Subcategorías como tarjetas cuadradas con foto, deslizables en el celular.
+ * Al cambiar de subcategoría se conserva la edad elegida.
+ */
+type Props = { category: Category; items: Subcategory[]; current?: string; ageSlug?: string };
+const { category, items, current, ageSlug } = Astro.props;
+const withAge = (href: string) => (ageSlug ? `${href}?edad=${ageSlug}` : href);
+const cover = items.find((s) => s.imageUrl)?.imageUrl ?? null;
+const cards = [
+  { key: 'todo', name: 'Todo', href: withAge(`/categoria/${category.slug}`), imageUrl: cover, count: null as number | null, active: !current },
+  ...items.map((s) => ({
+    key: s.slug,
+    name: s.name,
+    href: withAge(`/categoria/${category.slug}/${s.slug}`),
+    imageUrl: s.imageUrl,
+    count: s.productCount > 0 ? s.productCount : null,
+    active: current === s.slug,
+  })),
+];
+---
+<nav aria-label="Subcategorías" class="no-scrollbar -mx-4 mb-5 snap-x snap-mandatory overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:scroll-px-0 sm:px-0">
+  <ul class="flex w-max gap-3 pb-1">
+    {cards.map((c) => (
+      <li class="w-[116px] shrink-0 snap-start sm:w-[136px]">
+        <a
+          href={c.href}
+          aria-current={c.active ? 'page' : undefined}
+          class:list={[
+            'group flex h-full flex-col overflow-hidden rounded-2xl border-[1.5px] bg-white transition-colors',
+            c.active ? 'border-cacao' : 'border-linea hover:border-rosa-corazon',
+          ]}
+        >
+          <span class="relative block aspect-square overflow-hidden bg-rosa-logo">
+            {c.imageUrl ? (
+              <img src={c.imageUrl} alt="" width="136" height="136" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+            ) : (
+              <span class="grid size-full place-items-center text-rosa" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"></path></svg>
+              </span>
+            )}
+            {c.count !== null && (
+              <span class="absolute right-1.5 bottom-1.5 rounded-full bg-crema/90 px-2 py-0.5 text-[11px] font-semibold text-cacao">{c.count}</span>
+            )}
+          </span>
+          <span class:list={['flex min-h-12 flex-1 items-center justify-center px-2 py-2 text-center text-[13px] leading-tight font-semibold', c.active ? 'bg-cacao text-crema' : 'text-cacao']}>
+            {c.name}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

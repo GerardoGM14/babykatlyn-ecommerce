@@ -27,8 +27,8 @@ export const createCatalogService = (catalogRepository: CatalogRepository) => ({
     return catalogRepository.listCategories().then((cats) => cats.find((c) => c.slug === slug));
   },
 
-  products(categorySlug: string, subcategorySlug: string | undefined, page: number): Promise<ProductPage> {
-    return catalogRepository.listProducts({ categorySlug, subcategorySlug, page, pageSize: 24, withImageFirst: true });
+  products(categorySlug: string, subcategorySlug: string | undefined, page: number, ageSlug?: string): Promise<ProductPage> {
+    return catalogRepository.listProducts({ categorySlug, subcategorySlug, page, pageSize: 24, withImageFirst: true, ageSlug });
   },
 
   product(slug: string): Promise<Product | null> {

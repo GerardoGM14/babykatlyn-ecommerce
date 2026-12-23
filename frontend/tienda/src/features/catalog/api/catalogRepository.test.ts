@@ -31,10 +31,10 @@ function setup(handler: (url: string) => Response | Promise<Response>) {
 describe('catalogRepository (API)', () => {
   it('traduce el filtro a los parámetros del backend', async () => {
     const { repo, fetchFn } = setup(() => json({ items: [], total: 0, page: 2, pageSize: 12 }));
-    await repo.listProducts({ categorySlug: 'accesorios', subcategorySlug: 'medias', page: 2, pageSize: 12, withImageFirst: true });
+    await repo.listProducts({ categorySlug: 'accesorios', subcategorySlug: 'medias', page: 2, pageSize: 12, withImageFirst: true, ageSlug: '6-9-meses' });
     await repo.listProducts({});
     expect(fetchFn.mock.calls.map(([url]) => String(url))).toEqual([
-      'http://api/v1/catalogo/productos?pagina=2&por_pagina=12&categoria=accesorios&subcategoria=medias&foto_primero=true',
+      'http://api/v1/catalogo/productos?pagina=2&por_pagina=12&categoria=accesorios&subcategoria=medias&foto_primero=true&edad=6-9-meses',
       'http://api/v1/catalogo/productos?pagina=1&por_pagina=24',
     ]);
   });

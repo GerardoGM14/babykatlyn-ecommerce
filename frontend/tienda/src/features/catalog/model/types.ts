@@ -7,7 +7,11 @@ export type Category = {
   /** Rango de edad que se muestra sobre la foto ("0-3 años"); null si no aplica. */
   ageRange: string | null;
   subcategories: Subcategory[];
+  /** Filtros por edad ("6 - 9 meses", "5 años") con cuántos productos tienen. Vacío si no aplica. */
+  ageFilters: AgeFilter[];
 };
+
+export type AgeFilter = { slug: string; label: string; productCount: number };
 
 export type Subcategory = {
   slug: string;

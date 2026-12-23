@@ -8,6 +8,8 @@ export type ProductFilter = {
   pageSize?: number;
   /** Primero los que tienen foto (para la portada). */
   withImageFirst?: boolean;
+  /** Slug de un filtro de edad de la categoría ("6-9-meses"). */
+  ageSlug?: string;
 };
 
 /** Acceso a datos del catálogo. Los componentes nunca leen los datos directamente. */
@@ -67,11 +69,12 @@ export function createApiCatalogRepository(
       return categoriesCache.value;
     },
 
-    async listProducts({ categorySlug, subcategorySlug, page = 1, pageSize = 24, withImageFirst = false }) {
+    async listProducts({ categorySlug, subcategorySlug, page = 1, pageSize = 24, withImageFirst = false, ageSlug }) {
       const params = new URLSearchParams({ pagina: String(page), por_pagina: String(pageSize) });
       if (categorySlug) params.set('categoria', categorySlug);
       if (subcategorySlug) params.set('subcategoria', subcategorySlug);
       if (withImageFirst) params.set('foto_primero', 'true');
+      if (ageSlug) params.set('edad', ageSlug);
       const result = await get<ApiProductPage>(`/catalogo/productos?${params}`);
       return { ...result, items: result.items.map(toProduct) };
     },
