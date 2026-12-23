@@ -19,7 +19,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
-    authApi
+    void authApi
       .current()
       .catch(() => null) // sin conexión: se muestra el login y el error aparece al intentar entrar
       .then((u) => !cancelled && setUser(u))

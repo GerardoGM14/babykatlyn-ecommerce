@@ -129,6 +129,8 @@ jobs:
           mkdir -p frontend/coverage
           mv coverage-frontend/lcov.info frontend/coverage/lcov.info
           mv coverage-backend/coverage.xml backend/coverage.xml
+          # pytest corre en un runner de GitHub: la ruta de origen del reporte no existe en este runner.
+          sed -i "s#<source>.*</source>#<source>$GITHUB_WORKSPACE/backend/app</source>#" backend/coverage.xml
 
       - name: Análisis
         uses: SonarSource/sonarqube-scan-action@v8
