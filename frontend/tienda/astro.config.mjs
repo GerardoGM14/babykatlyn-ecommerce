@@ -8,6 +8,8 @@ import { defineConfig } from 'astro/config';
 // con islas de React solo donde hay interacción (carrusel, bolsa, favoritos, selector mayor/menor).
 export default defineConfig({
   output: 'server',
+  // Con la navegación sin recarga, la página siguiente se descarga al posar el dedo o el mouse.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   adapter: node({ mode: 'standalone' }),
   integrations: [react()],
   server: { host: true, port: 4321 },

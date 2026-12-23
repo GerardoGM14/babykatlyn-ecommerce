@@ -10,7 +10,7 @@ const chip = 'inline-flex min-h-10 items-center rounded-full border-[1.5px] px-4
 {visible.length > 0 && (
   <nav aria-label="Filtrar por edad" class="mb-8 flex items-center gap-3">
     <span class="hidden shrink-0 text-sm font-semibold text-cacao-suave sm:inline">Edad</span>
-    <div class="no-scrollbar -mx-4 min-w-0 flex-1 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+    <div data-scroll-active class="no-scrollbar -mx-4 min-w-0 flex-1 overflow-x-auto px-4 sm:mx-0 sm:px-0">
       <ul class="flex w-max gap-2 sm:w-auto sm:flex-wrap">
         <li>
           <a href={basePath} aria-current={!current ? 'true' : undefined} class:list={[chip, !current ? 'border-cacao bg-cacao text-crema' : 'border-linea bg-white text-cacao hover:border-rosa-corazon']}>

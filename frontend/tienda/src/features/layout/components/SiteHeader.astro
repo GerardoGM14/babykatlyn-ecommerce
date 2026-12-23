@@ -19,7 +19,7 @@ const settings = await storeContent.settings();
 const path = Astro.url.pathname;
 const active = mainNav.find((l) => l.href !== '/' && path.startsWith(l.href))?.href ?? (path === '/' ? '/' : '');
 ---
-<header class="sticky top-0 z-30 bg-cacao text-crema">
+<header class="sticky top-0 z-30 bg-cacao text-crema" transition:animate="none">
   <div class="relative mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-4 sm:h-[76px] sm:px-7">
     <div class="flex items-center gap-1">
       <MenuDrawer client:idle categories={navCategories} whatsappUrl={whatsappLink(undefined, whatsappNumberOf(settings))} />

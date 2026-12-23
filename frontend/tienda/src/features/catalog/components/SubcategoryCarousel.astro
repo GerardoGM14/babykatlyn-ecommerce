@@ -21,7 +21,7 @@ const cards = [
   })),
 ];
 ---
-<nav aria-label="Subcategorías" class="no-scrollbar -mx-4 mb-5 snap-x snap-mandatory overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:scroll-px-0 sm:px-0">
+<nav aria-label="Subcategorías" data-scroll-active class="no-scrollbar -mx-4 mb-5 snap-x snap-mandatory overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:scroll-px-0 sm:px-0">
   <ul class="flex w-max gap-3 pb-1">
     {cards.map((c) => (
       <li class="w-[116px] shrink-0 snap-start sm:w-[136px]">
@@ -53,3 +53,12 @@ const cards = [
     ))}
   </ul>
 </nav>
+
+<script>
+  // Tras cada cambio de página (sin recarga), deja a la vista la opción elegida en los carruseles.
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-scroll-active]').forEach((nav) => {
+      nav.querySelector<HTMLElement>('[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    });
+  });
+</script>

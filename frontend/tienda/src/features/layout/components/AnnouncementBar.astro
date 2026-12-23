@@ -9,7 +9,7 @@ const messages = [
   s.provinceCarriers.length ? `Provincias por ${s.provinceCarriers.join(' y ')}` : null,
 ].filter((m): m is string => Boolean(m));
 ---
-<div class="flex flex-wrap justify-center gap-x-5 gap-y-1 bg-rosa-niebla px-4 py-2 text-center text-[12.5px] font-medium text-cacao">
+<div transition:animate="none" class="flex flex-wrap justify-center gap-x-5 gap-y-1 bg-rosa-niebla px-4 py-2 text-center text-[12.5px] font-medium text-cacao">
   {messages.map((m, i) => (
     <>
       {i > 0 && <span aria-hidden="true" class="hidden text-rosa-corazon sm:inline">●</span>}
