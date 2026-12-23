@@ -65,6 +65,29 @@ class StoreBanner(CamelModel):
 
 
 # ---- Configuración de la tienda ----
+class Testimonial(CamelModel):
+    """Opinión real de una clienta (la dueña la copia de WhatsApp o Instagram)."""
+
+    name: str = Field(min_length=1, max_length=60)
+    text: str = Field(min_length=5, max_length=300)
+    rating: int = Field(default=5, ge=1, le=5)
+
+    @field_validator("name", "text")
+    @classmethod
+    def _text(cls, v: str) -> str:
+        return " ".join(v.split())
+
+
+class FaqItem(CamelModel):
+    question: str = Field(min_length=3, max_length=140)
+    answer: str = Field(min_length=3, max_length=600)
+
+    @field_validator("question", "answer")
+    @classmethod
+    def _text(cls, v: str) -> str:
+        return v.strip()
+
+
 class StoreSettingsData(CamelModel):
     """Todo lo público que la dueña puede cambiar sin tocar código."""
 
@@ -72,6 +95,8 @@ class StoreSettingsData(CamelModel):
     whatsapp_number: str = Field(default="", max_length=15)
     instagram_url: str = Field(default="", max_length=200)
     tiktok_url: str = Field(default="", max_length=200)
+    # Canal de difusión de WhatsApp (Comunidad VIP en la portada).
+    whatsapp_channel_url: str = Field(default="", max_length=300)
 
     address: str = Field(default="[Dirección de la tienda]", max_length=200)
     schedule: str = Field(default="[Lun a Sáb, horario]", max_length=120)
@@ -89,6 +114,11 @@ class StoreSettingsData(CamelModel):
     # Número de Yape, cuentas bancarias, titular: se muestran en el checkout.
     payment_instructions: str = Field(default="", max_length=1000)
 
+    # Portada: opiniones de clientas y preguntas frecuentes. Vacías no se muestran
+    # (las preguntas, si están vacías, la tienda las arma con los datos de envío y pago).
+    testimonials: list[Testimonial] = Field(default_factory=list, max_length=6)
+    faqs: list[FaqItem] = Field(default_factory=list, max_length=8)
+
     @field_validator("whatsapp_number")
     @classmethod
     def _whatsapp(cls, v: str) -> str:
@@ -97,7 +127,7 @@ class StoreSettingsData(CamelModel):
             raise ValueError("Escribe el número con código de país, p. ej. 51987654321.")
         return digits
 
-    @field_validator("instagram_url", "tiktok_url")
+    @field_validator("instagram_url", "tiktok_url", "whatsapp_channel_url")
     @classmethod
     def _social(cls, v: str) -> str:
         v = v.strip()

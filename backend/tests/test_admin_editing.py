@@ -248,6 +248,31 @@ def test_store_settings(admin: TestClient):
     )
 
 
+def test_home_content_settings(admin: TestClient):
+    base = admin.get(f"{STORE}/configuracion").json()
+    assert (base["testimonials"], base["faqs"], base["whatsappChannelUrl"]) == ([], [], "")
+
+    body = {
+        **base,
+        "whatsappChannelUrl": "https://whatsapp.com/channel/abc",
+        "testimonials": [{"name": " Ana  M. ", "text": "Llegó súper bien empacado.", "rating": 5}],
+        "faqs": [{"question": "¿Hacen cambios?", "answer": "Sí, dentro de 7 días."}],
+    }
+    saved = admin.put(f"{ADMIN}/configuracion", json=body).json()
+    assert saved["testimonials"][0]["name"] == "Ana M."
+    assert admin.get(f"{STORE}/configuracion").json()["faqs"][0]["question"] == "¿Hacen cambios?"
+
+    bad = [
+        {**body, "testimonials": [{"name": "A", "text": "Muy bueno", "rating": 6}]},
+        {**body, "testimonials": [{"name": "A", "text": "x"}]},
+        {**body, "faqs": [{"question": "?", "answer": "a"}]},
+        {**body, "whatsappChannelUrl": "http://x"},
+        {**body, "testimonials": [{"name": "A", "text": "Muy bueno"}] * 7},
+    ]
+    for case in bad:
+        assert admin.put(f"{ADMIN}/configuracion", json=case).status_code == 422
+
+
 def test_settings_are_admin_only(client: TestClient):
     assert client.put(f"{ADMIN}/configuracion", json={}).status_code == 401
 
