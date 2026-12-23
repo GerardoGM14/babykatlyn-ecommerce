@@ -39,12 +39,18 @@ Las clientas recorren el catálogo, agregan prendas a su bolsa y pagan por Yape 
 **Backend**
 - API FastAPI en capas, con un único formato de error y código de referencia rastreable.
 - PostgreSQL con migraciones Alembic; modo mantenimiento que responde 503.
+- Login del panel con sesión en cookie httpOnly (contraseñas con scrypt; en la base solo el hash del token).
+- API del catálogo para el admin (`/api/v1/admin/...`): listado con búsqueda y filtros, ocultar,
+  exclusivo, rebaja de precio y eliminar con deshacer (borrado lógico).
+- Carga inicial al arrancar: categorías, los 460 productos de Canva y la cuenta de administración.
 
 ### Estado actual
 
-La tienda y el admin leen el catálogo inicial de `@bk/seed` (460 productos importados de los
-catálogos de Canva de la marca). El login del admin es **de demostración** y los cambios del admin
-viven en memoria hasta que el backend exponga catálogo, autenticación y pedidos.
+La tienda y el admin trabajan contra el backend: el catálogo vive en PostgreSQL y lo que la dueña cambia
+en el admin (ocultar, eliminar, rebajar, marcar exclusivo) se ve al momento en la tienda (`/api/v1/catalogo`).
+La cuenta del panel se crea en el primer arranque con `ADMIN_EMAIL` y `ADMIN_PASSWORD` del `.env`.
+Los 460 productos importados de Canva se cargan desde `backend/app/seed/`; `@bk/seed` queda para las pruebas
+del frontend. Si la API está en mantenimiento o no responde, la tienda muestra la página de mantenimiento.
 El siguiente paso es el pago: datos de la clienta, subida del voucher y aviso del pedido.
 
 ## Cómo levantarlo
@@ -63,11 +69,7 @@ docker compose up --build
 | API | http://localhost:8000/api/v1 — documentación en `/api/v1/docs` |
 | PostgreSQL | `localhost:5432` |
 
-Solo el frontend (sin backend ni base de datos):
-
-```bash
-docker compose up -d --build --no-deps tienda admin
-```
+La tienda y el admin necesitan el backend (el catálogo sale de la API); `docker compose up` levanta todo.
 
 Producción local (nginx sirve la tienda en `/`, el admin en `/admin/` y redirige `/api/`):
 

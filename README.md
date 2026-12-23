@@ -39,12 +39,18 @@ Customers browse the catalog, add items to their bag and either pay by Yape / ba
 **Backend**
 - Layered FastAPI API with a single error format and traceable error references.
 - PostgreSQL with Alembic migrations; maintenance mode that returns 503.
+- Admin login with an httpOnly session cookie (scrypt passwords; only the token hash is stored).
+- Catalog API for the admin (`/api/v1/admin/...`): search and filters, hide, exclusive flag,
+  price markdowns and delete with undo (soft delete).
+- Initial load on startup: categories, the 460 Canva products and the admin account.
 
 ### Current status
 
-The store and the admin panel currently read the initial catalog from `@bk/seed`
-(460 products imported from the brand's Canva catalogs). The admin login is a **demo login**
-and admin changes live in memory until the backend exposes the catalog, auth and orders endpoints.
+The store and the admin work against the backend: the catalog lives in PostgreSQL and whatever the owner
+changes in the admin (hide, delete, mark down, mark exclusive) shows up in the store right away
+(`/api/v1/catalogo`). The admin account is created on first startup from `ADMIN_EMAIL` and `ADMIN_PASSWORD`
+in `.env`. The 460 products imported from Canva are loaded from `backend/app/seed/`; `@bk/seed` remains for
+frontend tests. If the API is in maintenance or unreachable, the store shows the maintenance page.
 Checkout (customer details, voucher upload, order notifications) is the next milestone.
 
 ## Getting started
@@ -63,11 +69,7 @@ docker compose up --build
 | API | http://localhost:8000/api/v1 — docs at `/api/v1/docs` |
 | PostgreSQL | `localhost:5432` |
 
-Frontend only (no backend or database):
-
-```bash
-docker compose up -d --build --no-deps tienda admin
-```
+The store and the admin need the backend (the catalog comes from the API); `docker compose up` starts everything.
 
 Local production build (nginx serves the store at `/`, the admin at `/admin/` and proxies `/api/`):
 

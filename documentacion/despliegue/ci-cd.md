@@ -66,7 +66,9 @@ sudo apt-get install -y docker-compose-v2 unzip curl jq
    sudo mkdir -p /opt/babykatlyn && sudo chown deploy:deploy /opt/babykatlyn
    ```
 
-2. **Variables de producción**: copia `deploy/.env.example` a `/opt/babykatlyn/.env`, completa las claves y protégelo:
+2. **Variables de producción**: copia `deploy/.env.example` a `/opt/babykatlyn/.env`, completa las claves y protégelo.
+   `ADMIN_EMAIL` y `ADMIN_PASSWORD` crean la cuenta del panel en el primer arranque del backend (solo si aún no hay
+   usuarios); sin ellas nadie puede entrar a `/admin`:
 
    ```bash
    sudo -u deploy nano /opt/babykatlyn/.env
