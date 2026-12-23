@@ -1,18 +1,22 @@
 ---
+import { filled, storeContent } from '@/features/store/api/storeContent';
 import { config } from '@/shared/config';
-import { storeLocation } from '../model/storeLocation';
+
+const s = await storeContent.settings();
+const address = filled(s.address);
+const schedule = filled(s.schedule);
 ---
 <section class="mx-auto max-w-[1360px] px-4 pt-14 sm:px-6" aria-label="Ubicación de la tienda">
-  <div class="flex">
+  <div class="flex flex-col gap-3">
     <a
-      href={storeLocation.mapsUrl}
+      href={s.mapsUrl}
       target="_blank"
       rel="noopener"
       aria-label="Abrir la ubicación en Google Maps"
       class="relative block min-h-[300px] w-full overflow-hidden rounded-3xl border border-linea"
     >
       <img
-        src={storeLocation.mapImage}
+        src="/demo/mapa.jpg"
         alt=""
         width="1200"
         height="700"
@@ -27,5 +31,11 @@ import { storeLocation } from '../model/storeLocation';
         <span aria-hidden="true" class="-mt-[7px] size-3.5 rotate-45 bg-cacao"></span>
       </span>
     </a>
+    {(address || schedule) && (
+      <p class="flex flex-wrap gap-x-4 gap-y-1 px-1 text-sm text-cacao-suave">
+        {address && <span><strong class="font-semibold text-cacao">Dirección:</strong> {address}</span>}
+        {schedule && <span><strong class="font-semibold text-cacao">Horario:</strong> {schedule}</span>}
+      </p>
+    )}
   </div>
 </section>

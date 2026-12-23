@@ -2,12 +2,16 @@
 import ErrorIntro from '@/features/errors/components/ErrorIntro.astro';
 import HomeButton from '@/features/errors/components/HomeButton.astro';
 import StoreLayout from '@/layouts/StoreLayout.astro';
+import { storeContent, whatsappNumberOf } from '@/features/store/api/storeContent';
 import { whatsappLink } from '@/shared/config';
 import { errorReference } from '@/shared/lib/reference';
 
 Astro.response.status = 403;
 const reference = errorReference(403);
-const help = whatsappLink(`Hola, no puedo entrar a una sección de la tienda. Código: ${reference}`);
+const help = whatsappLink(
+  `Hola, no puedo entrar a una sección de la tienda. Código: ${reference}`,
+  whatsappNumberOf(await storeContent.settings()),
+);
 ---
 <StoreLayout title="Sección privada" variant="error" reference={reference}>
   <div class="mx-auto flex w-full max-w-[1240px] flex-wrap-reverse items-center gap-x-16 gap-y-12 px-6 pt-16 pb-[72px]">

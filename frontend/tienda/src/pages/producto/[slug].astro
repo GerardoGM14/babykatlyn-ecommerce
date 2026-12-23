@@ -7,14 +7,15 @@ import { priceView } from '@/features/catalog/model/pricing';
 import { catalogService } from '@/features/catalog/services/catalogService';
 import StoreLayout from '@/layouts/StoreLayout.astro';
 import { slugify } from '@bk/seed';
+import { storeContent, whatsappNumberOf } from '@/features/store/api/storeContent';
 import { config } from '@/shared/config';
-import { storePolicies } from '@/shared/storePolicies';
+import { shortMoney } from '@/shared/lib/money';
 
 const product = await catalogService.product(Astro.params.slug ?? '');
 if (!product) return Astro.rewrite('/404');
 
 const price = priceView(product);
-const related = await catalogService.related(product, 5);
+const [related, settings] = await Promise.all([catalogService.related(product, 5), storeContent.settings()]);
 const productUrl = new URL(`/producto/${product.slug}`, config.siteUrl).toString();
 const subHref = product.subcategory ? `/categoria/${product.categorySlug}/${slugify(product.subcategory)}` : undefined;
 
@@ -74,7 +75,7 @@ const details = [
           {product.code && <p class="text-sm text-cacao-suave">Código {product.code}</p>}
         </div>
 
-        <ProductBuyBox client:load product={product} productUrl={productUrl} />
+        <ProductBuyBox client:load product={product} productUrl={productUrl} whatsappNumber={whatsappNumberOf(settings)} />
 
         <section aria-labelledby="detalles">
           <h2 id="detalles" class="mb-3 text-lg font-semibold">Detalles del producto</h2>
@@ -96,9 +97,9 @@ const details = [
             <span class="flex flex-col gap-0.5 text-sm">
               <strong class="text-[15px] font-semibold">Envíos a todo el Perú</strong>
               {product.isClothing
-                ? <span class="font-semibold text-rosa-oscuro">Envío gratis desde S/{storePolicies.freeShippingFrom} en ropa</span>
-                : <span class="text-cacao-suave">El envío gratis aplica a compras de ropa desde S/{storePolicies.freeShippingFrom}</span>}
-              <span class="text-cacao-suave">Lima: delivery S/{storePolicies.limaDeliveryFee} · Provincias: {storePolicies.provinceCarriers.join(' u ')} ({storePolicies.provinceDeliveryTime})</span>
+                ? <span class="font-semibold text-rosa-oscuro">Envío gratis desde {shortMoney(settings.freeShippingFrom)} en ropa</span>
+                : <span class="text-cacao-suave">El envío gratis aplica a compras de ropa desde {shortMoney(settings.freeShippingFrom)}</span>}
+              <span class="text-cacao-suave">Lima: delivery {shortMoney(settings.limaDeliveryFee)} · Provincias: {settings.provinceCarriers.join(' u ')} ({settings.provinceDeliveryTime})</span>
             </span>
           </li>
           <li class="flex items-start gap-3.5 px-4 py-4">

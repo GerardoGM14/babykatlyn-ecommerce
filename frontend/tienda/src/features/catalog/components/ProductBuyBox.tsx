@@ -6,7 +6,7 @@ import { money } from '@/shared/lib/money';
 import type { Product } from '../model/types';
 
 /** Isla de la ficha: elegir talla, agregar a la bolsa o pedir por WhatsApp. */
-export function ProductBuyBox({ product, productUrl }: { product: Product; productUrl: string }) {
+export function ProductBuyBox({ product, productUrl, whatsappNumber }: { product: Product; productUrl: string; whatsappNumber?: string }) {
   const single = product.sizes.length === 1 ? product.sizes[0]! : null;
   const [size, setSize] = useState<string | null>(single);
   const [added, setAdded] = useState(false);
@@ -18,7 +18,14 @@ export function ProductBuyBox({ product, productUrl }: { product: Product; produ
       setMissingSize(true);
       return;
     }
-    bag.add({ productSlug: product.slug, name: product.name, size, unitPrice: product.price, imageUrl: product.imageUrl });
+    bag.add({
+      productSlug: product.slug,
+      name: product.name,
+      size,
+      unitPrice: product.price,
+      imageUrl: product.imageUrl,
+      isClothing: product.isClothing,
+    });
     setAdded(true);
   }
 
@@ -79,7 +86,7 @@ export function ProductBuyBox({ product, productUrl }: { product: Product; produ
           {product.inStock ? 'Agregar a la bolsa' : 'Agotado'}
         </button>
         <a
-          href={whatsappLink(message)}
+          href={whatsappLink(message, whatsappNumber)}
           target="_blank"
           rel="noopener"
           className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full border-[1.5px] border-cacao px-6 text-[15px] font-semibold text-cacao transition-colors hover:bg-rosa-niebla"

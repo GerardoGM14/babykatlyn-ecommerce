@@ -1,11 +1,13 @@
 ---
-import { storePolicies } from '@/shared/storePolicies';
+import { storeContent } from '@/features/store/api/storeContent';
+import { shortMoney } from '@/shared/lib/money';
 
+const s = await storeContent.settings();
 const messages = [
-  `Envío gratis desde S/${storePolicies.freeShippingFrom} en ropa`,
-  `Delivery en Lima S/${storePolicies.limaDeliveryFee}`,
-  `Provincias por ${storePolicies.provinceCarriers.join(' y ')}`,
-];
+  s.freeShippingFrom > 0 ? `Envío gratis desde ${shortMoney(s.freeShippingFrom)} en ropa` : null,
+  `Delivery en Lima ${shortMoney(s.limaDeliveryFee)}`,
+  s.provinceCarriers.length ? `Provincias por ${s.provinceCarriers.join(' y ')}` : null,
+].filter((m): m is string => Boolean(m));
 ---
 <div class="flex flex-wrap justify-center gap-x-5 gap-y-1 bg-rosa-niebla px-4 py-2 text-center text-[12.5px] font-medium text-cacao">
   {messages.map((m, i) => (

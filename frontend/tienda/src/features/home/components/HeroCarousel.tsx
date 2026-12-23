@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowBubble, ArrowLeftIcon, ArrowRightIcon, buttonClasses, cn } from '@bk/ui';
-import type { HeroSlide } from '../model/heroSlides';
+import type { HeroSlide } from '@/features/store/model/types';
 
 const INTERVAL_MS = 6000;
 

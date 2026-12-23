@@ -8,15 +8,16 @@ import Benefits from '@/features/home/components/Benefits.astro';
 import HowToBuy from '@/features/home/components/HowToBuy.astro';
 import { HeroCarousel } from '@/features/home/components/HeroCarousel';
 import StoreMap from '@/features/home/components/StoreMap.astro';
-import { heroSlides } from '@/features/home/model/heroSlides';
+import { storeContent } from '@/features/store/api/storeContent';
 import StoreLayout from '@/layouts/StoreLayout.astro';
 
 // El catálogo de la portada llega en islas aparte; esta consulta (en caché para el menú) hace que,
 // si la API está en mantenimiento, el middleware muestre /mantenimiento en lugar de una portada vacía.
 await catalogRepository.listCategories();
+const slides = await storeContent.banners();
 ---
 <StoreLayout>
-  <HeroCarousel client:load slides={heroSlides} />
+  {slides.length > 0 && <HeroCarousel client:load slides={slides} />}
 
   <section class="mx-auto max-w-[1360px] px-4 pt-9 pb-2 sm:px-6" aria-labelledby="categorias-titulo">
     <div class="mb-5 flex items-end justify-between gap-4">

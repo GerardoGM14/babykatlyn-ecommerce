@@ -1,7 +1,6 @@
-import { categorias, slugify } from '@bk/seed';
+import { categorias } from '@bk/seed';
 import { describe, expect, it } from 'vitest';
 import { seedCatalogRepository } from '@/features/catalog/api/seedCatalogRepository';
-import { heroSlides } from '@/features/home/model/heroSlides';
 import { buildMainNav, buildNavCategories } from './navigation';
 
 const navCategories = buildNavCategories(await seedCatalogRepository.listCategories());
@@ -32,16 +31,5 @@ describe('navCategories', () => {
 
   it('sin categorías (API caída) el menú solo tiene Inicio y Cómo comprar', () => {
     expect(buildMainNav(buildNavCategories([])).map((l) => l.href)).toEqual(['/', '/#como-comprar']);
-  });
-});
-
-describe('heroSlides', () => {
-  it('cada banner enlaza a una categoría (y subcategoría) que existe', () => {
-    for (const slide of heroSlides) {
-      const [, , cat, sub] = slide.cta.href.split('/');
-      const categoria = categorias.find((c) => c.slug === cat);
-      expect(categoria, slide.cta.href).toBeDefined();
-      if (sub) expect(categoria!.subcategories.map(slugify), slide.cta.href).toContain(sub);
-    }
   });
 });

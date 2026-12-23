@@ -1,0 +1,29 @@
+---
+import { BagCheckout } from '@/features/checkout/components/BagCheckout';
+import { storeContent } from '@/features/store/api/storeContent';
+import StoreLayout from '@/layouts/StoreLayout.astro';
+
+const s = await storeContent.settings();
+const settings = {
+  freeShippingFrom: s.freeShippingFrom,
+  limaDeliveryFee: s.limaDeliveryFee,
+  provinceCarriers: s.provinceCarriers,
+  provinceDeliveryTime: s.provinceDeliveryTime,
+  pickupAvailable: s.pickupAvailable,
+  paymentMethods: s.paymentMethods,
+  paymentInstructions: s.paymentInstructions,
+  address: s.address,
+};
+---
+<StoreLayout title="Tu bolsa" description="Revisa tu bolsa, elige la entrega y paga con voucher." noindex>
+  <div class="mx-auto max-w-[1240px] px-4 pt-8 pb-16 sm:px-6">
+    <h1 class="mb-6 text-[clamp(28px,3vw,34px)] leading-tight font-semibold">Tu bolsa</h1>
+    <!-- La bolsa vive en el navegador (localStorage): se dibuja solo en el cliente. -->
+    <BagCheckout client:only="react" settings={settings}>
+      <div slot="fallback" class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]" aria-busy="true">
+        <div class="h-72 animate-pulse-soft rounded-3xl bg-skeleton"></div>
+        <div class="h-72 animate-pulse-soft rounded-3xl bg-skeleton"></div>
+      </div>
+    </BagCheckout>
+  </div>
+</StoreLayout>

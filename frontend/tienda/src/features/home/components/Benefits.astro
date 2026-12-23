@@ -1,11 +1,13 @@
 ---
-import { storePolicies } from '@/shared/storePolicies';
+import { storeContent } from '@/features/store/api/storeContent';
+import { shortMoney } from '@/shared/lib/money';
 
+const s = await storeContent.settings();
 const benefits = [
-  { title: `Envío gratis desde S/${storePolicies.freeShippingFrom}`, text: 'En compras de ropa', icon: 'M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1' },
-  { title: `Delivery en Lima S/${storePolicies.limaDeliveryFee}`, text: 'Tarifa plana a domicilio', icon: 'M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21zM12 7.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4' },
-  { title: `Provincias: ${storePolicies.provinceCarriers.join(' y ')}`, text: storePolicies.provinceDeliveryTime, icon: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8' },
-  { title: 'Paga con Yape o transferencia', text: 'Sube tu voucher y listo', icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z' },
+  { title: `Envío gratis desde ${shortMoney(s.freeShippingFrom)}`, text: 'En compras de ropa', icon: 'M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1' },
+  { title: `Delivery en Lima ${shortMoney(s.limaDeliveryFee)}`, text: 'Tarifa plana a domicilio', icon: 'M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21zM12 7.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4' },
+  { title: `Provincias: ${s.provinceCarriers.join(' y ')}`, text: s.provinceDeliveryTime, icon: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8' },
+  { title: `Paga con ${s.paymentMethods}`, text: 'Sube tu voucher y listo', icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z' },
 ];
 ---
 <section class="mx-auto max-w-[1360px] px-4 py-14 sm:px-6" aria-label="Beneficios">

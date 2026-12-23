@@ -11,12 +11,14 @@ type Props = {
   /** 'full': tienda. 'error': cabecera sin categorías, pie reducido con código de referencia. */
   variant?: 'full' | 'error';
   reference?: string;
+  /** Páginas personales (bolsa, confirmación de pedido): fuera de los buscadores. */
+  noindex?: boolean;
 };
 
-const { title, description, image, variant = 'full', reference } = Astro.props;
+const { title, description, image, variant = 'full', reference, noindex = false } = Astro.props;
 const isError = variant === 'error';
 ---
-<BaseLayout title={title} description={description} image={image} noindex={isError}>
+<BaseLayout title={title} description={description} image={image} noindex={isError || noindex}>
   <div class="flex min-h-screen flex-col">
     <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-crema focus:px-4 focus:py-2">
       Saltar al contenido

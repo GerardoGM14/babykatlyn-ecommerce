@@ -12,7 +12,11 @@ export const config = {
   whatsappUrl: `https://wa.me/${whatsappNumber}`,
 } as const;
 
-/** Enlace a WhatsApp con un mensaje ya escrito. Toda la compra se cierra por WhatsApp. */
-export function whatsappLink(message?: string): string {
-  return message ? `${config.whatsappUrl}?text=${encodeURIComponent(message)}` : config.whatsappUrl;
+/**
+ * Enlace a WhatsApp con un mensaje ya escrito. `number` es el de Configuración (admin);
+ * si no se pasa, se usa el del build (PUBLIC_WHATSAPP_NUMBER).
+ */
+export function whatsappLink(message?: string, number: string = config.whatsappNumber): string {
+  const url = `https://wa.me/${number || config.whatsappNumber}`;
+  return message ? `${url}?text=${encodeURIComponent(message)}` : url;
 }

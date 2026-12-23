@@ -1,12 +1,15 @@
 ---
+import { storeContent, whatsappNumberOf } from '@/features/store/api/storeContent';
 import { whatsappLink } from '@/shared/config';
-import { storePolicies } from '@/shared/storePolicies';
+import { shortMoney } from '@/shared/lib/money';
+
+const s = await storeContent.settings();
 
 const steps = [
   { n: 1, title: 'Elige y agrega a tu bolsa', text: 'Escoge la talla por edad de cada prenda.' },
-  { n: 2, title: 'Completa tus datos', text: 'Nombre, DNI, teléfono y dirección (o tu ubicación GPS).' },
-  { n: 3, title: 'Paga y sube tu voucher', text: `Por ${storePolicies.paymentMethods}. Sube la captura y listo.` },
-  { n: 4, title: 'Alistamos tu pedido', text: `Lima: delivery S/${storePolicies.limaDeliveryFee}. Provincias: ${storePolicies.provinceCarriers.join(' u ')}.` },
+  { n: 2, title: 'Completa tus datos', text: 'Nombre, celular y dirección de entrega (o la agencia, si es provincia).' },
+  { n: 3, title: 'Paga y sube tu voucher', text: `Por ${s.paymentMethods}. Sube la captura y listo.` },
+  { n: 4, title: 'Alistamos tu pedido', text: `Lima: delivery ${shortMoney(s.limaDeliveryFee)}. Provincias: ${s.provinceCarriers.join(' u ')}.` },
 ];
 ---
 <section id="como-comprar" class="mx-auto max-w-[1360px] scroll-mt-32 px-4 pt-14 sm:px-6" aria-labelledby="comprar-titulo">
@@ -24,10 +27,10 @@ const steps = [
           ></span>
       </h2>
       <p class="max-w-[420px] text-base text-cacao-suave">
-        Envío gratis desde S/{storePolicies.freeShippingFrom} en ropa. ¿Prefieres hablar con nosotras? Envíanos tu pedido por WhatsApp.
+        Envío gratis desde {shortMoney(s.freeShippingFrom)} en ropa. ¿Prefieres hablar con nosotras? Envíanos tu pedido por WhatsApp.
       </p>
       <a
-        href={whatsappLink('Hola, quiero hacer un pedido.')}
+        href={whatsappLink('Hola, quiero hacer un pedido.', whatsappNumberOf(s))}
         target="_blank"
         rel="noopener"
         class="mt-1.5 inline-flex min-h-[52px] items-center gap-3.5 rounded-full bg-rosa py-1.5 pr-1.5 pl-6 text-[15px] font-semibold text-white transition-colors hover:bg-rosa-oscuro"

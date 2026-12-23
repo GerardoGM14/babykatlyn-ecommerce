@@ -1,6 +1,7 @@
 ---
 import { NotifyForm } from '@/features/errors/components/NotifyForm';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { storeContent, whatsappNumberOf } from '@/features/store/api/storeContent';
 import { config, whatsappLink } from '@/shared/config';
 import { errorReference } from '@/shared/lib/reference';
 
@@ -8,6 +9,8 @@ Astro.response.status = 503;
 Astro.response.headers.set('Retry-After', '600');
 const reference = errorReference(503);
 const year = new Date().getFullYear();
+// La API deja leer la configuración aunque esté en mantenimiento: así el WhatsApp es el de la dueña.
+const whatsappNumber = whatsappNumberOf(await storeContent.settings());
 ---
 <BaseLayout title="Volvemos en un ratito" noindex>
   <div class="flex min-h-screen flex-col">
@@ -41,7 +44,7 @@ const year = new Date().getFullYear();
       </div>
 
       <a
-        href={whatsappLink('Hola, tengo un pedido urgente.')}
+        href={whatsappLink('Hola, tengo un pedido urgente.', whatsappNumber)}
         target="_blank"
         rel="noopener"
         class="mt-1.5 inline-flex min-h-[46px] items-center gap-2.5 rounded-full border-[1.5px] border-cacao px-5 text-[14.5px] font-semibold text-cacao hover:bg-rosa-niebla"
