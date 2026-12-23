@@ -7,6 +7,7 @@ import { ChipsInput, Field, FormSection, Switch, TextArea, TextInput, parseMoney
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { useToast } from '@/shared/ui/toast/ToastProvider';
 import { settingsApi } from '../api/settingsApi';
+import { FaqEditor, TestimonialsEditor } from '../components/HomeContentEditors';
 import type { StoreSettings } from '../model/types';
 
 type Errors = Partial<Record<keyof StoreSettings, string>>;
@@ -102,8 +103,13 @@ export function SettingsPage() {
     if (lima === null || lima < 0) found.limaDeliveryFee = 'Escribe un monto.';
     const digits = form.whatsappNumber.replace(/\D/g, '');
     if (digits && (digits.length < 8 || digits.length > 15)) found.whatsappNumber = 'Con código de país, p. ej. 51987654321.';
+    if (form.testimonials.some((t) => !t.name.trim() || t.text.trim().length < 5)) found.testimonials = 'Cada opinión necesita nombre y un texto de al menos 5 letras.';
+    if (form.faqs.some((f) => f.question.trim().length < 3 || f.answer.trim().length < 3)) found.faqs = 'Cada pregunta necesita pregunta y respuesta.';
     setErrors(found);
-    if (Object.keys(found).length) return;
+    if (Object.keys(found).length) {
+      toast({ title: 'Revisa los datos marcados', description: Object.values(found)[0], tone: 'error' });
+      return;
+    }
 
     setSaving(true);
     try {
@@ -164,6 +170,9 @@ export function SettingsPage() {
               <Field label="TikTok" optional error={errors.tiktokUrl}>
                 {(a) => <TextInput {...a} type="url" value={form.tiktokUrl} onChange={(e) => set('tiktokUrl', e.target.value)} placeholder="https://tiktok.com/@babykatlyn" />}
               </Field>
+              <Field label="Canal de WhatsApp (Comunidad VIP)" optional hint="En WhatsApp: tu canal → Compartir enlace. Aparece en el inicio de la tienda." error={errors.whatsappChannelUrl}>
+                {(a) => <TextInput {...a} type="url" value={form.whatsappChannelUrl} onChange={(e) => set('whatsappChannelUrl', e.target.value)} placeholder="https://whatsapp.com/channel/…" />}
+              </Field>
             </FormSection>
 
             <FormSection title="Tienda física" description="Se muestra en el mapa del inicio.">
@@ -215,6 +224,14 @@ export function SettingsPage() {
               {!form.paymentInstructions.trim() && (
                 <p className="rounded-2xl bg-rosa-niebla px-4 py-3 text-sm font-medium text-rosa-oscuro">Sin estos datos, las clientas no sabrán a dónde pagar en el checkout.</p>
               )}
+            </FormSection>
+
+            <FormSection title="Opiniones de clientas" description="Copia opiniones reales (de WhatsApp o Instagram). Sin opiniones, la sección no aparece en el inicio.">
+              <TestimonialsEditor items={form.testimonials} onChange={(v) => set('testimonials', v)} />
+            </FormSection>
+
+            <FormSection title="Preguntas frecuentes" description="Se muestran en el inicio. Si no escribes ninguna, la tienda arma unas con tus datos de envío y pago.">
+              <FaqEditor items={form.faqs} onChange={(v) => set('faqs', v)} />
             </FormSection>
           </form>
 

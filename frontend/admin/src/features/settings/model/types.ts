@@ -12,4 +12,10 @@ export type StoreSettings = {
   provinceDeliveryTime: string;
   paymentMethods: string;
   paymentInstructions: string;
+  whatsappChannelUrl: string;
+  testimonials: Testimonial[];
+  faqs: FaqItem[];
 };
+
+export type Testimonial = { name: string; text: string; rating: number };
+export type FaqItem = { question: string; answer: string };
