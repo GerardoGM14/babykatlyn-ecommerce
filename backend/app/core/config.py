@@ -24,9 +24,17 @@ class Settings(BaseSettings):
     session_cookie_name: str = "bk_admin_session"
     session_days: int = 7
 
+    # Fotos subidas desde el admin y vouchers de pago. En Docker es un volumen.
+    # public/ se sirve en {api_prefix}/media; private/ (vouchers) solo con sesión del panel.
+    media_dir: str = "/data/media"
+
     @property
     def is_production(self) -> bool:
         return self.environment == "production"
+
+    @property
+    def media_url(self) -> str:
+        return f"{self.api_prefix}/media"
 
 
 @lru_cache

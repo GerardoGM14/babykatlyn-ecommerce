@@ -115,5 +115,6 @@ def test_without_photo_summary_and_categories(admin: TestClient):
     assert summary["total"] > 3
 
     categories = admin.get(f"{BASE}/categorias").json()
-    assert categories[0] == {"slug": "bebe-0-3", "name": "Bebé 0–3 años"}
+    assert (categories[0]["slug"], categories[0]["shortName"]) == ("bebe-0-3", "Bebé 0–3 años")
+    assert categories[0]["productCount"] == 166
     assert [c["slug"] for c in categories][-1] == "juguetes"

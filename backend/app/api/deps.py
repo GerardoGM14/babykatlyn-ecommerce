@@ -5,14 +5,21 @@ from sqlalchemy.orm import Session
 
 from app.core.config import Settings
 from app.db.session import get_db
+from app.repositories.content_repository import ContentRepository
 from app.repositories.health_repository import HealthRepository
+from app.repositories.order_repository import OrderRepository
 from app.repositories.product_repository import CategoryRepository, ProductRepository
 from app.repositories.user_repository import UserRepository
 from app.schemas.auth import UserOut
 from app.services.auth_service import AuthService
 from app.services.catalog_service import CatalogService
+from app.services.category_service import CategoryService
+from app.services.content_service import BannerService, SettingsService
 from app.services.health_service import HealthService
-from app.services.product_service import ProductService
+from app.services.import_service import ImportService
+from app.services.media_service import MediaStorage
+from app.services.order_service import OrderService
+from app.services.product_service import ProductEditor, ProductService
 
 
 def get_app_settings(request: Request) -> Settings:
@@ -74,3 +81,54 @@ def get_catalog_service(db: DbSession) -> CatalogService:
 
 
 CatalogServiceDep = Annotated[CatalogService, Depends(get_catalog_service)]
+
+
+def get_product_editor(db: DbSession) -> ProductEditor:
+    return ProductEditor(ProductRepository(db), CategoryRepository(db))
+
+
+ProductEditorDep = Annotated[ProductEditor, Depends(get_product_editor)]
+
+
+def get_category_service(db: DbSession) -> CategoryService:
+    return CategoryService(CategoryRepository(db), ProductRepository(db))
+
+
+CategoryServiceDep = Annotated[CategoryService, Depends(get_category_service)]
+
+
+def get_import_service(db: DbSession) -> ImportService:
+    return ImportService(ProductRepository(db), CategoryRepository(db))
+
+
+ImportServiceDep = Annotated[ImportService, Depends(get_import_service)]
+
+
+# ---- Contenido y archivos ----
+def get_media(settings: SettingsDep) -> MediaStorage:
+    return MediaStorage(settings.media_dir, settings.media_url)
+
+
+MediaDep = Annotated[MediaStorage, Depends(get_media)]
+
+
+def get_banner_service(db: DbSession) -> BannerService:
+    return BannerService(ContentRepository(db))
+
+
+BannerServiceDep = Annotated[BannerService, Depends(get_banner_service)]
+
+
+def get_settings_service(db: DbSession) -> SettingsService:
+    return SettingsService(ContentRepository(db))
+
+
+SettingsServiceDep = Annotated[SettingsService, Depends(get_settings_service)]
+
+
+# ---- Pedidos ----
+def get_order_service(db: DbSession, media: MediaDep) -> OrderService:
+    return OrderService(OrderRepository(db), ProductRepository(db), media)
+
+
+OrderServiceDep = Annotated[OrderService, Depends(get_order_service)]

@@ -15,3 +15,8 @@ class UserOut(CamelModel):
     name: str
     email: str
     role: Literal["admin", "editor"]
+
+
+class PasswordChange(CamelModel):
+    current_password: str = Field(min_length=1, max_length=200)
+    new_password: str = Field(min_length=10, max_length=200)

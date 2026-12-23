@@ -78,3 +78,16 @@ def test_maintenance_mode_returns_503_but_keeps_health():
     response = client.get("/api/v1/test/private")
     assert response.status_code == 503
     assert response.headers["Retry-After"] == "600"
+
+
+def test_maintenance_mode_keeps_public_settings(client):
+    from app.db.session import get_db
+    from app.main import create_app
+    from tests.conftest import make_settings
+
+    db = client.app.dependency_overrides[get_db]
+    app = create_app(make_settings(maintenance_mode=True))
+    app.dependency_overrides[get_db] = db
+    maintenance = TestClient(app)
+    assert maintenance.get("/api/v1/catalogo/configuracion").status_code == 200
+    assert maintenance.get("/api/v1/catalogo/categorias").status_code == 503

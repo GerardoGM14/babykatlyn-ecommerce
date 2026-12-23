@@ -26,6 +26,9 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload
 
 # ---- prod ----
 FROM base AS prod
-RUN useradd --create-home appuser
+# /data/media es un volumen: al crearlo vacío Docker copia estos permisos, así appuser puede escribir.
+RUN useradd --create-home appuser \
+    && mkdir -p /data/media/public /data/media/private \
+    && chown -R appuser:appuser /data/media
 USER appuser
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

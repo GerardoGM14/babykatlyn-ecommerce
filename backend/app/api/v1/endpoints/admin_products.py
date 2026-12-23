@@ -1,16 +1,19 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, UploadFile, status
 
-from app.api.deps import ProductServiceDep, get_current_user
+from app.api.deps import MediaDep, ProductEditorDep, ProductServiceDep, get_current_user
+from app.api.uploads import read_upload
 from app.schemas.product import (
     AdminProductOut,
-    CategoryOption,
+    MediaOut,
+    ProductInput,
     ProductPage,
     ProductPatch,
     SalePriceRequest,
     StatusFilter,
 )
+from app.services.media_service import MAX_BYTES
 
 # Todo lo de /admin exige sesión iniciada.
 router = APIRouter(prefix="/admin", dependencies=[Depends(get_current_user)])
@@ -35,9 +38,19 @@ def products_without_photo(
     return service.without_photo(limite)
 
 
-@router.get("/categorias", response_model=list[CategoryOption])
-def categories(service: ProductServiceDep) -> list[CategoryOption]:
-    return service.categories()
+@router.post("/productos", response_model=AdminProductOut, status_code=status.HTTP_201_CREATED)
+def create_product(body: ProductInput, editor: ProductEditorDep) -> AdminProductOut:
+    return editor.create(body)
+
+
+@router.get("/productos/{slug}", response_model=AdminProductOut)
+def get_product(slug: str, editor: ProductEditorDep) -> AdminProductOut:
+    return editor.get(slug)
+
+
+@router.put("/productos/{slug}", response_model=AdminProductOut)
+def edit_product(slug: str, body: ProductInput, editor: ProductEditorDep) -> AdminProductOut:
+    return editor.update(slug, body)
 
 
 @router.patch("/productos/{slug}", response_model=AdminProductOut)
@@ -60,3 +73,11 @@ def delete_product(slug: str, service: ProductServiceDep) -> AdminProductOut:
 @router.post("/productos/{slug}/restaurar", response_model=AdminProductOut)
 def restore_product(slug: str, service: ProductServiceDep) -> AdminProductOut:
     return service.restore(slug)
+
+
+@router.post("/media", response_model=MediaOut, status_code=status.HTTP_201_CREATED)
+def upload_image(
+    archivo: UploadFile, media: MediaDep, carpeta: Literal["productos", "banners"] = "productos"
+) -> MediaOut:
+    """Sube una foto (producto o banner) y devuelve su URL pública en WebP."""
+    return MediaOut(url=media.save_public(read_upload(archivo, MAX_BYTES), carpeta))

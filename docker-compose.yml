@@ -37,6 +37,7 @@ services:
       - ./backend/app:/app/app
       - ./backend/alembic:/app/alembic
       - ./backend/tests:/app/tests
+      - media:/data/media
     depends_on:
       db:
         condition: service_healthy
@@ -100,3 +101,5 @@ services:
 
 volumes:
   pgdata:
+  # Fotos subidas desde el admin y vouchers de los pedidos.
+  media:

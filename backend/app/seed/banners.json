@@ -1,0 +1,32 @@
+[
+ {
+  "tag": "Nueva colección",
+  "title": "Vestiditos para sus días más tiernos",
+  "text": "Algodón suave y detalles hechos con cariño, de 0 a 12 años.",
+  "ctaLabel": "Ver novedades",
+  "ctaHref": "/categoria/bebe-0-3",
+  "imageUrl": "/demo/hero-peluches.jpg",
+  "imageAlt": "Niña con vestido rosado abrazando peluches",
+  "imagePosition": "center 28%"
+ },
+ {
+  "tag": "Temporada de pijamas",
+  "title": "Pijamas que abrazan",
+  "text": "Algodón y satín en tallas de 9 meses a 10 años.",
+  "ctaLabel": "Ver pijamas",
+  "ctaHref": "/categoria/nina-4-12/pijamas",
+  "imageUrl": "/demo/hero-pijamas.jpg",
+  "imageAlt": "Niñas en pijamas",
+  "imagePosition": "62% center"
+ },
+ {
+  "tag": "Para su cumpleaños",
+  "title": "Vestidos de fiesta con tul",
+  "text": "Para que brille en su día especial.",
+  "ctaLabel": "Ver temáticas",
+  "ctaHref": "/categoria/bebe-0-3/tematicas-cumplemes",
+  "imageUrl": "/demo/hero-fiesta.jpg",
+  "imageAlt": "Niña con vestido de tul en su cumpleaños",
+  "imagePosition": "center 40%"
+ }
+]

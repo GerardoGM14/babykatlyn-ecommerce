@@ -1,9 +1,10 @@
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 
-from app.core.errors import UnauthorizedError
+from app.core.errors import InvalidDataError, UnauthorizedError
 from app.core.security import (
     DUMMY_PASSWORD_HASH,
+    hash_password,
     hash_token,
     new_session_token,
     verify_password,
@@ -65,3 +66,16 @@ class AuthService:
     def logout(self, token: str | None) -> None:
         if token:
             self._users.delete_session(hash_token(token))
+
+    def change_password(self, token: str | None, current: str, new: str) -> None:
+        """Cambia la contraseña y cierra las demás sesiones abiertas (otros dispositivos)."""
+        session = self._users.get_session(hash_token(token or ""), self._clock())
+        if session is None:
+            raise UnauthorizedError()
+        user = session.user
+        if not verify_password(current, user.password_hash):
+            raise InvalidDataError("La contraseña actual no es correcta.")
+        if current == new:
+            raise InvalidDataError("La nueva contraseña debe ser distinta de la actual.")
+        user.password_hash = hash_password(new)
+        self._users.delete_other_sessions(user.id, keep=session.token_hash)

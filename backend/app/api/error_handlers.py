@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.errors import AppError, new_reference
+from app.core.validation import spanish_message
 from app.schemas.error import ErrorDetail, ErrorResponse
 
 logger = logging.getLogger("app.errors")
@@ -73,7 +74,7 @@ async def http_exception_handler(request: Request, exc: StarletteHTTPException) 
 
 async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
     fields = {
-        ".".join(str(part) for part in err["loc"] if part != "body"): err["msg"]
+        ".".join(str(part) for part in err["loc"] if part != "body"): spanish_message(err)
         for err in exc.errors()
     }
     code, message = DEFAULT_MESSAGES[422]

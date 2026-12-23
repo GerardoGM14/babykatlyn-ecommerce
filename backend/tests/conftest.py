@@ -12,6 +12,7 @@ from app.core.config import Settings
 from app.db.session import get_db
 from app.main import create_app
 from app.models import Base
+from app.repositories.content_repository import ContentRepository
 from app.repositories.product_repository import CategoryRepository, ProductRepository
 from app.repositories.user_repository import UserRepository
 from app.services.seed_service import SeedService
@@ -45,7 +46,9 @@ def db() -> Iterator[Session]:
 
 
 def make_seed(db: Session) -> SeedService:
-    return SeedService(CategoryRepository(db), ProductRepository(db), UserRepository(db))
+    return SeedService(
+        CategoryRepository(db), ProductRepository(db), UserRepository(db), ContentRepository(db)
+    )
 
 
 @pytest.fixture
@@ -56,8 +59,8 @@ def seeded_db(db: Session) -> Session:
 
 
 @pytest.fixture
-def client(seeded_db: Session) -> TestClient:
-    app = create_app(make_settings())
+def client(seeded_db: Session, tmp_path) -> TestClient:
+    app = create_app(make_settings(media_dir=str(tmp_path / "media")))
     app.dependency_overrides[get_db] = lambda: seeded_db
     return TestClient(app, raise_server_exceptions=False)
 

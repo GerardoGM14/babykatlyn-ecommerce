@@ -93,6 +93,24 @@ class ProductRepository:
     def count(self) -> int:
         return self._db.scalar(select(func.count()).select_from(Product)) or 0
 
+    def slug_taken(self, slug: str) -> bool:
+        return self._db.scalar(select(Product.id).where(Product.slug == slug)) is not None
+
+    def min_position(self) -> int:
+        return self._db.scalar(select(func.min(Product.position))) or 0
+
+    def add(self, product: Product) -> None:
+        self._db.add(product)
+
+    def in_category(self, category_id: int, include_deleted: bool = False) -> list[Product]:
+        stmt = select(Product).where(Product.category_id == category_id)
+        if not include_deleted:
+            stmt = stmt.where(Product.deleted_at.is_(None))
+        return list(self._db.scalars(stmt))
+
+    def all_visible(self) -> list[Product]:
+        return list(self._db.scalars(self._visible().order_by(Product.position, Product.id)))
+
     def add_all(self, products: list[Product]) -> None:
         self._db.add_all(products)
 
@@ -113,3 +131,12 @@ class CategoryRepository:
     def add(self, category: Category) -> None:
         self._db.add(category)
         self._db.flush()
+
+    def get(self, slug: str) -> Category | None:
+        return self._db.scalar(select(Category).where(Category.slug == slug))
+
+    def delete(self, category: Category) -> None:
+        self._db.delete(category)
+
+    def save(self) -> None:
+        self._db.commit()
