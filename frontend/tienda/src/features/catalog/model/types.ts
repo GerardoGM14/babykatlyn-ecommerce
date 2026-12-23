@@ -17,13 +17,6 @@ export type Subcategory = {
   productCount: number;
 };
 
-/** Acceso directo de la portada: una subcategoría dentro de su categoría. */
-export type CategoryShortcut = {
-  name: string;
-  href: string;
-  imageUrl: string | null;
-};
-
 export type Product = {
   slug: string;
   code: string | null;

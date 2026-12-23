@@ -16,6 +16,9 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   provinceDeliveryTime: '3 días hábiles',
   paymentMethods: 'Yape o transferencia bancaria',
   paymentInstructions: '',
+  whatsappChannelUrl: '',
+  testimonials: [],
+  faqs: [],
 };
 
 const TTL_MS = 5_000;

@@ -1,5 +1,5 @@
 import { catalogRepository as apiCatalogRepository, type CatalogRepository } from '../api/catalogRepository';
-import type { Category, CategoryShortcut, Product, ProductPage } from '../model/types';
+import type { Category, Product, ProductPage } from '../model/types';
 
 /** Casos de uso del catálogo para las páginas. */
 export const createCatalogService = (catalogRepository: CatalogRepository) => ({
@@ -7,28 +7,6 @@ export const createCatalogService = (catalogRepository: CatalogRepository) => ({
   async menuCategories(): Promise<Category[]> {
     const cats = await catalogRepository.listCategories();
     return cats.filter((c) => c.subcategories.some((s) => s.productCount > 0));
-  },
-
-  /** Círculos de la portada: subcategorías con foto, alternando entre categorías. */
-  async homeShortcuts(limit = 12): Promise<CategoryShortcut[]> {
-    const cats = await catalogRepository.listCategories();
-    const pools = cats.map((c) =>
-      c.subcategories
-        .filter((s) => s.imageUrl && s.productCount > 0)
-        .map((s) => ({ name: s.name, href: `/categoria/${c.slug}/${s.slug}`, imageUrl: s.imageUrl })),
-    );
-    const result: CategoryShortcut[] = [];
-    const seen = new Set<string>();
-    for (let round = 0; result.length < limit && pools.some((p) => p.length > round); round++) {
-      for (const pool of pools) {
-        const item = pool[round];
-        if (item && !seen.has(item.name) && result.length < limit) {
-          seen.add(item.name);
-          result.push(item);
-        }
-      }
-    }
-    return result;
   },
 
   /** "Para ti": productos con foto, mezclando categorías. */

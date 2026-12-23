@@ -13,7 +13,14 @@ export type StoreSettings = {
   provinceDeliveryTime: string;
   paymentMethods: string;
   paymentInstructions: string;
+  /** Canal de difusión de WhatsApp (Comunidad VIP). */
+  whatsappChannelUrl: string;
+  testimonials: Testimonial[];
+  faqs: FaqItem[];
 };
+
+export type Testimonial = { name: string; text: string; rating: number };
+export type FaqItem = { question: string; answer: string };
 
 /** Una diapositiva del carrusel de la portada (admin → Banners). */
 export type HeroSlide = {

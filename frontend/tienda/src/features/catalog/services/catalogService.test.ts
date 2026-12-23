@@ -13,16 +13,6 @@ describe('catalogService', () => {
     expect(cats.find((c) => c.slug === 'juguetes')).toBeUndefined();
   });
 
-  it('los círculos de la portada tienen foto, no se repiten y respetan el límite', async () => {
-    const shortcuts = await catalogService.homeShortcuts(12);
-    expect(shortcuts.length).toBeLessThanOrEqual(12);
-    expect(new Set(shortcuts.map((s) => s.name)).size).toBe(shortcuts.length);
-    for (const s of shortcuts) {
-      expect(s.imageUrl).toBeTruthy();
-      expect(s.href).toMatch(/^\/categoria\/[a-z0-9-]+\/[a-z0-9-]+$/);
-    }
-  });
-
   it('"Para ti" trae productos con foto de varias categorías', async () => {
     const products = await catalogService.forYou(10);
     expect(products).toHaveLength(10);

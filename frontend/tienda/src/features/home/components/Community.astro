@@ -1,0 +1,43 @@
+---
+import type { StoreSettings } from '@/features/store/model/types';
+
+/** Redes sociales y canal VIP de WhatsApp. Cada bloque aparece solo si su enlace está en Configuración. */
+type Props = { settings: StoreSettings };
+const { settings } = Astro.props;
+const socials = [
+  { name: 'Instagram', href: settings.instagramUrl },
+  { name: 'TikTok', href: settings.tiktokUrl },
+].filter((s) => s.href);
+const channel = settings.whatsappChannelUrl;
+const arrow = 'M5 12h14M13 6l6 6-6 6';
+---
+{(socials.length > 0 || channel) && (
+  <section class="mx-auto grid max-w-[1360px] gap-4 px-4 pt-14 sm:px-6 md:grid-cols-2" aria-label="Comunidad Baby Katlyn">
+    {socials.length > 0 && (
+      <div class:list={['flex flex-col items-start gap-3 rounded-4xl bg-rosa-logo px-7 py-9', !channel && 'md:col-span-2 md:items-center md:text-center']}>
+        <span class="rounded-full bg-crema px-3 py-1 text-[12px] font-semibold tracking-[0.18em] text-rosa-oscuro uppercase">Síguenos</span>
+        <h2 class="text-[clamp(24px,2.6vw,30px)] leading-tight font-semibold">Sé parte de la familia Baby Katlyn</h2>
+        <p class="max-w-[440px] text-cacao-suave">Novedades, empaques y el día a día de la tienda.</p>
+        <div class="mt-2 flex flex-wrap gap-2.5">
+          {socials.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-cacao px-5 font-semibold text-crema hover:bg-rosa-oscuro">
+              Ir a {s.name}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d={arrow}></path></svg>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+    {channel && (
+      <div class:list={['flex flex-col items-start gap-3 rounded-4xl bg-cacao px-7 py-9 text-crema', socials.length === 0 && 'md:col-span-2 md:items-center md:text-center']}>
+        <span class="rounded-full bg-crema/15 px-3 py-1 text-[12px] font-semibold tracking-[0.18em] text-rosa-logo uppercase">Comunidad VIP</span>
+        <h2 class="text-[clamp(24px,2.6vw,30px)] leading-tight font-semibold">Entérate primero de los nuevos ingresos</h2>
+        <p class="max-w-[440px] text-rosa-logo">Únete a nuestro canal de WhatsApp: lanzamientos, ofertas y stock limitado antes que nadie.</p>
+        <a href={channel} target="_blank" rel="noopener" class="mt-2 inline-flex min-h-12 items-center gap-2 rounded-full bg-rosa px-5 font-semibold text-white hover:bg-rosa-oscuro">
+          Unirme al canal
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d={arrow}></path></svg>
+        </a>
+      </div>
+    )}
+  </section>
+)}

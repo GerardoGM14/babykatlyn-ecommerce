@@ -1,0 +1,37 @@
+---
+/** "Por qué elegirnos": tres razones sin fotos de ropa, con datos reales de la tienda. */
+const reasons = [
+  {
+    title: 'Atención directa y amable',
+    text: 'Te respondemos por WhatsApp y te ayudamos a elegir la talla.',
+    icon: 'M4 20l1.3-4A8 8 0 1 1 8 19zM9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z',
+  },
+  {
+    title: 'Tallas por edad',
+    text: 'Ropita de 0 a 12 años: eliges por la edad de tu peque.',
+    icon: 'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z',
+  },
+  {
+    title: 'Envíos a todo el Perú',
+    text: 'Delivery en Lima y envíos a provincia por agencia.',
+    icon: 'M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1',
+  },
+];
+---
+<section class="mx-auto max-w-[1360px] px-4 pt-14 sm:px-6" aria-labelledby="por-que-titulo">
+  <div class="mb-7 text-center">
+    <p class="mb-1.5 text-[11.5px] font-semibold tracking-[0.22em] text-rosa-oscuro uppercase">Por qué elegirnos</p>
+    <h2 id="por-que-titulo" class="text-[clamp(26px,3vw,32px)] leading-tight font-semibold">Cuidamos cada detalle desde el primer clic</h2>
+  </div>
+  <ul class="grid gap-4 sm:grid-cols-3">
+    {reasons.map((r) => (
+      <li class="flex flex-col items-center gap-3 rounded-3xl border border-linea bg-white px-6 py-8 text-center">
+        <span class="grid size-14 place-items-center rounded-full bg-rosa-niebla text-rosa">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={r.icon}></path></svg>
+        </span>
+        <strong class="text-[16.5px] font-semibold">{r.title}</strong>
+        <span class="max-w-[280px] text-[14.5px] text-cacao-suave">{r.text}</span>
+      </li>
+    ))}
+  </ul>
+</section>

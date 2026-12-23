@@ -53,3 +53,24 @@ describe('ayudas', () => {
     expect(shortMoney(12.5)).toBe('S/12.50');
   });
 });
+
+describe('preguntas frecuentes de la portada', () => {
+  it('usa las de Configuración si hay', async () => {
+    const { faqsFor } = await import('@/features/home/model/faq');
+    const faqs = [{ question: '¿Hacen cambios?', answer: 'Sí.' }];
+    expect(faqsFor({ ...DEFAULT_SETTINGS, faqs })).toBe(faqs);
+  });
+
+  it('si no hay, las arma con los datos reales de envío y pago', async () => {
+    const { faqsFor } = await import('@/features/home/model/faq');
+    const faqs = faqsFor({ ...DEFAULT_SETTINGS, limaDeliveryFee: 12, paymentMethods: 'Yape' });
+    expect(faqs.map((f) => f.question)).toEqual(['¿Cuánto cuesta el envío?', '¿Cuánto demora el envío a provincia?', '¿Cómo pago?', '¿Cómo elijo la talla?']);
+    expect(faqs[0]!.answer).toContain('S/12');
+    expect(faqs[0]!.answer).toContain('gratis si tu compra de ropa suma S/200');
+    expect(faqs[2]!.answer).toContain('Por Yape');
+
+    const sinProvincia = faqsFor({ ...DEFAULT_SETTINGS, provinceCarriers: [], freeShippingFrom: 0 });
+    expect(sinProvincia).toHaveLength(3);
+    expect(sinProvincia[0]!.answer).not.toContain('gratis');
+  });
+});
